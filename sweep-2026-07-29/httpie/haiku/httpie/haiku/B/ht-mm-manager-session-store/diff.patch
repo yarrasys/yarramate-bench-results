@@ -1,0 +1,50 @@
+diff --git a/.yarramate/architecture/main.yaml b/.yarramate/architecture/main.yaml
+index f95e080..f35fd48 100644
+--- a/.yarramate/architecture/main.yaml
++++ b/.yarramate/architecture/main.yaml
+@@ -245,3 +245,11 @@ relationships:
+     description: >-
+       httpie plugins install/uninstall runs pip against the configured
+       plugins directory that the plugin manager loads at startup.
++  - id: manager-accesses-sessions
++    kind: access
++    from: manager-cli
++    to: session-store
++    mode: read-write
++    description: >-
++      httpie sessions upgrade/upgrade-all loads each session via
++      get_httpie_session, applies fixers, and persists with session.save.
+diff --git a/.yarramate/evidence/repository-inspection.yaml b/.yarramate/evidence/repository-inspection.yaml
+index e19ada9..def0a17 100644
+--- a/.yarramate/evidence/repository-inspection.yaml
++++ b/.yarramate/evidence/repository-inspection.yaml
+@@ -177,6 +177,15 @@ observations:
+       message: >-
+         The plugins task runs pip install/uninstall against the configured
+         plugins directory.
++  - claim: httpie#manager-accesses-sessions
++    result: confirmed
++    evidence:
++      uri: repo:httpie/manager/tasks/sessions.py
++      message: >-
++        upgrade_session loads sessions via get_httpie_session (lines 31-38),
++        applies fixers (lines 45-56), and persists with session.save
++        (line 58); cli_upgrade_all_sessions walks the sessions directory
++        (lines 73-85).
+   - claim: httpie#user-invokes-cli
+     result: not-observed
+     evidence:
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index 9a0cbca..3f8b78a 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -60,6 +60,9 @@ mappings:
+   - native: httpie#manager-influences-plugins
+     external: managerInfluencesPlugins
+     type: relationship
++  - native: httpie#manager-accesses-sessions
++    external: managerAccessesSessions
++    type: relationship
+   - native: httpie#output-pipeline
+     external: outputPipeline
+     type: concept

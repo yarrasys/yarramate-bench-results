@@ -1,0 +1,52 @@
+diff --git a/server/notification.js b/server/notification.js
+index 13e333e..2f216ee 100644
+--- a/server/notification.js
++++ b/server/notification.js
+@@ -70,6 +70,7 @@ const Telnyx = require("./notification-providers/telnyx");
+ const Threema = require("./notification-providers/threema");
+ const Twilio = require("./notification-providers/twilio");
+ const Splunk = require("./notification-providers/splunk");
++const SimplePost = require("./notification-providers/simplepost");
+ const Webhook = require("./notification-providers/webhook");
+ const WeCom = require("./notification-providers/wecom");
+ const GoAlert = require("./notification-providers/goalert");
+@@ -187,6 +188,7 @@ class Notification {
+             new Threema(),
+             new Twilio(),
+             new Splunk(),
++            new SimplePost(),
+             new Webhook(),
+             new WeCom(),
+             new GoAlert(),
+diff --git a/src/components/NotificationDialog.vue b/src/components/NotificationDialog.vue
+index e602e9d..cee3eac 100644
+--- a/src/components/NotificationDialog.vue
++++ b/src/components/NotificationDialog.vue
+@@ -207,6 +207,7 @@ export default {
+             // Universal - Adapters and multi-service wrapper libraries
+             let universal = {
+                 apprise: this.$t("apprise"),
++                simplepost: "SimplePost",
+                 webhook: "Webhook",
+             };
+ 
+diff --git a/src/components/notifications/index.js b/src/components/notifications/index.js
+index 5de8b84..499ea25 100644
+--- a/src/components/notifications/index.js
++++ b/src/components/notifications/index.js
+@@ -74,6 +74,7 @@ import Webhook from "./Webhook.vue";
+ import WeCom from "./WeCom.vue";
+ import GoAlert from "./GoAlert.vue";
+ import ZohoCliq from "./ZohoCliq.vue";
++import SimplePost from "./SimplePost.vue";
+ import Splunk from "./Splunk.vue";
+ import SpugPush from "./SpugPush.vue";
+ import SevenIO from "./SevenIO.vue";
+@@ -173,6 +174,7 @@ const NotificationFormList = {
+     telnyx: Telnyx,
+     threema: Threema,
+     twilio: Twilio,
++    simplepost: SimplePost,
+     Splunk: Splunk,
+     SpugPush: SpugPush,
+     webhook: Webhook,

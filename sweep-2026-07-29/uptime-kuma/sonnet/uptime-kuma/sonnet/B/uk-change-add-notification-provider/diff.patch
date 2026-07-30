@@ -1,0 +1,52 @@
+diff --git a/server/notification.js b/server/notification.js
+index 13e333e..6ee4cc3 100644
+--- a/server/notification.js
++++ b/server/notification.js
+@@ -55,6 +55,7 @@ const Pushy = require("./notification-providers/pushy");
+ const RocketChat = require("./notification-providers/rocket-chat");
+ const SerwerSMS = require("./notification-providers/serwersms");
+ const Signal = require("./notification-providers/signal");
++const SimplePost = require("./notification-providers/simple-post");
+ const SIGNL4 = require("./notification-providers/signl4");
+ const Slack = require("./notification-providers/slack");
+ const SMSPartner = require("./notification-providers/smspartner");
+@@ -171,6 +172,7 @@ class Notification {
+             new ServerChan(),
+             new SerwerSMS(),
+             new Signal(),
++            new SimplePost(),
+             new SIGNL4(),
+             new SMSManager(),
+             new SMSPartner(),
+diff --git a/src/components/NotificationDialog.vue b/src/components/NotificationDialog.vue
+index e602e9d..5907eeb 100644
+--- a/src/components/NotificationDialog.vue
++++ b/src/components/NotificationDialog.vue
+@@ -207,6 +207,7 @@ export default {
+             // Universal - Adapters and multi-service wrapper libraries
+             let universal = {
+                 apprise: this.$t("apprise"),
++                SimplePost: "SimplePost",
+                 webhook: "Webhook",
+             };
+ 
+diff --git a/src/components/notifications/index.js b/src/components/notifications/index.js
+index 5de8b84..a3b7a19 100644
+--- a/src/components/notifications/index.js
++++ b/src/components/notifications/index.js
+@@ -56,6 +56,7 @@ import RocketChat from "./RocketChat.vue";
+ import ServerChan from "./ServerChan.vue";
+ import SerwerSMS from "./SerwerSMS.vue";
+ import Signal from "./Signal.vue";
++import SimplePost from "./SimplePost.vue";
+ import SMSManager from "./SMSManager.vue";
+ import SMSPartner from "./SMSPartner.vue";
+ import Slack from "./Slack.vue";
+@@ -159,6 +160,7 @@ const NotificationFormList = {
+     "rocket.chat": RocketChat,
+     serwersms: SerwerSMS,
+     signal: Signal,
++    SimplePost: SimplePost,
+     SIGNL4: SIGNL4,
+     SMSManager: SMSManager,
+     SMSPartner: SMSPartner,

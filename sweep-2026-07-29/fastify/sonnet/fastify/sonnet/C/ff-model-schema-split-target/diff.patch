@@ -1,0 +1,119 @@
+diff --git a/.yarramate/architecture/main.yaml b/.yarramate/architecture/main.yaml
+index c06deec..95c389f 100644
+--- a/.yarramate/architecture/main.yaml
++++ b/.yarramate/architecture/main.yaml
+@@ -1,6 +1,25 @@
+ format: yarramate/v1
+ id: fastify
+ profile: yarramate/core@0.1
++states:
++  - id: baseline
++    kind: baseline
++    name: Current schema and serialization arrangement
++    description: "The present code: lib/schema-controller.js, lib/schemas.js and
++      lib/validation.js own both request-side validation and response-side
++      serialization behind a single schema engine."
++  - id: target
++    kind: target
++    name: Schema and serializer controller split
++    after: baseline
++    description: "Fastify maintainers' planned split: response-side
++      serialization (serializer compilation backed by
++      @fastify/fast-json-stringify-compiler, and the reply's serializer
++      resolution) moves out of the schema engine into a new dedicated
++      serializer controller module. Request-side validation (the shared
++      schema bucket and validator compilation backed by
++      @fastify/ajv-compiler, applied in lib/validation.js) remains with the
++      schema engine. Not present in the current codebase."
+ concepts:
+   - id: app-developer
+     kind: businessActor
+@@ -63,6 +82,16 @@ concepts:
+       lib/validation.js: stores shared JSON schemas, builds validator and
+       serializer compilers (Ajv and fast-json-stringify by default, replaceable
+       via compilersFactory), and validates params/body/querystring/headers."
++  - id: serializer-engine
++    kind: applicationComponent
++    name: Serializer controller
++    status: planned
++    presentIn: [target]
++    description: "Planned target-state split: a new dedicated module to own
++      response-side serializer compilation (fast-json-stringify by default,
++      backed by @fastify/fast-json-stringify-compiler) and the reply's
++      serializer resolution, separated out of lib/schema-controller.js. Not
++      present in the current codebase."
+   - id: request-reply
+     kind: applicationComponent
+     name: Request/Reply layer
+@@ -293,6 +322,7 @@ relationships:
+     kind: serving
+     from: dep-fjs
+     to: schema-engine
++    presentIn: [baseline]
+     description: Default serializer compiler, lazily loaded (lib/schema-controller.js:26).
+   - id: lmr-serves-factory
+     kind: serving
+@@ -308,8 +338,33 @@ relationships:
+     kind: serving
+     from: schema-engine
+     to: request-reply
++    presentIn: [baseline]
+     description: Provides compiled response serializers resolved through the route
+       context (lib/reply.js:372-378).
++  - id: framework-has-serializer
++    kind: composition
++    from: framework
++    to: serializer-engine
++    presentIn: [target]
++    description: Planned target-state split — the framework gains a dedicated
++      serializer controller alongside the schema engine.
++  - id: fjs-serves-serializer
++    kind: serving
++    from: dep-fjs
++    to: serializer-engine
++    presentIn: [target]
++    description: Planned target-state split — the default serializer compiler
++      moves to the dedicated serializer controller, replacing the current
++      lib/schema-controller.js:26 wiring.
++  - id: serializer-serves-reply
++    kind: serving
++    from: serializer-engine
++    to: request-reply
++    presentIn: [target]
++    description: Planned target-state split — compiled response serializers
++      resolved through the route context are provided by the serializer
++      controller instead of the schema engine, replacing the current
++      lib/reply.js:372-378 wiring.
+   - id: errors-serve-reply
+     kind: serving
+     from: error-handling
+diff --git a/.yarramate/integrations/likec4/project.yaml b/.yarramate/integrations/likec4/project.yaml
+index a1e4b4a..0df5209 100644
+--- a/.yarramate/integrations/likec4/project.yaml
++++ b/.yarramate/integrations/likec4/project.yaml
+@@ -23,3 +23,5 @@ views:
+         - relationship: fastify#api-triggers-register
+         - relationship: fastify#register-creates-context
+         - relationship: fastify#register-fires-app-hooks
++  - id: schema-serializer-split
++    projection: .yarramate/projections/schema-serializer-split.yaml
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index 48f1e9c..3c259b3 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -243,3 +243,15 @@ mappings:
+   - native: fastify#validation-triggers-handler
+     external: validationTriggersHandler
+     type: relationship
++  - native: fastify#fjs-serves-serializer
++    external: fjsServesSerializer
++    type: relationship
++  - native: fastify#framework-has-serializer
++    external: frameworkHasSerializer
++    type: relationship
++  - native: fastify#serializer-engine
++    external: serializerEngine
++    type: concept
++  - native: fastify#serializer-serves-reply
++    external: serializerServesReply
++    type: relationship

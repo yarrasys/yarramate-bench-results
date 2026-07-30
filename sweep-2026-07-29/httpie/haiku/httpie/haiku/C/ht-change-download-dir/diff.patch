@@ -1,0 +1,238 @@
+diff --git a/httpie/cli/argparser.py b/httpie/cli/argparser.py
+index 9bf09b3..7bb523e 100644
+--- a/httpie/cli/argparser.py
++++ b/httpie/cli/argparser.py
+@@ -543,13 +543,21 @@ class HTTPieArgumentParser(BaseHTTPieArgumentParser):
+         if self.args.offline:
+             self.args.download = False
+             self.args.download_resume = False
++            self.args.download_dir = None
+             return
+         if not self.args.download:
+             if self.args.download_resume:
+                 self.error('--continue only works with --download')
++            if self.args.download_dir:
++                self.error('--download-dir only works with --download')
+         if self.args.download_resume and not (
+                 self.args.download and self.args.output_file):
+             self.error('--continue requires --output to be specified')
++        if self.args.download_dir and self.args.output_file:
++            self.error('--download-dir cannot be used with --output')
++        if self.args.download_dir:
++            if not os.path.isdir(self.args.download_dir):
++                self.error(f'--download-dir: {self.args.download_dir!r} does not exist or is not a directory')
+ 
+     def _process_format_options(self):
+         format_options = self.args.format_options or []
+diff --git a/httpie/cli/definition.py b/httpie/cli/definition.py
+index 843b29c..ab5968b 100644
+--- a/httpie/cli/definition.py
++++ b/httpie/cli/definition.py
+@@ -548,6 +548,19 @@ output_options.add_argument(
+ 
+     """,
+ )
++output_options.add_argument(
++    '--download-dir',
++    metavar='DIR',
++    dest='download_dir',
++    default=None,
++    short_help='Save downloaded file to DIR instead of the current directory.',
++    help="""
++    Save the automatically named downloaded file to DIR instead of the current
++    working directory. Only applicable with --download and only when the filename
++    is chosen automatically (i.e., not with --output).
++
++    """,
++)
+ output_options.add_argument(
+     '--continue',
+     '-c',
+diff --git a/httpie/core.py b/httpie/core.py
+index d0c26dc..f5126ad 100644
+--- a/httpie/core.py
++++ b/httpie/core.py
+@@ -202,7 +202,12 @@ def program(args: argparse.Namespace, env: Environment) -> ExitStatus:
+     try:
+         if args.download:
+             args.follow = True  # --download implies --follow.
+-            downloader = Downloader(env, output_file=args.output_file, resume=args.download_resume)
++            downloader = Downloader(
++                env,
++                output_file=args.output_file,
++                resume=args.download_resume,
++                download_dir=args.download_dir
++            )
+             downloader.pre_request(args.headers)
+         messages = collect_messages(env, args=args,
+                                     request_body_read_callback=request_body_read_callback)
+diff --git a/httpie/downloads.py b/httpie/downloads.py
+index 9c4b895..f3473f4 100644
+--- a/httpie/downloads.py
++++ b/httpie/downloads.py
+@@ -148,13 +148,14 @@ def trim_filename_if_needed(filename: str, directory='.', extra=0) -> str:
+     return filename
+ 
+ 
+-def get_unique_filename(filename: str, exists=os.path.exists) -> str:
++def get_unique_filename(filename: str, exists=os.path.exists, directory: str = '.') -> str:
+     attempt = 0
+     while True:
+         suffix = f'-{attempt}' if attempt > 0 else ''
+         try_filename = trim_filename_if_needed(filename, extra=len(suffix))
+         try_filename += suffix
+-        if not exists(try_filename):
++        full_path = os.path.join(directory, try_filename)
++        if not exists(full_path):
+             return try_filename
+         attempt += 1
+ 
+@@ -165,7 +166,8 @@ class Downloader:
+         self,
+         env: Environment,
+         output_file: IO = None,
+-        resume: bool = False
++        resume: bool = False,
++        download_dir: str = None
+     ):
+         """
+         :param resume: Should the download resume if partial download
+@@ -174,6 +176,8 @@ class Downloader:
+         :param output_file: The file to store response body in. If not
+                             provided, it will be guessed from the response.
+ 
++        :param download_dir: The directory to save automatically named downloads to.
++
+         :param progress_file: Where to report download progress.
+ 
+         """
+@@ -182,6 +186,7 @@ class Downloader:
+         self._output_file = output_file
+         self._resume = resume
+         self._resumed_from = 0
++        self._download_dir = download_dir or '.'
+ 
+     def pre_request(self, request_headers: dict):
+         """Called just before the HTTP request is sent.
+@@ -224,10 +229,12 @@ class Downloader:
+             total_size = None
+ 
+         if not self._output_file:
+-            self._output_file = self._get_output_file_from_response(
++            filename = self._get_filename_from_response(
+                 initial_url=initial_url,
+                 final_response=final_response,
+             )
++            full_path = os.path.join(self._download_dir, filename)
++            self._output_file = open(full_path, buffering=0, mode='a+b')
+         else:
+             # `--output, -o` provided
+             if self._resume and final_response.status_code == PARTIAL_CONTENT:
+@@ -285,12 +292,11 @@ class Downloader:
+         """
+         self.status.chunk_downloaded(len(chunk))
+ 
+-    @staticmethod
+-    def _get_output_file_from_response(
++    def _get_filename_from_response(
++        self,
+         initial_url: str,
+         final_response: requests.Response,
+-    ) -> IO:
+-        # Output file not specified. Pick a name that doesn't exist yet.
++    ) -> str:
+         filename = None
+         if 'Content-Disposition' in final_response.headers:
+             filename = filename_from_content_disposition(
+@@ -300,8 +306,8 @@ class Downloader:
+                 url=initial_url,
+                 content_type=final_response.headers.get('Content-Type'),
+             )
+-        unique_filename = get_unique_filename(filename)
+-        return open(unique_filename, buffering=0, mode='a+b')
++        unique_filename = get_unique_filename(filename, directory=self._download_dir)
++        return unique_filename
+ 
+ 
+ class DownloadStatus:
+diff --git a/tests/test_cli.py b/tests/test_cli.py
+index 2cd2757..fdd2caf 100644
+--- a/tests/test_cli.py
++++ b/tests/test_cli.py
+@@ -375,3 +375,22 @@ class TestSchemes:
+     def test_scheme_when_invoked_as_https(self, httpbin_secure):
+         url = f'{httpbin_secure.host}:{httpbin_secure.port}'
+         assert HTTP_OK in http(url, program_name='https')
++
++
++class TestDownloadDir:
++
++    def test_download_dir_without_download_flag(self):
++        r = http('--download-dir=/tmp', 'http://example.com', tolerate_error_exit_status=True)
++        assert '--download-dir only works with --download' in r.stderr
++
++    def test_download_dir_with_output_file(self, tmp_path):
++        output_file = tmp_path / 'output.txt'
++        r = http('--download', '--output', str(output_file), '--download-dir=/tmp',
++                 'http://example.com', tolerate_error_exit_status=True)
++        assert '--download-dir cannot be used with --output' in r.stderr
++
++    def test_download_dir_nonexistent_directory(self):
++        r = http('--download', '--download-dir=/nonexistent/directory/path',
++                 'http://example.com', tolerate_error_exit_status=True)
++        # Check for the error message (it might be split across lines)
++        assert 'does not exist or is not a' in r.stderr and 'directory' in r.stderr
+diff --git a/tests/test_downloads.py b/tests/test_downloads.py
+index b646a0e..a49fd3a 100644
+--- a/tests/test_downloads.py
++++ b/tests/test_downloads.py
+@@ -259,3 +259,49 @@ class TestDownloads:
+                 assert os.listdir('.') == [expected_filename]
+             finally:
+                 os.chdir(orig_cwd)
++
++    def test_download_to_specified_dir(self, mock_env, httpbin_both):
++        with tempfile.TemporaryDirectory() as tmp_dirname:
++            downloader = Downloader(mock_env, download_dir=tmp_dirname)
++            downloader.start(
++                final_response=Response(
++                    url=httpbin_both.url + '/',
++                    headers={
++                        'Content-Length': 5,
++                        'Content-Disposition': 'attachment; filename="testfile.bin"',
++                    }
++                ),
++                initial_url='/'
++            )
++            downloader.chunk_downloaded(b'12345')
++            downloader.finish()
++            downloader.failed()
++            downloader._output_file.close()
++            assert os.path.isfile(os.path.join(tmp_dirname, 'testfile.bin'))
++            assert not os.path.isfile('testfile.bin')
++
++    def test_download_to_specified_dir_collision_avoidance(self, mock_env, httpbin_both):
++        with tempfile.TemporaryDirectory() as tmp_dirname:
++            # Create a file that will collide
++            existing_file = os.path.join(tmp_dirname, 'test.bin')
++            with open(existing_file, 'w') as f:
++                f.write('existing')
++
++            downloader = Downloader(mock_env, download_dir=tmp_dirname)
++            downloader.start(
++                final_response=Response(
++                    url=httpbin_both.url + '/',
++                    headers={
++                        'Content-Length': 5,
++                        'Content-Disposition': 'attachment; filename="test.bin"',
++                    }
++                ),
++                initial_url='/'
++            )
++            downloader.chunk_downloaded(b'12345')
++            downloader.finish()
++            downloader.failed()
++            downloader._output_file.close()
++            # Check that a unique filename was used
++            assert os.path.isfile(existing_file)
++            assert os.path.isfile(os.path.join(tmp_dirname, 'test.bin-1'))

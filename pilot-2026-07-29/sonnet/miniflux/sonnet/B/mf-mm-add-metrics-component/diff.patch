@@ -1,0 +1,307 @@
+diff --git a/.yarramate/architecture/miniflux.yaml b/.yarramate/architecture/miniflux.yaml
+index 290dc13..3f40927 100644
+--- a/.yarramate/architecture/miniflux.yaml
++++ b/.yarramate/architecture/miniflux.yaml
+@@ -8,37 +8,31 @@ concepts:
+     name: Reader
+     status: current
+     description: >-
+-      Person who subscribes to feeds and reads, stars, and saves entries
+-      through the Miniflux web interface.
++      Person who subscribes to feeds and reads, stars, and saves entries through the Miniflux web interface.
+   - id: client-app
+     kind: applicationComponent
+     name: Third-party client app
+     status: current
+     description: >-
+-      External feed-reader clients that talk to Miniflux through the REST API,
+-      the Fever-compatible API, or the Google Reader-compatible API.
++      External feed-reader clients that talk to Miniflux through the REST API, the Fever-compatible API, or the Google Reader-compatible API.
+   - id: feed-publisher
+     kind: applicationComponent
+     name: Feed publisher
+     status: current
+     description: >-
+-      External website that publishes an Atom, RSS, RDF, or JSON Feed document
+-      over HTTP.
++      External website that publishes an Atom, RSS, RDF, or JSON Feed document over HTTP.
+   - id: integration-target
+     kind: applicationComponent
+     name: Third-party integration service
+     status: current
+     description: >-
+-      External read-later, bookmarking, and notification services (for example
+-      Wallabag, Pinboard, Telegram, ntfy, webhooks) that receive entries from
+-      Miniflux.
++      External read-later, bookmarking, and notification services (for example Wallabag, Pinboard, Telegram, ntfy, webhooks) that receive entries from Miniflux.
+   - id: oidc-provider
+     kind: applicationComponent
+     name: OIDC / OAuth2 provider
+     status: current
+     description: >-
+-      Optional external identity provider (Google or any OpenID Connect
+-      issuer) used to authenticate readers.
++      Optional external identity provider (Google or any OpenID Connect issuer) used to authenticate readers.
+ 
+   # --- The Miniflux server and its internally observed parts ---
+   - id: miniflux-server
+@@ -46,78 +40,73 @@ concepts:
+     name: Miniflux server
+     status: current
+     description: >-
+-      Single Go binary (module miniflux.app/v2) that runs the HTTP server, the
+-      background scheduler, and the worker pool as one daemon process.
++      Single Go binary (module miniflux.app/v2) that runs the HTTP server, the background scheduler, and the worker pool as one daemon process.
+   - id: web-ui
+     kind: applicationComponent
+     name: Web UI
+     status: current
+     description: >-
+-      Server-rendered HTML interface (internal/ui) for reading, organizing,
+-      and saving entries; the catch-all route of the HTTP server.
++      Server-rendered HTML interface (internal/ui) for reading, organizing, and saving entries; the catch-all route of the HTTP server.
+   - id: rest-api
+     kind: applicationComponent
+     name: REST API
+     status: current
+     description: >-
+-      JSON API under /v1/ (internal/api) for programmatic feed, entry, and
+-      user management.
++      JSON API under /v1/ (internal/api) for programmatic feed, entry, and user management.
+   - id: fever-api
+     kind: applicationComponent
+     name: Fever-compatible API
+     status: current
+     description: >-
+-      Fever protocol endpoint under /fever/ (internal/fever) for legacy
+-      third-party reader clients.
++      Fever protocol endpoint under /fever/ (internal/fever) for legacy third-party reader clients.
+   - id: greader-api
+     kind: applicationComponent
+     name: Google Reader-compatible API
+     status: current
+     description: >-
+-      Google Reader protocol endpoints under /reader/api/0/
+-      (internal/googlereader) for third-party reader clients.
++      Google Reader protocol endpoints under /reader/api/0/ (internal/googlereader) for third-party reader clients.
+   - id: media-proxy
+     kind: applicationComponent
+     name: Media proxy
+     status: current
+     description: >-
+-      Rewrites and proxies external media URLs (internal/mediaproxy) to avoid
+-      tracking and mixed-content warnings.
++      Rewrites and proxies external media URLs (internal/mediaproxy) to avoid tracking and mixed-content warnings.
+   - id: feed-scheduler
+     kind: applicationComponent
+     name: Feed scheduler
+     status: current
+     description: >-
+-      Background ticker (internal/cli/scheduler.go) that periodically selects
+-      batches of due feeds and dispatches refresh jobs.
++      Background ticker (internal/cli/scheduler.go) that periodically selects batches of due feeds and dispatches refresh jobs.
+   - id: worker-pool
+     kind: applicationComponent
+     name: Worker pool
+     status: current
+     description: >-
+-      Fixed-size pool of goroutine workers (internal/worker) that execute feed
+-      refresh jobs from the scheduler, the Web UI, and the REST API.
++      Fixed-size pool of goroutine workers (internal/worker) that execute feed refresh jobs from the scheduler, the Web UI, and the REST API.
+   - id: feed-pipeline
+     kind: applicationComponent
+     name: Feed fetching pipeline
+     status: current
+     description: >-
+-      Fetches feed documents, parses Atom/RSS/RDF/JSON formats, and sanitizes,
+-      rewrites, and filters entries (internal/reader).
++      Fetches feed documents, parses Atom/RSS/RDF/JSON formats, and sanitizes, rewrites, and filters entries (internal/reader).
+   - id: integration-hub
+     kind: applicationComponent
+     name: Integration hub
+     status: current
+     description: >-
+-      Fan-out dispatcher (internal/integration) that delivers entries to the
+-      third-party services each user has enabled.
++      Fan-out dispatcher (internal/integration) that delivers entries to the third-party services each user has enabled.
+   - id: storage
+     kind: applicationComponent
+     name: Storage layer
+     status: current
+     description: >-
+-      Data-access layer (internal/storage) that owns every SQL query and is
+-      shared by all HTTP surfaces and background components.
++      Data-access layer (internal/storage) that owns every SQL query and is shared by all HTTP surfaces and background components.
++  - id: metrics-collector
++    kind: applicationComponent
++    name: Metrics collector
++    status: current
++    description: >-
++      Prometheus metrics registry and HTTP exposition (internal/metric, internal/http/server/metrics.go) that instruments background feed refreshes and periodically polls storage for database and entity counts, exposed at GET /metrics when enabled.
+ 
+   # --- Technology dependency ---
+   - id: postgresql
+@@ -125,8 +114,7 @@ concepts:
+     name: PostgreSQL
+     status: current
+     description: >-
+-      The only supported database; provides persistence and full-text search.
+-      Schema migrations live in internal/database.
++      The only supported database; provides persistence and full-text search. Schema migrations live in internal/database.
+ 
+   # --- Principal information ---
+   - id: feed
+@@ -134,22 +122,19 @@ concepts:
+     name: Feed subscription
+     status: current
+     description: >-
+-      A user's subscription to a source feed, including polling state, error
+-      counters, and scraper/rewrite rules (internal/model/feed.go).
++      A user's subscription to a source feed, including polling state, error counters, and scraper/rewrite rules (internal/model/feed.go).
+   - id: entry
+     kind: dataObject
+     name: Entry
+     status: current
+     description: >-
+-      A single article/item fetched from a feed, with read/starred state,
+-      content, and enclosures (internal/model/entry.go).
++      A single article/item fetched from a feed, with read/starred state, content, and enclosures (internal/model/entry.go).
+   - id: user-account
+     kind: dataObject
+     name: User account
+     status: current
+     description: >-
+-      A Miniflux user with preferences, sessions, API keys, and integration
+-      settings (internal/model/user.go).
++      A Miniflux user with preferences, sessions, API keys, and integration settings (internal/model/user.go).
+ 
+ relationships:
+   # --- Composition: the single binary contains all runtime parts ---
+@@ -193,6 +178,10 @@ relationships:
+     kind: composition
+     from: miniflux-server
+     to: storage
++  - id: server-composes-metrics-collector
++    kind: composition
++    from: miniflux-server
++    to: metrics-collector
+ 
+   # --- Serving: who consumes which surface ---
+   - id: webui-serves-reader
+@@ -268,6 +257,11 @@ relationships:
+     from: storage
+     to: user-account
+     mode: read-write
++  - id: storage-serves-metrics-collector
++    kind: serving
++    from: storage
++    to: metrics-collector
++    description: The daemon's storage-metrics collector goroutine periodically polls user, feed, and entry counts and DB connection stats from storage (internal/cli/daemon.go, internal/metric/metric.go).
+ 
+   # --- Background feed refresh flow ---
+   - id: scheduler-selects-due-feeds
+@@ -288,6 +282,12 @@ relationships:
+     to: feed-pipeline
+     content: Feed refresh jobs
+     description: Each worker goroutine executes RefreshFeed for one job.
++  - id: pool-records-refresh-metrics
++    kind: flow
++    from: worker-pool
++    to: metrics-collector
++    content: Feed refresh duration observations
++    description: Each worker records BackgroundFeedRefreshDuration after RefreshFeed completes (internal/worker/worker.go).
+   - id: publisher-supplies-feeds
+     kind: flow
+     from: feed-publisher
+diff --git a/.yarramate/evidence/repository.yaml b/.yarramate/evidence/repository.yaml
+index 43b2f7c..18726c6 100644
+--- a/.yarramate/evidence/repository.yaml
++++ b/.yarramate/evidence/repository.yaml
+@@ -56,6 +56,14 @@ observations:
+     result: confirmed
+     evidence:
+       uri: repo:internal/storage/storage.go
++  - subject: miniflux#metrics-collector
++    result: confirmed
++    evidence:
++      uri: repo:internal/metric/metric.go
++      message: >-
++        Prometheus collectors and registry; /metrics route wired in
++        internal/http/server/routes.go behind config.Opts.HasMetricsCollector();
++        storage-metrics goroutine started in internal/cli/daemon.go.
+   - subject: miniflux#postgresql
+     result: confirmed
+     evidence:
+@@ -115,6 +123,13 @@ observations:
+     evidence:
+       uri: repo:internal/worker/worker.go
+       message: feedHandler.RefreshFeed(w.store, job.UserID, job.FeedID, false).
++  - claim: miniflux#pool-records-refresh-metrics
++    result: confirmed
++    evidence:
++      uri: repo:internal/worker/worker.go
++      message: >-
++        metric.BackgroundFeedRefreshDuration.WithLabelValues(status).Observe(time.Since(startTime).Seconds())
++        after each refresh job.
+   - claim: miniflux#publisher-supplies-feeds
+     result: confirmed
+     evidence:
+@@ -173,6 +188,14 @@ observations:
+     result: confirmed
+     evidence:
+       uri: repo:internal/mediaproxy/rewriter.go
++  - claim: miniflux#storage-serves-metrics-collector
++    result: confirmed
++    evidence:
++      uri: repo:internal/metric/metric.go
++      message: >-
++        GatherStorageMetrics calls store.CountUsers, CountAllFeedsWithErrors,
++        CountAllFeeds, CountAllEntries, and store.DBStats() on a timer started
++        from internal/cli/daemon.go.
+   - claim: miniflux#reader-uses-clients
+     result: unknown
+     evidence:
+diff --git a/.yarramate/integrations/likec4/project.yaml b/.yarramate/integrations/likec4/project.yaml
+index 5a7524d..a9558cf 100644
+--- a/.yarramate/integrations/likec4/project.yaml
++++ b/.yarramate/integrations/likec4/project.yaml
+@@ -7,6 +7,7 @@ views:
+   - projection: .yarramate/projections/system-overview.yaml
+   - projection: .yarramate/projections/http-surfaces.yaml
+   - projection: .yarramate/projections/persistence.yaml
++  - projection: .yarramate/projections/observability.yaml
+   - id: feed-refresh-flow
+     projection: .yarramate/projections/feed-refresh-flow.yaml
+     dynamic:
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index e293368..b4fd0a5 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -171,3 +171,15 @@ mappings:
+   - native: miniflux#worker-pool
+     external: workerPool
+     type: concept
++  - native: miniflux#metrics-collector
++    external: metricsCollector
++    type: concept
++  - native: miniflux#pool-records-refresh-metrics
++    external: poolRecordsRefreshMetrics
++    type: relationship
++  - native: miniflux#server-composes-metrics-collector
++    external: serverComposesMetricsCollector
++    type: relationship
++  - native: miniflux#storage-serves-metrics-collector
++    external: storageServesMetricsCollector
++    type: relationship
+diff --git a/.yarramate/projections/system-overview.yaml b/.yarramate/projections/system-overview.yaml
+index 804d709..3cb86d8 100644
+--- a/.yarramate/projections/system-overview.yaml
++++ b/.yarramate/projections/system-overview.yaml
+@@ -19,6 +19,7 @@ query:
+     - miniflux#feed-pipeline
+     - miniflux#integration-hub
+     - miniflux#storage
++    - miniflux#metrics-collector
+     - miniflux#postgresql
+     - miniflux#feed
+     - miniflux#entry

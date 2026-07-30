@@ -1,0 +1,195 @@
+diff --git a/.yarramate/architecture/main.yaml b/.yarramate/architecture/main.yaml
+index 44fb113..3b93ddc 100644
+--- a/.yarramate/architecture/main.yaml
++++ b/.yarramate/architecture/main.yaml
+@@ -38,8 +38,8 @@ concepts:
+     name: Instance factory
+     description: >-
+       Observed in fastify.js: builds each Fastify instance, wires router, 404
+-      handling, server, schema controller, hooks, logging and avvio boot, and
+-      exposes the public API object.
++      handling, server, schema controller, hooks, logging, the log controller
++      and avvio boot, and exposes the public API object.
+   - id: router
+     kind: applicationComponent
+     name: Router
+@@ -92,7 +92,23 @@ concepts:
+     description: >-
+       Observed in lib/logger-factory.js and lib/logger-pino.js: builds the root
+       pino logger (or abstract-logging no-op), request-scoped child loggers via
+-      a replaceable childLoggerFactory, and per-instance log levels.
++      a replaceable childLoggerFactory, and per-instance log levels. Emission
++      of per-request log lines is mediated by the log controller component;
++      createChildLogger reads the log controller's requestIdLogLabel to build
++      the child-logger bindings (lib/logger-factory.js:29-33).
++  - id: log-controller
++    kind: applicationComponent
++    name: Log controller
++    description: >-
++      Observed in lib/log-controller.js: the LogController class mediates every
++      per-request log line (incoming request, request completed, default error
++      log, stream error, route not found, writeHead error, serializer error,
++      service unavailable) and gates them through disableRequestLogging /
++      isLogDisabled, carrying the requestIdLogLabel used to name the request-id
++      binding. createLogController (lib/logger-factory.js:132-143) builds the
++      default instance from server options or accepts a user-supplied
++      LogController subclass; fastify.js builds it once per instance and
++      exposes it as kLogController (fastify.js:901,225).
+   - id: server-adapter
+     kind: applicationComponent
+     name: Server adapter
+@@ -277,6 +293,10 @@ relationships:
+     kind: composition
+     from: framework
+     to: logging
++  - id: framework-has-log-controller
++    kind: composition
++    from: framework
++    to: log-controller
+   - id: framework-has-server-adapter
+     kind: composition
+     from: framework
+@@ -319,6 +339,39 @@ relationships:
+     from: dep-pino
+     to: logging
+     description: Root and child structured loggers (lib/logger-pino.js:9).
++  - id: log-controller-serves-logging
++    kind: serving
++    from: log-controller
++    to: logging
++    description: >-
++      createChildLogger builds the child-logger bindings using
++      log-controller's requestIdLogLabel to name the request-id field
++      (lib/logger-factory.js:29-33).
++  - id: log-controller-serves-router
++    kind: serving
++    from: log-controller
++    to: router
++    description: >-
++      Route dispatch reports the incoming request and, when the server is
++      closing, a 503 through the log controller
++      (lib/route.js:496,522).
++  - id: log-controller-serves-request-reply
++    kind: serving
++    from: log-controller
++    to: request-reply
++    description: >-
++      Reply reports stream-level errors and completed requests through the
++      log controller (lib/reply.js:745,998).
++  - id: log-controller-serves-error-handling
++    kind: serving
++    from: log-controller
++    to: error-handling
++    description: >-
++      The default error handler reports writeHead failures, the default error
++      log line and serializer failures through the log controller
++      (lib/error-handler.js:39,81,109); the default 404 handler
++      (basic404 in lib/four-oh-four.js:56) reports the route-not-found line
++      through the same log controller.
+   - id: ajv-serves-schema
+     kind: serving
+     from: dep-ajv
+diff --git a/.yarramate/evidence/repository-inspection.yaml b/.yarramate/evidence/repository-inspection.yaml
+index 8328056..b88af7e 100644
+--- a/.yarramate/evidence/repository-inspection.yaml
++++ b/.yarramate/evidence/repository-inspection.yaml
+@@ -61,6 +61,19 @@ observations:
+     evidence:
+       uri: repo:lib/logger-factory.js
+       message: Root logger, abstract-logging fallback (line 88) and child logger factory; pino wrapper in lib/logger-pino.js.
++  - subject: fastify#log-controller
++    result: confirmed
++    evidence:
++      uri: repo:lib/log-controller.js
++      message: >-
++        LogController defines incomingRequest, requestCompleted,
++        defaultErrorLog, streamError, routeNotFound, writeHeadError,
++        serializerError and serviceUnavailable, all gated (except
++        serviceUnavailable) by isLogDisabled; requestIdLogLabel and
++        disableRequestLogging read from options in the constructor (lines
++        21-38). createLogController builds/validates it in
++        lib/logger-factory.js:132-143; fastify.js creates it at line 901 and
++        exposes it on every instance as kLogController at line 225.
+   - subject: fastify#server-adapter
+     result: confirmed
+     evidence:
+@@ -218,6 +231,31 @@ observations:
+     evidence:
+       uri: repo:lib/logger-pino.js
+       message: pino required at line 9; only loaded when logging is enabled (abstract-logging no-op otherwise, lib/logger-factory.js:88).
++  - claim: fastify#log-controller-serves-logging
++    result: confirmed
++    evidence:
++      uri: repo:lib/logger-factory.js
++      message: createChildLogger builds loggerBindings from context.server[kLogController].requestIdLogLabel (line 31).
++  - claim: fastify#log-controller-serves-router
++    result: confirmed
++    evidence:
++      uri: repo:lib/route.js
++      message: context.server[kLogController].incomingRequest (line 522) and .serviceUnavailable (line 496).
++  - claim: fastify#log-controller-serves-request-reply
++    result: confirmed
++    evidence:
++      uri: repo:lib/reply.js
++      message: reply.server[kLogController].streamError (line 745) and .requestCompleted (line 998).
++  - claim: fastify#log-controller-serves-error-handling
++    result: confirmed
++    evidence:
++      uri: repo:lib/error-handler.js
++      message: >-
++        reply.server[kLogController].writeHeadError (line 39),
++        request.server[kLogController].defaultErrorLog (line 81) and
++        reply.server[kLogController].serializerError (line 109); basic404 in
++        lib/four-oh-four.js:56 calls request.server[kLogController].routeNotFound
++        for the default 404 response.
+   - claim: fastify#ajv-serves-schema
+     result: confirmed
+     evidence:
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index 48f1e9c..6378505 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -114,6 +114,9 @@ mappings:
+   - native: fastify#framework-has-hooks
+     external: frameworkHasHooks
+     type: relationship
++  - native: fastify#framework-has-log-controller
++    external: frameworkHasLogController
++    type: relationship
+   - native: fastify#framework-has-logging
+     external: frameworkHasLogging
+     type: relationship
+@@ -156,6 +159,21 @@ mappings:
+   - native: fastify#lmr-serves-factory
+     external: lmrServesFactory
+     type: relationship
++  - native: fastify#log-controller
++    external: logController
++    type: concept
++  - native: fastify#log-controller-serves-error-handling
++    external: logControllerServesErrorHandling
++    type: relationship
++  - native: fastify#log-controller-serves-logging
++    external: logControllerServesLogging
++    type: relationship
++  - native: fastify#log-controller-serves-request-reply
++    external: logControllerServesRequestReply
++    type: relationship
++  - native: fastify#log-controller-serves-router
++    external: logControllerServesRouter
++    type: relationship
+   - native: fastify#logging
+     external: logging
+     type: concept
+diff --git a/.yarramate/projections/framework-overview.yaml b/.yarramate/projections/framework-overview.yaml
+index 9e4dd0b..7241a89 100644
+--- a/.yarramate/projections/framework-overview.yaml
++++ b/.yarramate/projections/framework-overview.yaml
+@@ -14,6 +14,7 @@ query:
+     - fastify#schema-engine
+     - fastify#request-reply
+     - fastify#logging
++    - fastify#log-controller
+     - fastify#server-adapter
+     - fastify#error-handling
+     - fastify#dep-find-my-way

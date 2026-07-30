@@ -1,0 +1,219 @@
+diff --git a/.yarramate/architecture/miniflux.yaml b/.yarramate/architecture/miniflux.yaml
+index c2074bd..8ed2cef 100644
+--- a/.yarramate/architecture/miniflux.yaml
++++ b/.yarramate/architecture/miniflux.yaml
+@@ -100,6 +100,14 @@ concepts:
+     status: current
+     description: Data-access layer (internal/storage) that owns every SQL query and
+       is shared by all HTTP surfaces and background components.
++  - id: metrics-collector
++    kind: applicationComponent
++    name: Metrics collector
++    status: current
++    description: Prometheus collectors and gatherer (internal/metric) that expose
++      GET /metrics when enabled, record background feed refresh durations from the
++      worker pool, and periodically poll the storage layer for user, feed, entry,
++      and database connection counts via a daemon goroutine.
+   - id: postgresql
+     kind: systemSoftware
+     name: PostgreSQL
+@@ -165,6 +173,10 @@ relationships:
+     kind: composition
+     from: miniflux-server
+     to: storage
++  - id: server-composes-metrics-collector
++    kind: composition
++    from: miniflux-server
++    to: metrics-collector
+   - id: webui-serves-reader
+     kind: serving
+     from: web-ui
+@@ -225,6 +237,14 @@ relationships:
+     to: storage
+     description: PostgreSQL provides persistence and full-text search; the storage
+       layer issues all SQL.
++  - id: storage-serves-metrics-collector
++    kind: serving
++    from: storage
++    to: metrics-collector
++    description: The daemon's storage-metrics collector goroutine polls user, feed,
++      entry, and database connection counts from the storage layer on a timer
++      (internal/metric/metric.go GatherStorageMetrics, started from
++      internal/cli/daemon.go).
+   - id: storage-manages-feeds
+     kind: access
+     from: storage
+@@ -259,6 +279,14 @@ relationships:
+     to: feed-pipeline
+     content: Feed refresh jobs
+     description: Each worker goroutine executes RefreshFeed for one job.
++  - id: pool-reports-refresh-metrics
++    kind: flow
++    from: worker-pool
++    to: metrics-collector
++    content: Feed refresh duration observations
++    description: Each worker records BackgroundFeedRefreshDuration with a
++      success/error status label after RefreshFeed completes
++      (internal/worker/worker.go), when metrics are enabled.
+   - id: publisher-supplies-feeds
+     kind: flow
+     from: feed-publisher
+@@ -269,20 +297,20 @@ relationships:
+   - id: pipeline-stores-entries
+     kind: flow
+     from: feed-pipeline
+-    to: integration-target
++    to: storage
+     content: Sanitized, rewritten, and filtered entries
+     description: New and updated entries are persisted through RefreshFeedEntries.
+   - id: pipeline-notifies-integrations
+     kind: flow
+     from: feed-pipeline
+-    to: storage
++    to: integration-hub
+     content: New entries from a refresh
+     description: After a refresh stores new entries, they are pushed asynchronously
+       to the user's enabled integrations.
+   - id: hub-delivers-entries
+     kind: flow
+     from: integration-hub
+-    to: integration-hub
++    to: integration-target
+     content: New and saved entries
+     description: Entries are delivered to each enabled third-party service.
+   - id: webui-enqueues-refresh
+diff --git a/.yarramate/evidence/repository.yaml b/.yarramate/evidence/repository.yaml
+index a4d813c..af65be3 100644
+--- a/.yarramate/evidence/repository.yaml
++++ b/.yarramate/evidence/repository.yaml
+@@ -61,6 +61,13 @@ observations:
+     result: confirmed
+     evidence:
+       uri: repo:internal/storage/storage.go
++  - subject: miniflux#metrics-collector
++    result: confirmed
++    evidence:
++      uri: repo:internal/metric/metric.go
++      message: GET /metrics registered in internal/http/server/routes.go behind
++        config.Opts.HasMetricsCollector(); daemon starts
++        collector.GatherStorageMetrics in internal/cli/daemon.go.
+   - subject: miniflux#postgresql
+     result: confirmed
+     evidence:
+@@ -123,6 +130,12 @@ observations:
+     evidence:
+       uri: repo:internal/worker/worker.go
+       message: feedHandler.RefreshFeed(w.store, job.UserID, job.FeedID, false).
++  - claim: miniflux#pool-reports-refresh-metrics
++    result: confirmed
++    evidence:
++      uri: repo:internal/worker/worker.go
++      message: metric.BackgroundFeedRefreshDuration.WithLabelValues(status).Observe(time.Since(startTime).Seconds())
++        recorded after RefreshFeed, when config.Opts.HasMetricsCollector().
+   - claim: miniflux#publisher-supplies-feeds
+     result: confirmed
+     evidence:
+@@ -130,18 +143,18 @@ observations:
+       message: fetcher.NewRequestBuilder ... ExecuteRequest(originalFeed.FeedURL) with
+         ETag/Last-Modified handling.
+   - claim: miniflux#pipeline-stores-entries
+-    result: contradicted
++    result: confirmed
+     evidence:
+       uri: repo:internal/reader/handler/handler.go
+       message: store.RefreshFeedEntries(...) after processor.ProcessFeedEntries.
+   - claim: miniflux#pipeline-notifies-integrations
+-    result: contradicted
++    result: confirmed
+     evidence:
+       uri: repo:internal/reader/handler/handler.go
+       message: go integration.PushEntries(originalFeed, newEntries, userIntegrations)
+         when new entries exist.
+   - claim: miniflux#hub-delivers-entries
+-    result: contradicted
++    result: confirmed
+     evidence:
+       uri: repo:internal/integration/integration.go
+   - claim: miniflux#webui-sends-saved-entry
+@@ -163,6 +176,13 @@ observations:
+     result: confirmed
+     evidence:
+       uri: repo:internal/database/postgresql.go
++  - claim: miniflux#storage-serves-metrics-collector
++    result: confirmed
++    evidence:
++      uri: repo:internal/metric/metric.go
++      message: GatherStorageMetrics polls store.CountUsers, CountAllFeedsWithErrors,
++        CountAllFeeds, CountAllEntries, and DBStats on a timer, started from
++        internal/cli/daemon.go.
+   - claim: miniflux#storage-manages-entries
+     result: confirmed
+     evidence:
+diff --git a/.yarramate/integrations/likec4/project.yaml b/.yarramate/integrations/likec4/project.yaml
+index 5a7524d..a9558cf 100644
+--- a/.yarramate/integrations/likec4/project.yaml
++++ b/.yarramate/integrations/likec4/project.yaml
+@@ -7,6 +7,7 @@ views:
+   - projection: .yarramate/projections/system-overview.yaml
+   - projection: .yarramate/projections/http-surfaces.yaml
+   - projection: .yarramate/projections/persistence.yaml
++  - projection: .yarramate/projections/observability.yaml
+   - id: feed-refresh-flow
+     projection: .yarramate/projections/feed-refresh-flow.yaml
+     dynamic:
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index e293368..92f331a 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -48,6 +48,9 @@ mappings:
+   - native: miniflux#mediaproxy-serves-reader
+     external: mediaproxyServesReader
+     type: relationship
++  - native: miniflux#metrics-collector
++    external: metricsCollector
++    type: concept
+   - native: miniflux#miniflux-server
+     external: minifluxServer
+     type: concept
+@@ -66,6 +69,9 @@ mappings:
+   - native: miniflux#pipeline-stores-entries
+     external: pipelineStoresEntries
+     type: relationship
++  - native: miniflux#pool-reports-refresh-metrics
++    external: poolReportsRefreshMetrics
++    type: relationship
+   - native: miniflux#pool-runs-refresh
+     external: poolRunsRefresh
+     type: relationship
+@@ -114,6 +120,9 @@ mappings:
+   - native: miniflux#server-composes-media-proxy
+     external: serverComposesMediaProxy
+     type: relationship
++  - native: miniflux#server-composes-metrics-collector
++    external: serverComposesMetricsCollector
++    type: relationship
+   - native: miniflux#server-composes-rest-api
+     external: serverComposesRestApi
+     type: relationship
+@@ -147,6 +156,9 @@ mappings:
+   - native: miniflux#storage-serves-greader
+     external: storageServesGreader
+     type: relationship
++  - native: miniflux#storage-serves-metrics-collector
++    external: storageServesMetricsCollector
++    type: relationship
+   - native: miniflux#storage-serves-restapi
+     external: storageServesRestapi
+     type: relationship
+diff --git a/.yarramate/projections/system-overview.yaml b/.yarramate/projections/system-overview.yaml
+index 804d709..3cb86d8 100644
+--- a/.yarramate/projections/system-overview.yaml
++++ b/.yarramate/projections/system-overview.yaml
+@@ -19,6 +19,7 @@ query:
+     - miniflux#feed-pipeline
+     - miniflux#integration-hub
+     - miniflux#storage
++    - miniflux#metrics-collector
+     - miniflux#postgresql
+     - miniflux#feed
+     - miniflux#entry

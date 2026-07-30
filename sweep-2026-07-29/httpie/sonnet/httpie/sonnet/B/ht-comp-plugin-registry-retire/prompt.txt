@@ -1,0 +1,3 @@
+Work in the repository at the current directory. It contains a committed .yarramate architecture workspace; the yarramate CLI is installed and can query it (status, context, check).
+
+Suppose the file httpie/plugins/registry.py were deleted from this repository with no other changes. State what that file provides, list every module that imports from it, explain what each importer uses it for, and summarise which user-facing capabilities of the http/https command and of the httpie maintenance command would break.

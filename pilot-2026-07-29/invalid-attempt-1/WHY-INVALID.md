@@ -1,0 +1,1 @@
+First pilot attempt (sonnet complete, haiku partial) invalidated: agents running under ~/work/... picked up path-keyed memory injections (graphify rule), stalling several runs at 2 turns. Sonnet cost ~$2.86. Rerun executed from tmp-based workdirs, verified hermetic by probe.

@@ -1,0 +1,98 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 0497ac3..9ed54a7 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -3,6 +3,10 @@
+ This document records all notable changes to [HTTPie](https://httpie.io).
+ This project adheres to [Semantic Versioning](https://semver.org/).
+ 
++## [Unreleased](https://github.com/httpie/cli/compare/3.2.4...master)
++
++- Fixed a bare `KeyError` traceback when reusing a session whose stored auth type belongs to an auth plugin that is no longer installed; a clear error is now shown instead.
++
+ ## [3.2.4](https://github.com/httpie/cli/compare/3.2.3...3.2.4) (2024-11-01)
+ 
+ - Fix default certs loading and unpin `requests`. ([#1596](https://github.com/httpie/cli/issues/1596))
+diff --git a/httpie/sessions.py b/httpie/sessions.py
+index 99dcdba..fa1f6a9 100644
+--- a/httpie/sessions.py
++++ b/httpie/sessions.py
+@@ -16,7 +16,7 @@ from requests.cookies import RequestsCookieJar, remove_cookie_by_name
+ from .context import Environment, LogLevel
+ from .cookies import HTTPieCookiePolicy
+ from .cli.dicts import HTTPHeadersDict
+-from .config import BaseConfigDict, DEFAULT_CONFIG_DIR
++from .config import BaseConfigDict, ConfigFileError, DEFAULT_CONFIG_DIR
+ from .utils import url_as_host
+ from .plugins.registry import plugin_manager
+ 
+@@ -275,7 +275,14 @@ class Session(BaseConfigDict):
+         if not auth or not auth['type']:
+             return
+ 
+-        plugin = plugin_manager.get_auth_plugin(auth['type'])()
++        try:
++            plugin = plugin_manager.get_auth_plugin(auth['type'])()
++        except KeyError:
++            raise ConfigFileError(
++                f'unknown auth plugin type "{auth["type"]}" referenced by session'
++                f' {self.session_id!r} ({self.path}): the plugin is not installed.'
++                f' Did you forget to install it?'
++            )
+ 
+         credentials = {'username': None, 'password': None}
+         try:
+diff --git a/tests/test_sessions.py b/tests/test_sessions.py
+index aa52434..3107946 100644
+--- a/tests/test_sessions.py
++++ b/tests/test_sessions.py
+@@ -16,6 +16,7 @@ from httpie.plugins import AuthPlugin
+ from httpie.plugins.builtin import HTTPBasicAuth
+ from httpie.plugins.registry import plugin_manager
+ from httpie.sessions import Session
++from httpie.status import ExitStatus
+ from httpie.utils import get_expired_cookies
+ from .test_auth_plugins import basic_auth
+ from .utils import DUMMY_HOST, HTTP_OK, MockEnvironment, http, mk_config_dir
+@@ -366,6 +367,41 @@ class TestSession(SessionTestBase):
+         assert updated_session['auth']['raw_auth'] == 'user:password'
+         plugin_manager.unregister(Plugin)
+ 
++    def test_session_with_uninstalled_auth_plugin(self, httpbin):
++        self.start_session(httpbin)
++        session_path = self.config_dir / 'test-session.json'
++
++        class Plugin(AuthPlugin):
++            auth_type = 'test-uninstalled'
++            auth_require = True
++
++            def get_auth(self, username=None, password=None):
++                return basic_auth()
++
++        plugin_manager.register(Plugin)
++        try:
++            r1 = http(
++                '--session', str(session_path),
++                httpbin + '/basic-auth/user/password',
++                '--auth-type', Plugin.auth_type,
++                '--auth', 'user:password',
++            )
++            assert HTTP_OK in r1
++        finally:
++            # Simulate the auth plugin having been uninstalled since the
++            # session was recorded.
++            plugin_manager.unregister(Plugin)
++
++        r2 = http(
++            '--session', str(session_path),
++            httpbin + '/basic-auth/user/password',
++            tolerate_error_exit_status=True,
++        )
++        assert r2.exit_status == ExitStatus.ERROR
++        assert 'Traceback' not in r2.stderr
++        assert 'test-uninstalled' in r2.stderr
++        assert str(session_path) in r2.stderr
++
+ 
+ class TestExpiredCookies(CookieTestBase):
+ 

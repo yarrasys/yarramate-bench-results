@@ -1,0 +1,3 @@
+Work in the repository at the current directory. Its README and documentation are available.
+
+Miniflux can deliver entries to third-party services such as Wallabag, Pinboard, and Telegram. Identify: (1) the Go package that implements this fan-out delivery; (2) the two exported functions that are its only entry points from the rest of the codebase; (3) for each of those functions, every call site that invokes it — one path runs after a feed refresh has persisted new entries, the other when a user saves a single entry from the web UI or from the REST API. Give the package import path, the two function names, and the file containing each call site.

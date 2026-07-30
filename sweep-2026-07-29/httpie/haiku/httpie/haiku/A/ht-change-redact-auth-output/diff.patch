@@ -1,0 +1,144 @@
+diff --git a/httpie/cli/definition.py b/httpie/cli/definition.py
+index 843b29c..78883bd 100644
+--- a/httpie/cli/definition.py
++++ b/httpie/cli/definition.py
+@@ -575,6 +575,22 @@ output_options.add_argument(
+ 
+     """,
+ )
++output_options.add_argument(
++    '--redact-auth',
++    dest='redact_auth',
++    action='store_true',
++    default=False,
++    short_help='Redact the value of the Authorization header in request output.',
++    help="""
++    Redact the Authorization header value in request output. This is useful when
++    sharing terminal transcripts or logs that may contain sensitive credentials.
++    The Authorization header will be replaced with a fixed placeholder.
++
++    Note: The actual request sent over the network will still contain the real
++    Authorization header value.
++
++    """,
++)
+ 
+ #######################################################################
+ # Sessions
+diff --git a/httpie/output/models.py b/httpie/output/models.py
+index e65199b..a9d5cac 100644
+--- a/httpie/output/models.py
++++ b/httpie/output/models.py
+@@ -24,6 +24,7 @@ class ProcessingOptions(NamedTuple):
+ 
+     json: bool = False
+     format_options: Dict[str, Any] = PARSED_DEFAULT_FORMAT_OPTIONS
++    redact_auth: bool = False
+ 
+     def get_prettify(self, env: Environment) -> List[str]:
+         if self.prettify is PRETTY_STDOUT_TTY_ONLY:
+diff --git a/httpie/output/streams.py b/httpie/output/streams.py
+index 8110938..ca07801 100644
+--- a/httpie/output/streams.py
++++ b/httpie/output/streams.py
+@@ -3,9 +3,10 @@ from itertools import chain
+ from typing import Callable, Iterable, Optional, Union
+ 
+ from .processing import Conversion, Formatting
++from .utils import redact_auth_header
+ from ..context import Environment
+ from ..encoding import smart_decode, smart_encode, UTF8
+-from ..models import HTTPMessage, OutputOptions
++from ..models import HTTPMessage, OutputOptions, RequestsMessageKind
+ from ..utils import parse_content_type_header
+ 
+ 
+@@ -35,22 +36,28 @@ class BaseStream(metaclass=ABCMeta):
+         msg: HTTPMessage,
+         output_options: OutputOptions,
+         on_body_chunk_downloaded: Callable[[bytes], None] = None,
++        redact_auth: bool = False,
+         **kwargs
+     ):
+         """
+         :param msg: a :class:`models.HTTPMessage` subclass
+         :param output_options: a :class:`OutputOptions` instance to represent
+                                which parts of the message is printed.
++        :param redact_auth: whether to redact the Authorization header value
+         """
+         assert output_options.any()
+         self.msg = msg
+         self.output_options = output_options
+         self.on_body_chunk_downloaded = on_body_chunk_downloaded
++        self.redact_auth = redact_auth
+         self.extra_options = kwargs
+ 
+     def get_headers(self) -> bytes:
+         """Return the headers' bytes."""
+-        return self.msg.headers.encode()
++        headers = self.msg.headers
++        if self.redact_auth and self.output_options.kind == RequestsMessageKind.REQUEST:
++            headers = redact_auth_header(headers)
++        return headers.encode()
+ 
+     def get_metadata(self) -> bytes:
+         """Return the message metadata."""
+@@ -188,8 +195,10 @@ class PrettyStream(EncodedStream):
+         self.conversion = conversion
+ 
+     def get_headers(self) -> bytes:
+-        return self.formatting.format_headers(
+-            self.msg.headers).encode(self.output_encoding)
++        headers = self.msg.headers
++        if self.redact_auth and self.output_options.kind == RequestsMessageKind.REQUEST:
++            headers = redact_auth_header(headers)
++        return self.formatting.format_headers(headers).encode(self.output_encoding)
+ 
+     def get_metadata(self) -> bytes:
+         return self.formatting.format_metadata(
+diff --git a/httpie/output/utils.py b/httpie/output/utils.py
+index 875e885..c1bb62b 100644
+--- a/httpie/output/utils.py
++++ b/httpie/output/utils.py
+@@ -5,6 +5,8 @@ from typing import Tuple
+ from ..utils import load_json_preserve_order_and_dupe_keys
+ from .lexers.json import PREFIX_REGEX
+ 
++REDACTED_PLACEHOLDER = '<redacted>'
++
+ 
+ def load_prefixed_json(data: str) -> Tuple[str, json.JSONDecoder]:
+     """Simple JSON loading from `data`.
+@@ -35,3 +37,20 @@ def parse_prefixed_json(data: str) -> Tuple[str, str]:
+     data_prefix = matches[0] if matches else ''
+     body = data[len(data_prefix):]
+     return data_prefix, body
++
++
++def redact_auth_header(headers: str) -> str:
++    """Redact the Authorization header value in the headers string.
++
++    Replaces the value of any Authorization header with a placeholder,
++    while preserving the header name and structure.
++    """
++    lines = headers.split('\r\n')
++    redacted_lines = []
++    for line in lines:
++        if line.lower().startswith('authorization:'):
++            parts = line.split(':', 1)
++            redacted_lines.append(f'{parts[0]}: {REDACTED_PLACEHOLDER}')
++        else:
++            redacted_lines.append(line)
++    return '\r\n'.join(redacted_lines)
+diff --git a/httpie/output/writer.py b/httpie/output/writer.py
+index 4a2949b..3e6281e 100644
+--- a/httpie/output/writer.py
++++ b/httpie/output/writer.py
+@@ -138,6 +138,7 @@ def build_output_stream_for_message(
+     )
+     if extra_stream_kwargs:
+         stream_kwargs.update(extra_stream_kwargs)
++    stream_kwargs['redact_auth'] = processing_options.redact_auth
+     yield from stream_class(
+         msg=message_type(requests_message),
+         output_options=output_options,

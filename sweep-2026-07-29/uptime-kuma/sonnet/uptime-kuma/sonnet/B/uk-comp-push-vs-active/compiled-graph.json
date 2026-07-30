@@ -1,0 +1,1728 @@
+{
+  "format": "yarramate/graph/v2",
+  "profiles": [
+    "yarramate/core@0.1"
+  ],
+  "documents": [
+    {
+      "id": "uptime-kuma",
+      "source": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "uptime-kuma#agent-pushes-heartbeat",
+      "type": "relationship"
+    },
+    {
+      "id": "uptime-kuma#app-database",
+      "type": "concept"
+    },
+    {
+      "id": "uptime-kuma#core-accesses-heartbeats",
+      "type": "relationship"
+    },
+    {
+      "id": "uptime-kuma#core-manages-config",
+      "type": "relationship"
+    },
+    {
+      "id": "uptime-kuma#core-realizes-status-publication",
+      "type": "relationship"
+    },
+    {
+      "id": "uptime-kuma#core-serves-scraper",
+      "type": "relationship"
+    },
+    {
+      "id": "uptime-kuma#core-serves-webapp",
+      "type": "relationship"
+    },
+    {
+      "id": "uptime-kuma#core-starts-monitors",
+      "type": "relationship"
+    },
+    {
+      "id": "uptime-kuma#core-streams-events",
+      "type": "relationship"
+    },
+    {
+      "id": "uptime-kuma#db-persists-config",
+      "type": "relationship"
+    },
+    {
+      "id": "uptime-kuma#db-persists-heartbeats",
+      "type": "relationship"
+    },
+    {
+      "id": "uptime-kuma#docker-runtime",
+      "type": "concept"
+    },
+    {
+      "id": "uptime-kuma#engine-probes-target",
+      "type": "relationship"
+    },
+    {
+      "id": "uptime-kuma#engine-reads-config",
+      "type": "relationship"
+    },
+    {
+      "id": "uptime-kuma#engine-realizes-monitoring",
+      "type": "relationship"
+    },
+    {
+      "id": "uptime-kuma#engine-records-heartbeats",
+      "type": "relationship"
+    },
+    {
+      "id": "uptime-kuma#engine-triggers-notifications",
+      "type": "relationship"
+    },
+    {
+      "id": "uptime-kuma#heartbeat-history",
+      "type": "concept"
+    },
+    {
+      "id": "uptime-kuma#hub-delivers-alerts",
+      "type": "relationship"
+    },
+    {
+      "id": "uptime-kuma#metrics-scraper",
+      "type": "concept"
+    },
+    {
+      "id": "uptime-kuma#monitor-config",
+      "type": "concept"
+    },
+    {
+      "id": "uptime-kuma#monitor-engine",
+      "type": "concept"
+    },
+    {
+      "id": "uptime-kuma#monitored-target",
+      "type": "concept"
+    },
+    {
+      "id": "uptime-kuma#monitoring-serves-operator",
+      "type": "relationship"
+    },
+    {
+      "id": "uptime-kuma#notification-channel",
+      "type": "concept"
+    },
+    {
+      "id": "uptime-kuma#notification-hub",
+      "type": "concept"
+    },
+    {
+      "id": "uptime-kuma#operator",
+      "type": "concept"
+    },
+    {
+      "id": "uptime-kuma#push-agent",
+      "type": "concept"
+    },
+    {
+      "id": "uptime-kuma#runtime-hosts-core",
+      "type": "relationship"
+    },
+    {
+      "id": "uptime-kuma#server-core",
+      "type": "concept"
+    },
+    {
+      "id": "uptime-kuma#status-publication",
+      "type": "concept"
+    },
+    {
+      "id": "uptime-kuma#status-serves-visitor",
+      "type": "relationship"
+    },
+    {
+      "id": "uptime-kuma#status-visitor",
+      "type": "concept"
+    },
+    {
+      "id": "uptime-kuma#ui-serves-operator",
+      "type": "relationship"
+    },
+    {
+      "id": "uptime-kuma#uptime-monitoring",
+      "type": "concept"
+    },
+    {
+      "id": "uptime-kuma#web-app",
+      "type": "concept"
+    }
+  ],
+  "claims": [
+    {
+      "id": "uptime-kuma#agent-pushes-heartbeat",
+      "subject": "uptime-kuma#push-agent",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "uptime-kuma#server-core"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/15",
+        "line": 213,
+        "column": 5
+      }
+    },
+    {
+      "id": "uptime-kuma#agent-pushes-heartbeat~content",
+      "subject": "uptime-kuma#agent-pushes-heartbeat",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "passive heartbeat pushes to /api/push/:pushToken"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/15/content",
+        "line": 217,
+        "column": 14
+      }
+    },
+    {
+      "id": "uptime-kuma#agent-pushes-heartbeat~description",
+      "subject": "uptime-kuma#agent-pushes-heartbeat",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Push monitors are satisfied by inbound calls instead of active probing (server/routers/api-router.js)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/15/description",
+        "line": 218,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#app-database~description",
+      "subject": "uptime-kuma#app-database",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Relational store accessed through knex and redbean-node (server/database.js). SQLite is the default (embedded kuma.db); MariaDB and embedded MariaDB are supported alternatives."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/14/description",
+        "line": 99,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#app-database~kind",
+      "subject": "uptime-kuma#app-database",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#systemSoftware"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/14/kind",
+        "line": 97,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#app-database~name",
+      "subject": "uptime-kuma#app-database",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Application database"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/14/name",
+        "line": 98,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#core-accesses-heartbeats",
+      "subject": "uptime-kuma#server-core",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "uptime-kuma#heartbeat-history"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/14",
+        "line": 205,
+        "column": 5
+      }
+    },
+    {
+      "id": "uptime-kuma#core-accesses-heartbeats~description",
+      "subject": "uptime-kuma#core-accesses-heartbeats",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Reads history for dashboards, badges, and status pages; records heartbeats received on the push endpoint."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/14/description",
+        "line": 210,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#core-accesses-heartbeats~mode",
+      "subject": "uptime-kuma#core-accesses-heartbeats",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/14/mode",
+        "line": 209,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#core-manages-config",
+      "subject": "uptime-kuma#server-core",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "uptime-kuma#monitor-config"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/13",
+        "line": 197,
+        "column": 5
+      }
+    },
+    {
+      "id": "uptime-kuma#core-manages-config~description",
+      "subject": "uptime-kuma#core-manages-config",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Socket handlers create, update, and delete monitors, notifications, status pages, and related settings."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/13/description",
+        "line": 202,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#core-manages-config~mode",
+      "subject": "uptime-kuma#core-manages-config",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/13/mode",
+        "line": 201,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#core-realizes-status-publication",
+      "subject": "uptime-kuma#server-core",
+      "predicate": "yarramate/core@0.1#realization",
+      "object": {
+        "ref": "uptime-kuma#status-publication"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/5",
+        "line": 142,
+        "column": 5
+      }
+    },
+    {
+      "id": "uptime-kuma#core-realizes-status-publication~description",
+      "subject": "uptime-kuma#core-realizes-status-publication",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Implemented by the status page and badge HTTP routers (server/routers/status-page-router.js, server/routers/api-router.js)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/5/description",
+        "line": 146,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#core-serves-scraper",
+      "subject": "uptime-kuma#server-core",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "uptime-kuma#metrics-scraper"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/16",
+        "line": 221,
+        "column": 5
+      }
+    },
+    {
+      "id": "uptime-kuma#core-serves-scraper~description",
+      "subject": "uptime-kuma#core-serves-scraper",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Exposes Prometheus metrics at /metrics behind API-key/basic authentication (server/server.js)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/16/description",
+        "line": 225,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#core-serves-webapp",
+      "subject": "uptime-kuma#server-core",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "uptime-kuma#web-app"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/1",
+        "line": 117,
+        "column": 5
+      }
+    },
+    {
+      "id": "uptime-kuma#core-serves-webapp~description",
+      "subject": "uptime-kuma#core-serves-webapp",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Serves the built SPA assets and exposes the Socket.IO API the SPA uses for all management operations."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/1/description",
+        "line": 121,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#core-starts-monitors",
+      "subject": "uptime-kuma#server-core",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "uptime-kuma#monitor-engine"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/7",
+        "line": 154,
+        "column": 5
+      }
+    },
+    {
+      "id": "uptime-kuma#core-starts-monitors~content",
+      "subject": "uptime-kuma#core-starts-monitors",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "start, restart, and stop commands for per-monitor check loops"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/7/content",
+        "line": 158,
+        "column": 14
+      }
+    },
+    {
+      "id": "uptime-kuma#core-starts-monitors~description",
+      "subject": "uptime-kuma#core-starts-monitors",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Starts, restarts, and stops per-monitor check loops at server startup and on operator commands (startMonitors/startMonitor in server/server.js)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/7/description",
+        "line": 159,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#core-streams-events",
+      "subject": "uptime-kuma#server-core",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "uptime-kuma#web-app"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/2",
+        "line": 124,
+        "column": 5
+      }
+    },
+    {
+      "id": "uptime-kuma#core-streams-events~content",
+      "subject": "uptime-kuma#core-streams-events",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "live heartbeat, uptime, and status events over Socket.IO"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/2/content",
+        "line": 128,
+        "column": 14
+      }
+    },
+    {
+      "id": "uptime-kuma#core-streams-events~description",
+      "subject": "uptime-kuma#core-streams-events",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Heartbeat results and aggregate statistics are pushed to connected dashboard sessions in real time."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/2/description",
+        "line": 129,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#db-persists-config",
+      "subject": "uptime-kuma#app-database",
+      "predicate": "yarramate/core@0.1#realization",
+      "object": {
+        "ref": "uptime-kuma#monitor-config"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/17",
+        "line": 228,
+        "column": 5
+      }
+    },
+    {
+      "id": "uptime-kuma#db-persists-config~description",
+      "subject": "uptime-kuma#db-persists-config",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Configuration tables are held in the relational store."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/17/description",
+        "line": 232,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#db-persists-heartbeats",
+      "subject": "uptime-kuma#app-database",
+      "predicate": "yarramate/core@0.1#realization",
+      "object": {
+        "ref": "uptime-kuma#heartbeat-history"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/18",
+        "line": 233,
+        "column": 5
+      }
+    },
+    {
+      "id": "uptime-kuma#db-persists-heartbeats~description",
+      "subject": "uptime-kuma#db-persists-heartbeats",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Heartbeat and aggregate stat tables are held in the relational store."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/18/description",
+        "line": 237,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#docker-runtime~description",
+      "subject": "uptime-kuma#docker-runtime",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Official deployment as the louislam/uptime-kuma container image: a single Node.js process (node server/server.js) exposing port 3001 with persistent state under the /app/data volume (compose.yaml, docker/dockerfile)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/15/description",
+        "line": 106,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#docker-runtime~kind",
+      "subject": "uptime-kuma#docker-runtime",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#node"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/15/kind",
+        "line": 104,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#docker-runtime~name",
+      "subject": "uptime-kuma#docker-runtime",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Docker runtime"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/15/name",
+        "line": 105,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#engine-probes-target",
+      "subject": "uptime-kuma#monitor-engine",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "uptime-kuma#monitored-target"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/8",
+        "line": 163,
+        "column": 5
+      }
+    },
+    {
+      "id": "uptime-kuma#engine-probes-target~content",
+      "subject": "uptime-kuma#engine-probes-target",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "health probes (HTTP(S), TCP, DNS, ping, MQTT, SNMP, database, and other checks)"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/8/content",
+        "line": 167,
+        "column": 14
+      }
+    },
+    {
+      "id": "uptime-kuma#engine-probes-target~description",
+      "subject": "uptime-kuma#engine-probes-target",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Each monitor type actively probes its configured target on an interval."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/8/description",
+        "line": 168,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#engine-reads-config",
+      "subject": "uptime-kuma#monitor-engine",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "uptime-kuma#monitor-config"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/10",
+        "line": 177,
+        "column": 5
+      }
+    },
+    {
+      "id": "uptime-kuma#engine-reads-config~description",
+      "subject": "uptime-kuma#engine-reads-config",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Check loops are driven by the persisted monitor definitions."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/10/description",
+        "line": 182,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#engine-reads-config~mode",
+      "subject": "uptime-kuma#engine-reads-config",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/10/mode",
+        "line": 181,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#engine-realizes-monitoring",
+      "subject": "uptime-kuma#monitor-engine",
+      "predicate": "yarramate/core@0.1#realization",
+      "object": {
+        "ref": "uptime-kuma#uptime-monitoring"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/4",
+        "line": 137,
+        "column": 5
+      }
+    },
+    {
+      "id": "uptime-kuma#engine-realizes-monitoring~description",
+      "subject": "uptime-kuma#engine-realizes-monitoring",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The check loop and monitor types implement the monitoring service."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/4/description",
+        "line": 141,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#engine-records-heartbeats",
+      "subject": "uptime-kuma#monitor-engine",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "uptime-kuma#heartbeat-history"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/9",
+        "line": 169,
+        "column": 5
+      }
+    },
+    {
+      "id": "uptime-kuma#engine-records-heartbeats~description",
+      "subject": "uptime-kuma#engine-records-heartbeats",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Writes a heartbeat per check, reads the previous beat, and maintains aggregated uptime statistics."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/9/description",
+        "line": 174,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#engine-records-heartbeats~mode",
+      "subject": "uptime-kuma#engine-records-heartbeats",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/9/mode",
+        "line": 173,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#engine-triggers-notifications",
+      "subject": "uptime-kuma#monitor-engine",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "uptime-kuma#notification-hub"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/11",
+        "line": 183,
+        "column": 5
+      }
+    },
+    {
+      "id": "uptime-kuma#engine-triggers-notifications~content",
+      "subject": "uptime-kuma#engine-triggers-notifications",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "notification dispatch requests on important status changes"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/11/content",
+        "line": 187,
+        "column": 14
+      }
+    },
+    {
+      "id": "uptime-kuma#engine-triggers-notifications~description",
+      "subject": "uptime-kuma#engine-triggers-notifications",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "On important status changes (and on the configured resend interval) the engine dispatches notifications, suppressed during maintenance."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/11/description",
+        "line": 188,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#heartbeat-history~description",
+      "subject": "uptime-kuma#heartbeat-history",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Per-check heartbeat records and aggregated uptime/response statistics (heartbeat and stat tables)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/13/description",
+        "line": 93,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#heartbeat-history~kind",
+      "subject": "uptime-kuma#heartbeat-history",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/13/kind",
+        "line": 91,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#heartbeat-history~name",
+      "subject": "uptime-kuma#heartbeat-history",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Heartbeat history"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/13/name",
+        "line": 92,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#hub-delivers-alerts",
+      "subject": "uptime-kuma#notification-hub",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "uptime-kuma#notification-channel"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/12",
+        "line": 191,
+        "column": 5
+      }
+    },
+    {
+      "id": "uptime-kuma#hub-delivers-alerts~content",
+      "subject": "uptime-kuma#hub-delivers-alerts",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "alert and recovery messages"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/12/content",
+        "line": 195,
+        "column": 14
+      }
+    },
+    {
+      "id": "uptime-kuma#hub-delivers-alerts~description",
+      "subject": "uptime-kuma#hub-delivers-alerts",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The matching provider formats and delivers the message per channel."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/12/description",
+        "line": 196,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#metrics-scraper~description",
+      "subject": "uptime-kuma#metrics-scraper",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "External Prometheus-compatible collector scraping the /metrics endpoint. Assumed consumer; only the endpoint is present in the repository."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/11/description",
+        "line": 80,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#metrics-scraper~kind",
+      "subject": "uptime-kuma#metrics-scraper",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/11/kind",
+        "line": 78,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#metrics-scraper~name",
+      "subject": "uptime-kuma#metrics-scraper",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Metrics scraper"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/11/name",
+        "line": 79,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#monitor-config~description",
+      "subject": "uptime-kuma#monitor-config",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Monitors, notification settings, users, tags, status pages, and maintenance windows as defined by the schema in db/knex_init_db.js and db/knex_migrations/."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/12/description",
+        "line": 86,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#monitor-config~kind",
+      "subject": "uptime-kuma#monitor-config",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/12/kind",
+        "line": 84,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#monitor-config~name",
+      "subject": "uptime-kuma#monitor-config",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Monitor configuration"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/12/name",
+        "line": 85,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#monitor-engine~description",
+      "subject": "uptime-kuma#monitor-engine",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Per-monitor check loop (server/model/monitor.js) with pluggable check types under server/monitor-types/ (HTTP, TCP, DNS, ping, MQTT, SNMP, gRPC, databases, and more); computes uptime and drives alerting."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/6/description",
+        "line": 47,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#monitor-engine~kind",
+      "subject": "uptime-kuma#monitor-engine",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/6/kind",
+        "line": 45,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#monitor-engine~name",
+      "subject": "uptime-kuma#monitor-engine",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Monitor engine"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/6/name",
+        "line": 46,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#monitored-target~description",
+      "subject": "uptime-kuma#monitored-target",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "External service or host being probed. Outside the repository boundary; represented by the integration points in server/monitor-types/."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/8/description",
+        "line": 61,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#monitored-target~kind",
+      "subject": "uptime-kuma#monitored-target",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/8/kind",
+        "line": 59,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#monitored-target~name",
+      "subject": "uptime-kuma#monitored-target",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Monitored target"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/8/name",
+        "line": 60,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#monitoring-serves-operator",
+      "subject": "uptime-kuma#uptime-monitoring",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "uptime-kuma#operator"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/3",
+        "line": 132,
+        "column": 5
+      }
+    },
+    {
+      "id": "uptime-kuma#monitoring-serves-operator~description",
+      "subject": "uptime-kuma#monitoring-serves-operator",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The monitoring service is operated for and consumed by the operator."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/3/description",
+        "line": 136,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#notification-channel~description",
+      "subject": "uptime-kuma#notification-channel",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "External delivery services (Telegram, Slack, SMTP, PagerDuty, webhooks, and others) that receive alert and recovery messages. Outside the repository boundary."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/9/description",
+        "line": 67,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#notification-channel~kind",
+      "subject": "uptime-kuma#notification-channel",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationService"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/9/kind",
+        "line": 65,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#notification-channel~name",
+      "subject": "uptime-kuma#notification-channel",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Notification channels"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/9/name",
+        "line": 66,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#notification-hub~description",
+      "subject": "uptime-kuma#notification-hub",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Provider registry and dispatch (server/notification.js) fanning alerts out to ~99 notification provider integrations under server/notification-providers/."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/7/description",
+        "line": 54,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#notification-hub~kind",
+      "subject": "uptime-kuma#notification-hub",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/7/kind",
+        "line": 52,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#notification-hub~name",
+      "subject": "uptime-kuma#notification-hub",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Notification hub"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/7/name",
+        "line": 53,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#operator~description",
+      "subject": "uptime-kuma#operator",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Self-hosting administrator who signs in to the dashboard (JWT login with optional 2FA) to configure monitors, notifications, status pages, and maintenance windows."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/0/description",
+        "line": 8,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#operator~kind",
+      "subject": "uptime-kuma#operator",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#businessActor"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/0/kind",
+        "line": 6,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#operator~name",
+      "subject": "uptime-kuma#operator",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Operator"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/0/name",
+        "line": 7,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#push-agent~description",
+      "subject": "uptime-kuma#push-agent",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "External system that reports its own liveness by calling the passive push endpoint /api/push/:pushToken. Outside the repository boundary."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/10/description",
+        "line": 74,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#push-agent~kind",
+      "subject": "uptime-kuma#push-agent",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/10/kind",
+        "line": 72,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#push-agent~name",
+      "subject": "uptime-kuma#push-agent",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Push agent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/10/name",
+        "line": 73,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#runtime-hosts-core",
+      "subject": "uptime-kuma#docker-runtime",
+      "predicate": "yarramate/core@0.1#assignment",
+      "object": {
+        "ref": "uptime-kuma#server-core"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/19",
+        "line": 238,
+        "column": 5
+      }
+    },
+    {
+      "id": "uptime-kuma#runtime-hosts-core~description",
+      "subject": "uptime-kuma#runtime-hosts-core",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "One container, one Node.js process: server core, monitor engine, and notification hub all run in this process; SQLite data lives on the /app/data volume."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/19/description",
+        "line": 242,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#server-core~description",
+      "subject": "uptime-kuma#server-core",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "UptimeKumaServer singleton (server/uptime-kuma-server.js) wiring Express and Socket.IO; owns authentication, socket handlers, HTTP routers (status pages, badges, push endpoint, /metrics), and serves the built SPA."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/5/description",
+        "line": 39,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#server-core~kind",
+      "subject": "uptime-kuma#server-core",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/5/kind",
+        "line": 37,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#server-core~name",
+      "subject": "uptime-kuma#server-core",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Server core"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/5/name",
+        "line": 38,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#status-publication~description",
+      "subject": "uptime-kuma#status-publication",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Public status pages, incident history, SVG badges, and RSS feeds derived from monitor state."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/3/description",
+        "line": 27,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#status-publication~kind",
+      "subject": "uptime-kuma#status-publication",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationService"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/3/kind",
+        "line": 25,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#status-publication~name",
+      "subject": "uptime-kuma#status-publication",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Status publication"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/3/name",
+        "line": 26,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#status-serves-visitor",
+      "subject": "uptime-kuma#status-publication",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "uptime-kuma#status-visitor"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/6",
+        "line": 149,
+        "column": 5
+      }
+    },
+    {
+      "id": "uptime-kuma#status-serves-visitor~description",
+      "subject": "uptime-kuma#status-serves-visitor",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Public, unauthenticated status pages, badges, and RSS feeds."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/6/description",
+        "line": 153,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#status-visitor~description",
+      "subject": "uptime-kuma#status-visitor",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Anonymous consumer of public status pages, badges, and RSS feeds; no authentication required."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/1/description",
+        "line": 15,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#status-visitor~kind",
+      "subject": "uptime-kuma#status-visitor",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#businessActor"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/1/kind",
+        "line": 13,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#status-visitor~name",
+      "subject": "uptime-kuma#status-visitor",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Status page visitor"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/1/name",
+        "line": 14,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#ui-serves-operator",
+      "subject": "uptime-kuma#web-app",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "uptime-kuma#operator"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/0",
+        "line": 112,
+        "column": 5
+      }
+    },
+    {
+      "id": "uptime-kuma#ui-serves-operator~description",
+      "subject": "uptime-kuma#ui-serves-operator",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The dashboard SPA is the operator's management surface."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/0/description",
+        "line": 116,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#uptime-monitoring~description",
+      "subject": "uptime-kuma#uptime-monitoring",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Scheduled probing of configured targets with uptime history, response statistics, certificate expiry tracking, and alerting on status change."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/2/description",
+        "line": 21,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#uptime-monitoring~kind",
+      "subject": "uptime-kuma#uptime-monitoring",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationService"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/2/kind",
+        "line": 19,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#uptime-monitoring~name",
+      "subject": "uptime-kuma#uptime-monitoring",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Uptime monitoring"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/2/name",
+        "line": 20,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#web-app~description",
+      "subject": "uptime-kuma#web-app",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Vue 3 single-page application (src/) built with Vite; management UI and live charts, communicating with the server over Socket.IO."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/4/description",
+        "line": 33,
+        "column": 18
+      }
+    },
+    {
+      "id": "uptime-kuma#web-app~kind",
+      "subject": "uptime-kuma#web-app",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/4/kind",
+        "line": 31,
+        "column": 11
+      }
+    },
+    {
+      "id": "uptime-kuma#web-app~name",
+      "subject": "uptime-kuma#web-app",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Dashboard SPA"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "uptime-kuma",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/uptime-kuma/sonnet/uptime-kuma/sonnet/B/uk-comp-push-vs-active/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/4/name",
+        "line": 32,
+        "column": 11
+      }
+    }
+  ]
+}

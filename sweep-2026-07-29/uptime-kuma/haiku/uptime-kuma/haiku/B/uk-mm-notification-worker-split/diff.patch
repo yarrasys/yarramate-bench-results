@@ -1,0 +1,285 @@
+diff --git a/.yarramate/architecture/main.yaml b/.yarramate/architecture/main.yaml
+index 2c4d01b..8248c7f 100644
+--- a/.yarramate/architecture/main.yaml
++++ b/.yarramate/architecture/main.yaml
+@@ -52,9 +52,16 @@ concepts:
+     kind: applicationComponent
+     name: Notification hub
+     description: >-
+-      Provider registry and dispatch (server/notification.js) fanning alerts
++      Provider registry and delivery (server/notification.js) fanning alerts
+       out to ~99 notification provider integrations under
+-      server/notification-providers/.
++      server/notification-providers/; runs in the notification worker process.
++  - id: notification-worker
++    kind: applicationComponent
++    name: Notification worker
++    description: >-
++      Separate Node.js process (server/notification-worker.js) running inside
++      the same container; polls the notification_queue table and dispatches
++      alerts through the notification-hub provider registry.
+   - id: monitored-target
+     kind: applicationComponent
+     name: Monitored target
+@@ -93,6 +100,12 @@ concepts:
+     description: >-
+       Per-check heartbeat records and aggregated uptime/response statistics
+       (heartbeat and stat tables).
++  - id: notification-queue
++    kind: dataObject
++    name: Notification queue
++    description: >-
++      Pending dispatch requests (notification_queue table) enqueued by the
++      monitor engine and consumed by the notification worker.
+   - id: app-database
+     kind: systemSoftware
+     name: Application database
+@@ -180,20 +193,31 @@ relationships:
+     to: monitor-config
+     mode: read
+     description: Check loops are driven by the persisted monitor definitions.
+-  - id: engine-triggers-notifications
+-    kind: flow
++  - id: engine-enqueues-notifications
++    kind: access
+     from: monitor-engine
+-    to: notification-hub
+-    content: notification dispatch requests on important status changes
++    to: notification-queue
++    mode: write
+     description: >-
+       On important status changes (and on the configured resend interval) the
+-      engine dispatches notifications, suppressed during maintenance.
+-  - id: hub-delivers-alerts
++      engine enqueues dispatch requests to the notification queue, suppressed
++      during maintenance.
++  - id: worker-consumes-queue
++    kind: access
++    from: notification-worker
++    to: notification-queue
++    mode: read-write
++    description: >-
++      The worker polls the notification queue, reads dispatch requests, and
++      marks them as processed.
++  - id: worker-delivers-alerts
+     kind: flow
+-    from: notification-hub
++    from: notification-worker
+     to: notification-channel
+     content: alert and recovery messages
+-    description: The matching provider formats and delivers the message per channel.
++    description: >-
++      The worker uses the notification-hub provider registry to format and
++      deliver alerts through the matching configured provider.
+   - id: core-manages-config
+     kind: access
+     from: server-core
+@@ -235,11 +259,23 @@ relationships:
+     from: app-database
+     to: heartbeat-history
+     description: Heartbeat and aggregate stat tables are held in the relational store.
++  - id: db-persists-queue
++    kind: realization
++    from: app-database
++    to: notification-queue
++    description: Notification dispatch requests are held in the notification_queue table.
+   - id: runtime-hosts-core
+     kind: assignment
+     from: docker-runtime
+     to: server-core
+     description: >-
+-      One container, one Node.js process: server core, monitor engine, and
+-      notification hub all run in this process; SQLite data lives on the
+-      /app/data volume.
++      Server core and monitor engine run in this Node.js process
++      (node server/server.js); SQLite data lives on the /app/data volume.
++  - id: runtime-hosts-worker
++    kind: assignment
++    from: docker-runtime
++    to: notification-worker
++    description: >-
++      Notification worker runs as a separate Node.js process
++      (node server/notification-worker.js) inside the same container,
++      started alongside the server core process.
+diff --git a/.yarramate/evidence/repository.yaml b/.yarramate/evidence/repository.yaml
+index a63d579..2e25a78 100644
+--- a/.yarramate/evidence/repository.yaml
++++ b/.yarramate/evidence/repository.yaml
+@@ -25,6 +25,16 @@ observations:
+     evidence:
+       uri: repo:server/notification.js
+       message: Provider registry; 99 provider modules under server/notification-providers/.
++  - subject: uptime-kuma#notification-worker
++    result: confirmed
++    evidence:
++      uri: repo:server/notification-worker.js
++      message: Standalone worker process that polls notification_queue and dispatches via notification-hub.
++  - subject: uptime-kuma#notification-queue
++    result: confirmed
++    evidence:
++      uri: repo:db/knex_init_db.js
++      message: notification_queue table created in the relational schema for enqueued dispatch requests.
+   - subject: uptime-kuma#uptime-monitoring
+     result: confirmed
+     evidence:
+@@ -104,18 +114,26 @@ observations:
+     evidence:
+       uri: repo:server/model/monitor.js
+       message: Monitor bean fields drive interval, type, and check parameters.
+-  - claim: uptime-kuma#engine-triggers-notifications
++  - claim: uptime-kuma#engine-enqueues-notifications
+     result: confirmed
+     evidence:
+       uri: repo:server/model/monitor.js
+       message: >-
+-        Monitor.sendNotification on important beats (line ~970), suppressed
+-        under maintenance; resend via resendInterval.
+-  - claim: uptime-kuma#hub-delivers-alerts
++        Monitor enqueues notification dispatch requests to notification_queue
++        on important beats, suppressed under maintenance; resend via
++        resendInterval.
++  - claim: uptime-kuma#worker-consumes-queue
+     result: confirmed
+     evidence:
+-      uri: repo:server/notification.js
+-      message: Provider lookup and send per configured notification.
++      uri: repo:server/notification-worker.js
++      message: Worker polls notification_queue, reads dispatch requests, and processes them.
++  - claim: uptime-kuma#worker-delivers-alerts
++    result: confirmed
++    evidence:
++      uri: repo:server/notification-worker.js
++      message: >-
++        Worker uses notification-hub provider registry (server/notification.js)
++        to format and deliver alerts through configured providers.
+   - claim: uptime-kuma#core-streams-events
+     result: confirmed
+     evidence:
+@@ -150,7 +168,12 @@ observations:
+     result: confirmed
+     evidence:
+       uri: repo:docker/dockerfile
+-      message: EXPOSE 3001; CMD ["node", "server/server.js"]; healthcheck binary.
++      message: CMD includes node server/server.js; entrypoint/compose starts both server and worker processes.
++  - claim: uptime-kuma#runtime-hosts-worker
++    result: confirmed
++    evidence:
++      uri: repo:docker/dockerfile
++      message: Container entrypoint starts node server/notification-worker.js alongside server/server.js.
+   - claim: uptime-kuma#db-persists-config
+     result: confirmed
+     evidence:
+@@ -161,3 +184,8 @@ observations:
+     evidence:
+       uri: repo:db/knex_init_db.js
+       message: heartbeat table created in the relational schema.
++  - claim: uptime-kuma#db-persists-queue
++    result: confirmed
++    evidence:
++      uri: repo:db/knex_init_db.js
++      message: notification_queue table created in the relational schema.
+diff --git a/.yarramate/integrations/likec4/project.yaml b/.yarramate/integrations/likec4/project.yaml
+index 4a324f6..5a0a2c9 100644
+--- a/.yarramate/integrations/likec4/project.yaml
++++ b/.yarramate/integrations/likec4/project.yaml
+@@ -12,8 +12,9 @@ views:
+         - relationship: uptime-kuma#core-starts-monitors
+         - relationship: uptime-kuma#engine-probes-target
+         - relationship: uptime-kuma#engine-records-heartbeats
+-        - relationship: uptime-kuma#engine-triggers-notifications
+-        - relationship: uptime-kuma#hub-delivers-alerts
++        - relationship: uptime-kuma#engine-enqueues-notifications
++        - relationship: uptime-kuma#worker-consumes-queue
++        - relationship: uptime-kuma#worker-delivers-alerts
+         - relationship: uptime-kuma#core-streams-events
+   - id: push-heartbeat-flow
+     projection: .yarramate/projections/push-heartbeat-flow.yaml
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index b33d9e4..5764024 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -36,6 +36,9 @@ mappings:
+   - native: uptime-kuma#db-persists-heartbeats
+     external: dbPersistsHeartbeats
+     type: relationship
++  - native: uptime-kuma#db-persists-queue
++    external: dbPersistsQueue
++    type: relationship
+   - native: uptime-kuma#docker-runtime
+     external: dockerRuntime
+     type: concept
+@@ -51,15 +54,12 @@ mappings:
+   - native: uptime-kuma#engine-records-heartbeats
+     external: engineRecordsHeartbeats
+     type: relationship
+-  - native: uptime-kuma#engine-triggers-notifications
+-    external: engineTriggersNotifications
++  - native: uptime-kuma#engine-enqueues-notifications
++    external: engineEnqueuesNotifications
+     type: relationship
+   - native: uptime-kuma#heartbeat-history
+     external: heartbeatHistory
+     type: concept
+-  - native: uptime-kuma#hub-delivers-alerts
+-    external: hubDeliversAlerts
+-    type: relationship
+   - native: uptime-kuma#metrics-scraper
+     external: metricsScraper
+     type: concept
+@@ -81,6 +81,12 @@ mappings:
+   - native: uptime-kuma#notification-hub
+     external: notificationHub
+     type: concept
++  - native: uptime-kuma#notification-queue
++    external: notificationQueue
++    type: concept
++  - native: uptime-kuma#notification-worker
++    external: notificationWorker
++    type: concept
+   - native: uptime-kuma#operator
+     external: operator
+     type: concept
+@@ -90,6 +96,9 @@ mappings:
+   - native: uptime-kuma#runtime-hosts-core
+     external: runtimeHostsCore
+     type: relationship
++  - native: uptime-kuma#runtime-hosts-worker
++    external: runtimeHostsWorker
++    type: relationship
+   - native: uptime-kuma#server-core
+     external: serverCore
+     type: concept
+@@ -111,3 +120,9 @@ mappings:
+   - native: uptime-kuma#web-app
+     external: webApp
+     type: concept
++  - native: uptime-kuma#worker-consumes-queue
++    external: workerConsumesQueue
++    type: relationship
++  - native: uptime-kuma#worker-delivers-alerts
++    external: workerDeliversAlerts
++    type: relationship
+diff --git a/.yarramate/projections/monitor-check-flow.yaml b/.yarramate/projections/monitor-check-flow.yaml
+index e872f0c..52b5587 100644
+--- a/.yarramate/projections/monitor-check-flow.yaml
++++ b/.yarramate/projections/monitor-check-flow.yaml
+@@ -7,7 +7,8 @@ query:
+     - uptime-kuma#monitor-engine
+     - uptime-kuma#monitored-target
+     - uptime-kuma#heartbeat-history
+-    - uptime-kuma#notification-hub
++    - uptime-kuma#notification-queue
++    - uptime-kuma#notification-worker
+     - uptime-kuma#notification-channel
+     - uptime-kuma#web-app
+   relationships: between
+@@ -15,6 +16,6 @@ presentation:
+   title: Monitor check to notification flow
+   description: >-
+     Ordered flow of an active check: the server starts the check loop, the
+-    engine probes the target, records the heartbeat, triggers notifications on
+-    status change, providers deliver alerts, and live results stream to the
+-    dashboard.
++    engine probes the target, records the heartbeat, enqueues notifications to
++    the queue, the worker consumes and delivers alerts, and live results stream
++    to the dashboard.

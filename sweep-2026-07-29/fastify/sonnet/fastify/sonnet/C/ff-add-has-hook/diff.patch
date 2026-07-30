@@ -1,0 +1,136 @@
+diff --git a/fastify.js b/fastify.js
+index 5811e2e..5c9ef87 100644
+--- a/fastify.js
++++ b/fastify.js
+@@ -227,6 +227,7 @@ function fastify (serverOptions) {
+     withTypeProvider,
+     // hooks
+     addHook,
++    hasHook,
+     // schemas
+     addSchema,
+     getSchema: schemaController.getSchema.bind(schemaController),
+@@ -621,6 +622,15 @@ function fastify (serverOptions) {
+     }
+   }
+ 
++  // wrapper that we expose to the user for checking if a hook is registered
++  function hasHook (hookName) {
++    if (supportedHooks.includes(hookName) === false || Array.isArray(this[kHooks][hookName]) === false) {
++      throw new errorCodes.FST_ERR_HOOK_NOT_SUPPORTED(hookName)
++    }
++
++    return this[kHooks][hookName].length > 0
++  }
++
+   // wrapper that we expose to the user for schemas handling
+   function addSchema (schema) {
+     throwIfAlreadyStarted('Cannot call "addSchema"!')
+diff --git a/test/hooks.test.js b/test/hooks.test.js
+index 2e5a3f9..6988aa4 100644
+--- a/test/hooks.test.js
++++ b/test/hooks.test.js
+@@ -3670,3 +3670,67 @@ test('socket._meta and timeout listener are cleared on reply.hijack() when onTim
+   )
+   t.assert.strictEqual(hasFastifyTimeoutListenerAfterHijack, false, 'Fastify timeout listener must be removed after reply.hijack()')
+ })
++
++test('hasHook returns false when no handler is registered for a supported hook', t => {
++  t.plan(2)
++  const fastify = Fastify()
++
++  t.assert.strictEqual(fastify.hasHook('onRequest'), false)
++  t.assert.strictEqual(fastify.hasHook('preClose'), false)
++})
++
++test('hasHook returns true for a lifecycle hook after the registration boundary is crossed', async t => {
++  t.plan(2)
++  const fastify = Fastify()
++
++  fastify.addHook('preHandler', async () => {})
++  t.assert.strictEqual(fastify.hasHook('preHandler'), false, 'not yet applied before the encapsulation boundary resolves')
++
++  await fastify.ready()
++  t.assert.strictEqual(fastify.hasHook('preHandler'), true)
++})
++
++test('hasHook returns true immediately for application hooks added synchronously', t => {
++  t.plan(3)
++  const fastify = Fastify()
++
++  fastify.addHook('onRoute', () => {})
++  fastify.addHook('onReady', () => {})
++
++  t.assert.strictEqual(fastify.hasHook('onRoute'), true)
++  t.assert.strictEqual(fastify.hasHook('onReady'), true)
++  t.assert.strictEqual(fastify.hasHook('onListen'), false)
++})
++
++test('hasHook reflects hooks copied into a child context at registration time', async t => {
++  t.plan(2)
++  const fastify = Fastify()
++
++  fastify.addHook('onRequest', async () => {})
++
++  fastify.register(async instance => {
++    t.assert.strictEqual(instance.hasHook('onRequest'), true, 'hook copied from parent at registration time')
++  })
++
++  await fastify.ready()
++  t.assert.strictEqual(fastify.hasHook('onRequest'), true)
++})
++
++test('hasHook throws FST_ERR_HOOK_NOT_SUPPORTED for a hook name the store does not manage', t => {
++  t.plan(2)
++  const fastify = Fastify()
++
++  try {
++    fastify.hasHook('onFoo')
++    t.assert.fail('should throw')
++  } catch (err) {
++    t.assert.strictEqual(err.code, 'FST_ERR_HOOK_NOT_SUPPORTED')
++  }
++
++  try {
++    fastify.hasHook('onClose')
++    t.assert.fail('should throw, onClose is managed by the boot orchestrator, not the hook store')
++  } catch (err) {
++    t.assert.strictEqual(err.code, 'FST_ERR_HOOK_NOT_SUPPORTED')
++  }
++})
+diff --git a/test/types/hooks.tst.ts b/test/types/hooks.tst.ts
+index 35ea6e0..6ebefba 100644
+--- a/test/types/hooks.tst.ts
++++ b/test/types/hooks.tst.ts
+@@ -576,3 +576,13 @@ server.addHook('preHandler', async function (request, reply, done) {})
+ server.addHook('preSerialization', async function (request, reply, payload, done) {})
+ // @ts-expect-error  No overload matches this call.
+ server.addHook('preValidation', async function (request, reply, done) {})
++
++expect(server.hasHook('onRequest')).type.toBe<boolean>()
++expect(server.hasHook('preHandler')).type.toBe<boolean>()
++expect(server.hasHook('onSend')).type.toBe<boolean>()
++expect(server.hasHook('onRoute')).type.toBe<boolean>()
++expect(server.hasHook('onReady')).type.toBe<boolean>()
++expect(server.hasHook('preClose')).type.toBe<boolean>()
++expect(server.hasHook('onClose')).type.toBe<boolean>()
++// @ts-expect-error  Argument of type '"onFoo"' is not assignable to parameter of type 'ApplicationHook | LifecycleHook'.
++server.hasHook('onFoo')
+diff --git a/types/instance.d.ts b/types/instance.d.ts
+index f126a5b..7cf29db 100644
+--- a/types/instance.d.ts
++++ b/types/instance.d.ts
+@@ -510,6 +510,13 @@ export interface FastifyInstance<
+     hook: Fn extends unknown ? Fn extends AsyncFunction ? HookAsyncLookup<K> : HookLookup<K> : Fn
+   ): FastifyInstance<RawServer, RawRequest, RawReply, Logger, TypeProvider>;
+ 
++  /**
++   * Returns `true` if at least one handler is registered for `hookName` in this instance's own encapsulation
++   * context (including hooks copied into a child context at registration time), `false` otherwise.
++   * Throws `FST_ERR_HOOK_NOT_SUPPORTED` for a hook name the instance hook store does not manage (e.g. `onClose`).
++   */
++  hasHook(hookName: ApplicationHook | LifecycleHook): boolean;
++
+   /**
+      * Set the 404 handler
+      */

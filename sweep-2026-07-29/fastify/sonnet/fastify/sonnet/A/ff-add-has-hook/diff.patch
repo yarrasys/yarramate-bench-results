@@ -1,0 +1,232 @@
+diff --git a/docs/Reference/Hooks.md b/docs/Reference/Hooks.md
+index 2d5509c..48554ae 100644
+--- a/docs/Reference/Hooks.md
++++ b/docs/Reference/Hooks.md
+@@ -30,6 +30,7 @@ are Request/Reply hooks and application hooks:
+   - [onRoute](#onroute)
+   - [onRegister](#onregister)
+ - [Scope](#scope)
++- [hasHook](#hashook)
+ - [Route level hooks](#route-level-hooks)
+ - [Using Hooks to Inject Custom Properties](#using-hooks-to-inject-custom-properties)
+ - [Diagnostics Channel Hooks](#diagnostics-channel-hooks)
+@@ -711,6 +712,26 @@ function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Func
+ the `this` will not be Fastify, but the one of the current scope.
+ 
+ 
++## hasHook
++<a id="hashook"></a>
++
++`fastify.hasHook(name)` returns `true` if at least one handler is registered
++for the given hook name on the calling instance, `false` otherwise. As with
++`addHook`, this is affected by [encapsulation](#scope): a hook registered in a
++plugin is only visible to `hasHook` calls made on that plugin's instance (or
++its descendants).
++
++```js
++fastify.addHook('onRequest', async (request, reply) => {})
++
++fastify.hasHook('onRequest') // true
++fastify.hasHook('preHandler') // false
++```
++
++Passing a hook name that Fastify does not support (for example a typo like
++`'onFoo'`, or `'onClose'`, which is managed outside of the hook store) throws
++`FST_ERR_HOOK_NOT_SUPPORTED`.
++
+ ## Route level hooks
+ <a id="route-hooks"></a>
+ 
+diff --git a/fastify.js b/fastify.js
+index 5811e2e..9666cb6 100644
+--- a/fastify.js
++++ b/fastify.js
+@@ -227,6 +227,7 @@ function fastify (serverOptions) {
+     withTypeProvider,
+     // hooks
+     addHook,
++    hasHook,
+     // schemas
+     addSchema,
+     getSchema: schemaController.getSchema.bind(schemaController),
+@@ -621,6 +622,11 @@ function fastify (serverOptions) {
+     }
+   }
+ 
++  // wrapper that we expose to the user to check for a registered hook
++  function hasHook (name) {
++    return this[kHooks].has(name)
++  }
++
+   // wrapper that we expose to the user for schemas handling
+   function addSchema (schema) {
+     throwIfAlreadyStarted('Cannot call "addSchema"!')
+diff --git a/lib/hooks.js b/lib/hooks.js
+index 1393300..ed3a4fa 100644
+--- a/lib/hooks.js
++++ b/lib/hooks.js
+@@ -70,6 +70,13 @@ Hooks.prototype.add = function (hook, fn) {
+   this[hook].push(fn)
+ }
+ 
++Hooks.prototype.has = function (hook) {
++  if (Array.isArray(this[hook]) === false) {
++    throw new FST_ERR_HOOK_NOT_SUPPORTED(hook)
++  }
++  return this[hook].length > 0
++}
++
+ function buildHooks (h) {
+   const hooks = new Hooks()
+   hooks.onRequest = h.onRequest.slice()
+diff --git a/test/hooks.test.js b/test/hooks.test.js
+index 2e5a3f9..f3e1746 100644
+--- a/test/hooks.test.js
++++ b/test/hooks.test.js
+@@ -3670,3 +3670,75 @@ test('socket._meta and timeout listener are cleared on reply.hijack() when onTim
+   )
+   t.assert.strictEqual(hasFastifyTimeoutListenerAfterHijack, false, 'Fastify timeout listener must be removed after reply.hijack()')
+ })
++
++test('hasHook returns false when no handler is registered for a supported hook', t => {
++  t.plan(1)
++  const fastify = Fastify()
++  t.assert.strictEqual(fastify.hasHook('onRequest'), false)
++})
++
++test('hasHook returns true for lifecycle hooks once registered', async t => {
++  t.plan(2)
++  const fastify = Fastify()
++  t.assert.strictEqual(fastify.hasHook('preHandler'), false)
++  fastify.addHook('preHandler', function (request, reply, done) { done() })
++  // addHook defers lifecycle-hook registration to an internal after() callback,
++  // so the store only reflects it once the encapsulation context has finished loading
++  await fastify.ready()
++  t.assert.strictEqual(fastify.hasHook('preHandler'), true)
++})
++
++test('hasHook returns true for application hooks once registered', async t => {
++  t.plan(6)
++  const fastify = Fastify()
++
++  // onRoute and onReady are added to the store synchronously by addHook
++  t.assert.strictEqual(fastify.hasHook('onRoute'), false)
++  fastify.addHook('onRoute', () => {})
++  t.assert.strictEqual(fastify.hasHook('onRoute'), true)
++
++  t.assert.strictEqual(fastify.hasHook('onReady'), false)
++  fastify.addHook('onReady', () => {})
++  t.assert.strictEqual(fastify.hasHook('onReady'), true)
++
++  // preClose is deferred like the lifecycle hooks
++  t.assert.strictEqual(fastify.hasHook('preClose'), false)
++  fastify.addHook('preClose', () => {})
++  await fastify.ready()
++  t.assert.strictEqual(fastify.hasHook('preClose'), true)
++})
++
++test('hasHook reflects hooks copied into a child context at registration time', async t => {
++  t.plan(3)
++  const fastify = Fastify()
++
++  fastify.register(async function plugin (instance) {
++    t.assert.strictEqual(instance.hasHook('onSend'), false)
++    instance.addHook('onSend', (request, reply, payload, done) => done(null, payload))
++  })
++
++  t.assert.strictEqual(fastify.hasHook('onSend'), false)
++  await fastify.ready()
++  // registered only inside the child plugin, so the parent store is unaffected
++  t.assert.strictEqual(fastify.hasHook('onSend'), false)
++})
++
++test('hasHook sees a hook already present at the time a child plugin is registered', async t => {
++  t.plan(2)
++  const fastify = Fastify()
++  fastify.addHook('onRoute', () => {})
++
++  fastify.register(async function plugin (instance) {
++    t.assert.strictEqual(instance.hasHook('onRoute'), true)
++  })
++
++  await fastify.ready()
++  t.assert.strictEqual(fastify.hasHook('onRoute'), true)
++})
++
++test('hasHook throws FST_ERR_HOOK_NOT_SUPPORTED for an unknown hook name', t => {
++  t.plan(2)
++  const fastify = Fastify()
++  t.assert.throws(() => fastify.hasHook('onFoo'), { code: 'FST_ERR_HOOK_NOT_SUPPORTED' })
++  t.assert.throws(() => fastify.hasHook('onClose'), { code: 'FST_ERR_HOOK_NOT_SUPPORTED' })
++})
+diff --git a/test/internals/hooks.test.js b/test/internals/hooks.test.js
+index a0811a9..df8a072 100644
+--- a/test/internals/hooks.test.js
++++ b/test/internals/hooks.test.js
+@@ -79,6 +79,33 @@ test('should throw on wrong parameters', t => {
+   }
+ })
+ 
++test('hooks.has should report whether a hook has registered handlers', t => {
++  t.plan(3)
++  const hooks = new Hooks()
++  t.assert.strictEqual(hooks.has('onRequest'), false)
++  hooks.add('onRequest', noop)
++  t.assert.strictEqual(hooks.has('onRequest'), true)
++  t.assert.strictEqual(hooks.has('onRoute'), false)
++})
++
++test('hooks.has should throw FST_ERR_HOOK_NOT_SUPPORTED for an unsupported hook name', t => {
++  t.plan(2)
++  const hooks = new Hooks()
++  try {
++    hooks.has('onUnexistingHook')
++    t.assert.fail()
++  } catch (e) {
++    t.assert.strictEqual(e.code, 'FST_ERR_HOOK_NOT_SUPPORTED')
++  }
++
++  try {
++    hooks.has('onClose')
++    t.assert.fail()
++  } catch (e) {
++    t.assert.strictEqual(e.code, 'FST_ERR_HOOK_NOT_SUPPORTED')
++  }
++})
++
+ test('Integration test: internal function _addHook should be turned into app.ready() rejection', async (t) => {
+   const app = fastify()
+ 
+diff --git a/test/types/hooks.tst.ts b/test/types/hooks.tst.ts
+index 35ea6e0..a6b7642 100644
+--- a/test/types/hooks.tst.ts
++++ b/test/types/hooks.tst.ts
+@@ -576,3 +576,12 @@ server.addHook('preHandler', async function (request, reply, done) {})
+ server.addHook('preSerialization', async function (request, reply, payload, done) {})
+ // @ts-expect-error  No overload matches this call.
+ server.addHook('preValidation', async function (request, reply, done) {})
++
++expect(server.hasHook('onRequest')).type.toBe<boolean>()
++expect(server.hasHook('preHandler')).type.toBe<boolean>()
++expect(server.hasHook('onSend')).type.toBe<boolean>()
++expect(server.hasHook('onRoute')).type.toBe<boolean>()
++expect(server.hasHook('onReady')).type.toBe<boolean>()
++expect(server.hasHook('preClose')).type.toBe<boolean>()
++// @ts-expect-error  Argument of type '"onFoo"' is not assignable to parameter of type 'ApplicationHook | LifecycleHook'.
++server.hasHook('onFoo')
+diff --git a/types/instance.d.ts b/types/instance.d.ts
+index f126a5b..c9a705b 100644
+--- a/types/instance.d.ts
++++ b/types/instance.d.ts
+@@ -510,6 +510,11 @@ export interface FastifyInstance<
+     hook: Fn extends unknown ? Fn extends AsyncFunction ? HookAsyncLookup<K> : HookLookup<K> : Fn
+   ): FastifyInstance<RawServer, RawRequest, RawReply, Logger, TypeProvider>;
+ 
++  /**
++   * Check if a hook has already been registered on the instance for the given name.
++   */
++  hasHook<K extends ApplicationHook | LifecycleHook>(name: K): boolean;
++
+   /**
+      * Set the 404 handler
+      */

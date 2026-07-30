@@ -1,0 +1,114 @@
+diff --git a/internal/api/feed_handlers.go b/internal/api/feed_handlers.go
+index f589e6d..07c9b3e 100644
+--- a/internal/api/feed_handlers.go
++++ b/internal/api/feed_handlers.go
+@@ -59,17 +59,25 @@ func (h *handler) refreshFeedHandler(w http.ResponseWriter, r *http.Request) {
+ 	}
+ 
+ 	userID := request.UserID(r)
+-	if !h.store.FeedExists(userID, feedID) {
+-		response.JSONNotFound(w, r)
++	feed, err := h.store.FeedByID(userID, feedID)
++	if err != nil {
++		response.JSONServerError(w, r, err)
+ 		return
+ 	}
+ 
+-	localizedError := feedHandler.RefreshFeed(h.store, userID, feedID, false)
+-	if localizedError != nil {
+-		response.JSONServerError(w, r, localizedError.Error())
++	if feed == nil {
++		response.JSONNotFound(w, r)
+ 		return
+ 	}
+ 
++	job := model.Job{
++		UserID:       userID,
++		FeedID:       feedID,
++		FeedURL:      feed.FeedURL,
++		ForceRefresh: false,
++	}
++	h.pool.Push(model.JobList{job})
++
+ 	response.NoContent(w, r)
+ }
+ 
+diff --git a/internal/model/job.go b/internal/model/job.go
+index d7a82d7..e5dcfff 100644
+--- a/internal/model/job.go
++++ b/internal/model/job.go
+@@ -5,9 +5,10 @@ package model // import "miniflux.app/v2/internal/model"
+ 
+ // Job represents a payload sent to the processing queue.
+ type Job struct {
+-	UserID  int64
+-	FeedID  int64
+-	FeedURL string
++	UserID       int64
++	FeedID       int64
++	FeedURL      string
++	ForceRefresh bool
+ }
+ 
+ // JobList represents a list of jobs.
+diff --git a/internal/ui/feed_refresh.go b/internal/ui/feed_refresh.go
+index 3861b41..34b07d3 100644
+--- a/internal/ui/feed_refresh.go
++++ b/internal/ui/feed_refresh.go
+@@ -12,20 +12,37 @@ import (
+ 	"miniflux.app/v2/internal/http/request"
+ 	"miniflux.app/v2/internal/http/response"
+ 	"miniflux.app/v2/internal/locale"
+-	feedHandler "miniflux.app/v2/internal/reader/handler"
++	"miniflux.app/v2/internal/model"
+ )
+ 
+ func (h *handler) refreshFeed(w http.ResponseWriter, r *http.Request) {
++	userID := request.UserID(r)
+ 	feedID := request.RouteInt64Param(r, "feedID")
+ 	forceRefresh := request.QueryBoolParam(r, "forceRefresh", false)
+-	if localizedError := feedHandler.RefreshFeed(h.store, request.UserID(r), feedID, forceRefresh); localizedError != nil {
+-		slog.Warn("Unable to refresh feed",
+-			slog.Int64("user_id", request.UserID(r)),
++
++	feed, err := h.store.FeedByID(userID, feedID)
++	if err != nil {
++		slog.Error("Unable to fetch feed",
++			slog.Int64("user_id", userID),
+ 			slog.Int64("feed_id", feedID),
+-			slog.Bool("force_refresh", forceRefresh),
+-			slog.Any("error", localizedError.Error()),
++			slog.Any("error", err),
+ 		)
++		response.HTMLServerError(w, r, err)
++		return
++	}
++
++	if feed == nil {
++		response.HTMLNotFound(w, r)
++		return
++	}
++
++	job := model.Job{
++		UserID:       userID,
++		FeedID:       feedID,
++		FeedURL:      feed.FeedURL,
++		ForceRefresh: forceRefresh,
+ 	}
++	h.pool.Push(model.JobList{job})
+ 
+ 	response.HTMLRedirect(w, r, h.routePath("/feed/%d/entries", feedID))
+ }
+diff --git a/internal/worker/worker.go b/internal/worker/worker.go
+index 01afb1a..3d75b5c 100644
+--- a/internal/worker/worker.go
++++ b/internal/worker/worker.go
+@@ -44,7 +44,7 @@ func (w *worker) Run(c <-chan model.Job, shutdown <-chan struct{}, wg *sync.Wait
+ 		)
+ 
+ 		startTime := time.Now()
+-		localizedError := feedHandler.RefreshFeed(w.store, job.UserID, job.FeedID, false)
++		localizedError := feedHandler.RefreshFeed(w.store, job.UserID, job.FeedID, job.ForceRefresh)
+ 
+ 		if config.Opts.HasMetricsCollector() {
+ 			status := metric.StatusSuccess

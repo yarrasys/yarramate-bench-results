@@ -1,0 +1,62 @@
+diff --git a/.yarramate/architecture/main.yaml b/.yarramate/architecture/main.yaml
+index 44fb113..69878f5 100644
+--- a/.yarramate/architecture/main.yaml
++++ b/.yarramate/architecture/main.yaml
+@@ -90,9 +90,15 @@ concepts:
+     kind: applicationComponent
+     name: Logging integration
+     description: >-
+-      Observed in lib/logger-factory.js and lib/logger-pino.js: builds the root
+-      pino logger (or abstract-logging no-op), request-scoped child loggers via
+-      a replaceable childLoggerFactory, and per-instance log levels.
++      Observed in lib/log-controller.js, lib/logger-factory.js and lib/logger-pino.js:
++      LogController (lib/log-controller.js) gates per-request logging via
++      disableRequestLogging/isLogDisabled and provides structured log methods
++      (incomingRequest, requestCompleted, defaultErrorLog, streamError, routeNotFound,
++      writeHeadError, serializerError, serviceUnavailable). LogController is
++      instantiated from server options via createLogController (lib/logger-factory.js)
++      and wired into the instance (fastify.js:225). Underneath, the logging system
++      builds the root pino logger (or abstract-logging no-op), request-scoped child
++      loggers via a replaceable childLoggerFactory, and per-instance log levels.
+   - id: server-adapter
+     kind: applicationComponent
+     name: Server adapter
+@@ -349,6 +355,11 @@ relationships:
+     from: error-handling
+     to: request-reply
+     description: Thrown or passed errors are routed through the encapsulated error handler chain and error serializer before sending (lib/error-handler.js, lib/error-serializer.js).
++  - id: errors-use-logging
++    kind: serving
++    from: logging
++    to: error-handling
++    description: LogController (part of logging) is used by error-handling to log route-not-found events via routeNotFound() (lib/four-oh-four.js:56).
+ 
+   # --- Behavior assignment (which subsystem performs which phase) ----------
+   - id: server-performs-accept
+diff --git a/.yarramate/evidence/repository-inspection.yaml b/.yarramate/evidence/repository-inspection.yaml
+index 8328056..a13a581 100644
+--- a/.yarramate/evidence/repository-inspection.yaml
++++ b/.yarramate/evidence/repository-inspection.yaml
+@@ -59,8 +59,8 @@ observations:
+   - subject: fastify#logging
+     result: confirmed
+     evidence:
+-      uri: repo:lib/logger-factory.js
+-      message: Root logger, abstract-logging fallback (line 88) and child logger factory; pino wrapper in lib/logger-pino.js.
++      uri: repo:lib/log-controller.js
++      message: LogController class (lines 12-169) gates per-request logging via disableRequestLogging/isLogDisabled and provides log methods (incomingRequest, requestCompleted, defaultErrorLog, streamError, routeNotFound, writeHeadError, serializerError, serviceUnavailable). Instantiated via createLogController (lib/logger-factory.js:132-143), wired to instance via kLogController symbol (fastify.js:225). Root logger built in lib/logger-factory.js (line 88) and child logger factory; pino wrapper in lib/logger-pino.js.
+   - subject: fastify#server-adapter
+     result: confirmed
+     evidence:
+@@ -248,6 +248,11 @@ observations:
+     evidence:
+       uri: repo:lib/error-handler.js
+       message: handleError routes through the encapsulated error handler chain; fallback serializer in lib/error-serializer.js.
++  - claim: fastify#errors-use-logging
++    result: confirmed
++    evidence:
++      uri: repo:lib/four-oh-four.js
++      message: basic404 calls request.server[kLogController].routeNotFound(request, reply) at line 56 to log the not-found event.
+ 
+   # --- Claims: request lifecycle transitions ---------------------------------
+   - claim: fastify#accept-triggers-routing

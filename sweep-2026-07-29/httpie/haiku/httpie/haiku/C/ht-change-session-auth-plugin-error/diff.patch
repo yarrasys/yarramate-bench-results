@@ -1,0 +1,159 @@
+diff --git a/httpie/plugins/__init__.py b/httpie/plugins/__init__.py
+index 301abf1..baca4ac 100644
+--- a/httpie/plugins/__init__.py
++++ b/httpie/plugins/__init__.py
+@@ -5,7 +5,7 @@ WARNING: The plugin API is still work in progress and will
+ """
+ from .base import (
+     AuthPlugin, FormatterPlugin,
+-    ConverterPlugin, TransportPlugin
++    ConverterPlugin, TransportPlugin, PluginError
+ )
+ 
+-__all__ = ('AuthPlugin', 'ConverterPlugin', 'FormatterPlugin', 'TransportPlugin')
++__all__ = ('AuthPlugin', 'ConverterPlugin', 'FormatterPlugin', 'TransportPlugin', 'PluginError')
+diff --git a/httpie/plugins/base.py b/httpie/plugins/base.py
+index 1b44e5a..087434c 100644
+--- a/httpie/plugins/base.py
++++ b/httpie/plugins/base.py
+@@ -1,6 +1,10 @@
+ from typing import Tuple
+ 
+ 
++class PluginError(Exception):
++    pass
++
++
+ class BasePlugin:
+     # The name of the plugin, eg. "My auth".
+     name = None
+diff --git a/httpie/plugins/manager.py b/httpie/plugins/manager.py
+index 27af6ee..1ada0df 100644
+--- a/httpie/plugins/manager.py
++++ b/httpie/plugins/manager.py
+@@ -12,7 +12,7 @@ from ..compat import importlib_metadata, find_entry_points, get_dist_name
+ 
+ from ..utils import repr_dict, get_site_paths
+ from . import AuthPlugin, ConverterPlugin, FormatterPlugin, TransportPlugin
+-from .base import BasePlugin
++from .base import BasePlugin, PluginError
+ 
+ 
+ ENTRY_POINT_CLASSES = {
+@@ -89,7 +89,16 @@ class PluginManager(list):
+         }
+ 
+     def get_auth_plugin(self, auth_type: str) -> Type[AuthPlugin]:
+-        return self.get_auth_plugin_mapping()[auth_type]
++        plugin_mapping = self.get_auth_plugin_mapping()
++        if auth_type not in plugin_mapping:
++            available_types = ', '.join(sorted(plugin_mapping.keys()))
++            raise PluginError(
++                f'Unknown auth type: {auth_type!r}. '
++                f'Available auth types are: {available_types}. '
++                f'Install the missing auth plugin to use this session. '
++                f'See https://httpie.io/docs#third-party-plugins for available plugins.'
++            )
++        return plugin_mapping[auth_type]
+ 
+     # Output processing
+     def get_formatters(self) -> List[Type[FormatterPlugin]]:
+diff --git a/httpie/sessions.py b/httpie/sessions.py
+index 99dcdba..6e42637 100644
+--- a/httpie/sessions.py
++++ b/httpie/sessions.py
+@@ -19,6 +19,7 @@ from .cli.dicts import HTTPHeadersDict
+ from .config import BaseConfigDict, DEFAULT_CONFIG_DIR
+ from .utils import url_as_host
+ from .plugins.registry import plugin_manager
++from .plugins.base import PluginError
+ 
+ from .legacy import (
+     v3_1_0_session_cookie_format as legacy_cookies,
+@@ -275,7 +276,12 @@ class Session(BaseConfigDict):
+         if not auth or not auth['type']:
+             return
+ 
+-        plugin = plugin_manager.get_auth_plugin(auth['type'])()
++        try:
++            plugin = plugin_manager.get_auth_plugin(auth['type'])()
++        except PluginError as e:
++            raise PluginError(
++                f'{str(e)} Session: {self.session_id!r} ({self.path})'
++            ) from None
+ 
+         credentials = {'username': None, 'password': None}
+         try:
+diff --git a/tests/test_sessions.py b/tests/test_sessions.py
+index aa52434..ffd8632 100644
+--- a/tests/test_sessions.py
++++ b/tests/test_sessions.py
+@@ -16,6 +16,7 @@ from httpie.plugins import AuthPlugin
+ from httpie.plugins.builtin import HTTPBasicAuth
+ from httpie.plugins.registry import plugin_manager
+ from httpie.sessions import Session
++from httpie.status import ExitStatus
+ from httpie.utils import get_expired_cookies
+ from .test_auth_plugins import basic_auth
+ from .utils import DUMMY_HOST, HTTP_OK, MockEnvironment, http, mk_config_dir
+@@ -850,3 +851,60 @@ def test_secure_cookies_on_localhost(mock_env, tmp_path, server, expected_cookie
+         server + '/cookies'
+     )
+     assert r.json == {'cookies': expected_cookies}
++
++
++def test_session_with_unknown_auth_plugin(tmp_path, mock_env):
++    session_path = tmp_path / 'session-with-unknown-auth.json'
++    session_data = {
++        'auth': {
++            'type': 'nonexistent-auth-plugin',
++            'username': 'test',
++            'password': 'test'
++        }
++    }
++    session_path.write_text(json.dumps(session_data), encoding=UTF8)
++
++    r = http(
++        '--session', str(session_path),
++        '--offline',
++        'GET',
++        'http://example.com/',
++        tolerate_error_exit_status=True,
++        env=mock_env
++    )
++
++    assert r.exit_status == ExitStatus.ERROR
++    # Check for the unknown auth type in the error message
++    assert 'Unknown auth type' in r.stderr
++    assert 'nonexistent-auth-plugin' in r.stderr
++    # Check that the session information is included
++    assert str(session_path) in r.stderr or 'session-with-unknown-auth' in r.stderr
++    # Check for helpful hint about plugins
++    assert 'Install the missing auth plugin' in r.stderr
++    # Verify no traceback unless --traceback is given
++    assert 'Traceback' not in r.stderr
++
++
++def test_session_with_unknown_auth_plugin_traceback(tmp_path, mock_env):
++    session_path = tmp_path / 'session-with-unknown-auth.json'
++    session_data = {
++        'auth': {
++            'type': 'nonexistent-auth-plugin',
++            'username': 'test',
++            'password': 'test'
++        }
++    }
++    session_path.write_text(json.dumps(session_data), encoding=UTF8)
++
++    with pytest.raises(Exception) as exc_info:
++        http(
++            '--session', str(session_path),
++            '--offline',
++            '--traceback',
++            'GET',
++            'http://example.com/',
++            env=mock_env
++        )
++
++    # With --traceback, the exception should be raised
++    assert 'PluginError' in str(exc_info.typename)

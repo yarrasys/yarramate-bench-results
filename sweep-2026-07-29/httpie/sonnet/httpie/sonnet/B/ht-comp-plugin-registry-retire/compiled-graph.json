@@ -1,0 +1,1684 @@
+{
+  "format": "yarramate/graph/v2",
+  "profiles": [
+    "yarramate/core@0.1"
+  ],
+  "documents": [
+    {
+      "id": "httpie",
+      "source": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "httpie#arg-parser",
+      "type": "concept"
+    },
+    {
+      "id": "httpie#builder-feeds-downloader",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#builder-streams-messages",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#builder-uses-requests",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#cli-has-arg-parser",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#cli-has-download-manager",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#cli-has-output-pipeline",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#cli-has-plugin-manager",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#cli-has-request-builder",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#cli-has-session-manager",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#cli-parses-args",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#cli-reads-config",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#config-file",
+      "type": "concept"
+    },
+    {
+      "id": "httpie#download-manager",
+      "type": "concept"
+    },
+    {
+      "id": "httpie#downloaded-file",
+      "type": "concept"
+    },
+    {
+      "id": "httpie#downloader-writes-file",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#http-cli",
+      "type": "concept"
+    },
+    {
+      "id": "httpie#manager-cli",
+      "type": "concept"
+    },
+    {
+      "id": "httpie#manager-influences-plugins",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#output-pipeline",
+      "type": "concept"
+    },
+    {
+      "id": "httpie#output-renders-to-user",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#parser-feeds-builder",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#plugin-manager",
+      "type": "concept"
+    },
+    {
+      "id": "httpie#plugins-serve-cli",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#pygments-lib",
+      "type": "concept"
+    },
+    {
+      "id": "httpie#pygments-serves-output",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#remote-server",
+      "type": "concept"
+    },
+    {
+      "id": "httpie#request-builder",
+      "type": "concept"
+    },
+    {
+      "id": "httpie#requests-exchanges-with-server",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#requests-lib",
+      "type": "concept"
+    },
+    {
+      "id": "httpie#session-accesses-store",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#session-manager",
+      "type": "concept"
+    },
+    {
+      "id": "httpie#session-serves-builder",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#session-store",
+      "type": "concept"
+    },
+    {
+      "id": "httpie#terminal-user",
+      "type": "concept"
+    },
+    {
+      "id": "httpie#user-invokes-cli",
+      "type": "relationship"
+    },
+    {
+      "id": "httpie#user-invokes-manager",
+      "type": "relationship"
+    }
+  ],
+  "claims": [
+    {
+      "id": "httpie#arg-parser~description",
+      "subject": "httpie#arg-parser",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "httpie/cli/ - the extended argparse definition (definition.py, argparser.py), request-item syntax (requestitems.py), and nested JSON handling. Turns argv plus stdin into a fully resolved namespace."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/3/description",
+        "line": 28,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#arg-parser~kind",
+      "subject": "httpie#arg-parser",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/3/kind",
+        "line": 26,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#arg-parser~name",
+      "subject": "httpie#arg-parser",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Argument parsing"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/3/name",
+        "line": 27,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#builder-feeds-downloader",
+      "subject": "httpie#request-builder",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "httpie#download-manager"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/13",
+        "line": 186,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#builder-feeds-downloader~content",
+      "subject": "httpie#builder-feeds-downloader",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "final response body stream"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/13/content",
+        "line": 190,
+        "column": 14
+      }
+    },
+    {
+      "id": "httpie#builder-feeds-downloader~description",
+      "subject": "httpie#builder-feeds-downloader",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "With --download, core.program passes the final response to Downloader.start instead of printing the body."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/13/description",
+        "line": 191,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#builder-streams-messages",
+      "subject": "httpie#request-builder",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "httpie#output-pipeline"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/11",
+        "line": 170,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#builder-streams-messages~content",
+      "subject": "httpie#builder-streams-messages",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "ordered request/response messages"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/11/content",
+        "line": 174,
+        "column": 14
+      }
+    },
+    {
+      "id": "httpie#builder-streams-messages~description",
+      "subject": "httpie#builder-streams-messages",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "core.program iterates the collected messages and writes each through the output pipeline honouring --print/--verbose selections."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/11/description",
+        "line": 175,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#builder-uses-requests",
+      "subject": "httpie#request-builder",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "httpie#requests-lib"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/9",
+        "line": 154,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#builder-uses-requests~content",
+      "subject": "httpie#builder-uses-requests",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "prepared HTTP request"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/9/content",
+        "line": 158,
+        "column": 14
+      }
+    },
+    {
+      "id": "httpie#builder-uses-requests~description",
+      "subject": "httpie#builder-uses-requests",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "collect_messages builds a requests.Session, prepares the request, and dispatches it through HTTPie's HTTP/HTTPS adapters."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/9/description",
+        "line": 159,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#cli-has-arg-parser",
+      "subject": "httpie#http-cli",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "httpie#arg-parser"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/0",
+        "line": 110,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#cli-has-download-manager",
+      "subject": "httpie#http-cli",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "httpie#download-manager"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/4",
+        "line": 126,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#cli-has-output-pipeline",
+      "subject": "httpie#http-cli",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "httpie#output-pipeline"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/3",
+        "line": 122,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#cli-has-plugin-manager",
+      "subject": "httpie#http-cli",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "httpie#plugin-manager"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/5",
+        "line": 130,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#cli-has-request-builder",
+      "subject": "httpie#http-cli",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "httpie#request-builder"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/1",
+        "line": 114,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#cli-has-session-manager",
+      "subject": "httpie#http-cli",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "httpie#session-manager"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/2",
+        "line": 118,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#cli-parses-args",
+      "subject": "httpie#http-cli",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "httpie#arg-parser"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/7",
+        "line": 140,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#cli-parses-args~content",
+      "subject": "httpie#cli-parses-args",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "argv and environment"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/7/content",
+        "line": 144,
+        "column": 14
+      }
+    },
+    {
+      "id": "httpie#cli-parses-args~description",
+      "subject": "httpie#cli-parses-args",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "core.main hands argv and the environment to the CLI parser."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/7/description",
+        "line": 145,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#cli-reads-config",
+      "subject": "httpie#http-cli",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "httpie#config-file"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/17",
+        "line": 213,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#cli-reads-config~description",
+      "subject": "httpie#cli-reads-config",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Environment lazily loads Config from the config directory; parsing applies default_options before argv."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/17/description",
+        "line": 218,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#cli-reads-config~mode",
+      "subject": "httpie#cli-reads-config",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/17/mode",
+        "line": 217,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#config-file~description",
+      "subject": "httpie#config-file",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "User configuration stored in the platform config directory (httpie/config.py, DEFAULT_CONFIG_DIR); supplies default_options and the plugins/sessions directory locations."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/12/description",
+        "line": 92,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#config-file~kind",
+      "subject": "httpie#config-file",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/12/kind",
+        "line": 90,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#config-file~name",
+      "subject": "httpie#config-file",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "HTTPie config.json"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/12/name",
+        "line": 91,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#download-manager~description",
+      "subject": "httpie#download-manager",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "httpie/downloads.py. wget-like mode activated by --download; resolves target filenames, supports resume via Content-Range, tracks progress, and writes the response body to disk instead of the output pipeline."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/7/description",
+        "line": 56,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#download-manager~kind",
+      "subject": "httpie#download-manager",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/7/kind",
+        "line": 54,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#download-manager~name",
+      "subject": "httpie#download-manager",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Download mode"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/7/name",
+        "line": 55,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#downloaded-file~description",
+      "subject": "httpie#downloaded-file",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "The on-disk file produced by --download, named from Content-Disposition or the URL and de-duplicated before writing."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/14/description",
+        "line": 106,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#downloaded-file~kind",
+      "subject": "httpie#downloaded-file",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/14/kind",
+        "line": 104,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#downloaded-file~name",
+      "subject": "httpie#downloaded-file",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Downloaded file"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/14/name",
+        "line": 105,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#downloader-writes-file",
+      "subject": "httpie#download-manager",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "httpie#downloaded-file"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/14",
+        "line": 194,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#downloader-writes-file~description",
+      "subject": "httpie#downloader-writes-file",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The downloader streams the body to the resolved target file."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/14/description",
+        "line": 199,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#downloader-writes-file~mode",
+      "subject": "httpie#downloader-writes-file",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/14/mode",
+        "line": 198,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#http-cli~description",
+      "subject": "httpie#http-cli",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "The main HTTPie executable (console scripts `http` and `https`, both mapped to httpie.__main__:main). Orchestrates parsing, request execution, and output through httpie/core.py."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/1/description",
+        "line": 14,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#http-cli~kind",
+      "subject": "httpie#http-cli",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/1/kind",
+        "line": 12,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#http-cli~name",
+      "subject": "httpie#http-cli",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "http/https command"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/1/name",
+        "line": 13,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#manager-cli~description",
+      "subject": "httpie#manager-cli",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "The secondary `httpie` console script (httpie.manager.__main__:main). Provides maintenance tasks such as plugin install/uninstall/list and session upgrades, separate from request execution."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/2/description",
+        "line": 21,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#manager-cli~kind",
+      "subject": "httpie#manager-cli",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/2/kind",
+        "line": 19,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#manager-cli~name",
+      "subject": "httpie#manager-cli",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "httpie manager command"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/2/name",
+        "line": 20,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#manager-influences-plugins",
+      "subject": "httpie#manager-cli",
+      "predicate": "yarramate/core@0.1#association",
+      "object": {
+        "ref": "httpie#plugin-manager"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/21",
+        "line": 241,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#manager-influences-plugins~description",
+      "subject": "httpie#manager-influences-plugins",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "httpie plugins install/uninstall runs pip against the configured plugins directory that the plugin manager loads at startup."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/21/description",
+        "line": 245,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#output-pipeline~description",
+      "subject": "httpie#output-pipeline",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "httpie/output/ - stream selection (streams.py), processing chain (processing.py), formatter plugins (formatters/), Pygments lexers, and writer.py which writes messages to the terminal or a file."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/6/description",
+        "line": 49,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#output-pipeline~kind",
+      "subject": "httpie#output-pipeline",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/6/kind",
+        "line": 47,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#output-pipeline~name",
+      "subject": "httpie#output-pipeline",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Output formatting and printing"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/6/name",
+        "line": 48,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#output-renders-to-user",
+      "subject": "httpie#output-pipeline",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "httpie#terminal-user"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/12",
+        "line": 178,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#output-renders-to-user~content",
+      "subject": "httpie#output-renders-to-user",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "formatted output"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/12/content",
+        "line": 182,
+        "column": 14
+      }
+    },
+    {
+      "id": "httpie#output-renders-to-user~description",
+      "subject": "httpie#output-renders-to-user",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Headers and bodies are formatted, optionally colourised, and written to stdout or the requested output file."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/12/description",
+        "line": 183,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#parser-feeds-builder",
+      "subject": "httpie#arg-parser",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "httpie#request-builder"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/8",
+        "line": 146,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#parser-feeds-builder~content",
+      "subject": "httpie#parser-feeds-builder",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "parsed argument namespace"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/8/content",
+        "line": 150,
+        "column": 14
+      }
+    },
+    {
+      "id": "httpie#parser-feeds-builder~description",
+      "subject": "httpie#parser-feeds-builder",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The resolved namespace (method, URL, headers, data, auth, session flags) drives client.collect_messages."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/8/description",
+        "line": 151,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#plugin-manager~description",
+      "subject": "httpie#plugin-manager",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "httpie/plugins/ - plugin base interfaces (auth, formatter, transport, converter), the PluginManager registry, and built-in plugins registered in registry.py. Third-party plugins load via package entry points."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/8/description",
+        "line": 63,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#plugin-manager~kind",
+      "subject": "httpie#plugin-manager",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/8/kind",
+        "line": 61,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#plugin-manager~name",
+      "subject": "httpie#plugin-manager",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Plugin manager"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/8/name",
+        "line": 62,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#plugins-serve-cli",
+      "subject": "httpie#plugin-manager",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "httpie#http-cli"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/19",
+        "line": 228,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#plugins-serve-cli~description",
+      "subject": "httpie#plugins-serve-cli",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The registry supplies auth types, formatters, converters, and transport plugins resolved during parsing and request execution."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/19/description",
+        "line": 232,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#pygments-lib~description",
+      "subject": "httpie#pygments-lib",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "External dependency (install_requires Pygments>=2.5.2). Supplies lexers, styles, and terminal formatters used by the colour formatter in the output pipeline."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/10/description",
+        "line": 78,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#pygments-lib~kind",
+      "subject": "httpie#pygments-lib",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/10/kind",
+        "line": 76,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#pygments-lib~name",
+      "subject": "httpie#pygments-lib",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Pygments"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/10/name",
+        "line": 77,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#pygments-serves-output",
+      "subject": "httpie#pygments-lib",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "httpie#output-pipeline"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/18",
+        "line": 221,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#pygments-serves-output~description",
+      "subject": "httpie#pygments-serves-output",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The colour formatter builds Pygments lexers and terminal formatters to highlight headers and bodies."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/18/description",
+        "line": 225,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#remote-server~description",
+      "subject": "httpie#remote-server",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Interpretation - any HTTP endpoint named by the user-supplied URL. Not part of this repository; it is the destination of every prepared request and the source of every response."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/11/description",
+        "line": 85,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#remote-server~kind",
+      "subject": "httpie#remote-server",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/11/kind",
+        "line": 83,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#remote-server~name",
+      "subject": "httpie#remote-server",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Remote HTTP server"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/11/name",
+        "line": 84,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#request-builder~description",
+      "subject": "httpie#request-builder",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "httpie/client.py with adapters.py, ssl_.py, and uploads.py. Builds a requests.Session and PreparedRequest from parsed arguments, applies session state, and yields the request/response message sequence."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/4/description",
+        "line": 35,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#request-builder~kind",
+      "subject": "httpie#request-builder",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/4/kind",
+        "line": 33,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#request-builder~name",
+      "subject": "httpie#request-builder",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Request building and sending"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/4/name",
+        "line": 34,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#requests-exchanges-with-server",
+      "subject": "httpie#requests-lib",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "httpie#remote-server"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/10",
+        "line": 162,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#requests-exchanges-with-server~content",
+      "subject": "httpie#requests-exchanges-with-server",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "HTTP request/response exchange"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/10/content",
+        "line": 166,
+        "column": 14
+      }
+    },
+    {
+      "id": "httpie#requests-exchanges-with-server~description",
+      "subject": "httpie#requests-exchanges-with-server",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "requests/urllib3 performs the network exchange, including redirects when --follow is set."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/10/description",
+        "line": 167,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#requests-lib~description",
+      "subject": "httpie#requests-lib",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "External dependency (install_requires requests[socks]). Provides the HTTP transport - Session, PreparedRequest, connection pooling via urllib3 - beneath HTTPie's custom adapters."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/9/description",
+        "line": 71,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#requests-lib~kind",
+      "subject": "httpie#requests-lib",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/9/kind",
+        "line": 69,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#requests-lib~name",
+      "subject": "httpie#requests-lib",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "requests / urllib3"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/9/name",
+        "line": 70,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#session-accesses-store",
+      "subject": "httpie#session-manager",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "httpie#session-store"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/16",
+        "line": 207,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#session-accesses-store~description",
+      "subject": "httpie#session-accesses-store",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Sessions are read on load and persisted back unless read-only."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/16/description",
+        "line": 212,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#session-accesses-store~mode",
+      "subject": "httpie#session-accesses-store",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/16/mode",
+        "line": 211,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#session-manager~description",
+      "subject": "httpie#session-manager",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "httpie/sessions.py. Loads and persists named or anonymous host-scoped sessions (headers, cookies, auth) built on the shared config dictionary machinery in httpie/config.py."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/5/description",
+        "line": 42,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#session-manager~kind",
+      "subject": "httpie#session-manager",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/5/kind",
+        "line": 40,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#session-manager~name",
+      "subject": "httpie#session-manager",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Session management"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/5/name",
+        "line": 41,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#session-serves-builder",
+      "subject": "httpie#session-manager",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "httpie#request-builder"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/15",
+        "line": 200,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#session-serves-builder~description",
+      "subject": "httpie#session-serves-builder",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "When --session/--session-read-only is set, collect_messages loads the session and applies its headers, cookies, and auth to the request."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/15/description",
+        "line": 204,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#session-store~description",
+      "subject": "httpie#session-store",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Per-host JSON session files (headers, cookies, auth) under the sessions/ subdirectory of the config directory, or at an explicit path (httpie/sessions.py, DEFAULT_SESSIONS_DIR)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/13/description",
+        "line": 99,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#session-store~kind",
+      "subject": "httpie#session-store",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/13/kind",
+        "line": 97,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#session-store~name",
+      "subject": "httpie#session-store",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Session files"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/13/name",
+        "line": 98,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#terminal-user~description",
+      "subject": "httpie#terminal-user",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "A developer or operator invoking HTTPie from a shell. The console entrypoints and manual pages are the only interfaces the project ships."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/0/description",
+        "line": 8,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#terminal-user~kind",
+      "subject": "httpie#terminal-user",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#businessActor"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/0/kind",
+        "line": 6,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#terminal-user~name",
+      "subject": "httpie#terminal-user",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Terminal user"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/0/name",
+        "line": 7,
+        "column": 11
+      }
+    },
+    {
+      "id": "httpie#user-invokes-cli",
+      "subject": "httpie#terminal-user",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "httpie#http-cli"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/6",
+        "line": 134,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#user-invokes-cli~content",
+      "subject": "httpie#user-invokes-cli",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "command line and stdin"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/6/content",
+        "line": 138,
+        "column": 14
+      }
+    },
+    {
+      "id": "httpie#user-invokes-cli~description",
+      "subject": "httpie#user-invokes-cli",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The user runs http or https with a URL and request items."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/6/description",
+        "line": 139,
+        "column": 18
+      }
+    },
+    {
+      "id": "httpie#user-invokes-manager",
+      "subject": "httpie#terminal-user",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "httpie#manager-cli"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/20",
+        "line": 235,
+        "column": 5
+      }
+    },
+    {
+      "id": "httpie#user-invokes-manager~content",
+      "subject": "httpie#user-invokes-manager",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "maintenance command"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/20/content",
+        "line": 239,
+        "column": 14
+      }
+    },
+    {
+      "id": "httpie#user-invokes-manager~description",
+      "subject": "httpie#user-invokes-manager",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The user runs httpie for maintenance tasks such as plugins."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "httpie",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/c7130eee-21af-476b-96c8-95da3490c649/scratchpad/sweep/httpie/sonnet/httpie/sonnet/B/ht-comp-plugin-registry-retire/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/20/description",
+        "line": 240,
+        "column": 18
+      }
+    }
+  ]
+}

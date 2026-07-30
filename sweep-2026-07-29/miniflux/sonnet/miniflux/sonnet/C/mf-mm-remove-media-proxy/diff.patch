@@ -1,0 +1,125 @@
+diff --git a/.yarramate/architecture/miniflux.yaml b/.yarramate/architecture/miniflux.yaml
+index c2074bd..1513155 100644
+--- a/.yarramate/architecture/miniflux.yaml
++++ b/.yarramate/architecture/miniflux.yaml
+@@ -64,12 +64,6 @@ concepts:
+     status: current
+     description: Google Reader protocol endpoints under /reader/api/0/
+       (internal/googlereader) for third-party reader clients.
+-  - id: media-proxy
+-    kind: applicationComponent
+-    name: Media proxy
+-    status: current
+-    description: Rewrites and proxies external media URLs (internal/mediaproxy) to
+-      avoid tracking and mixed-content warnings.
+   - id: feed-scheduler
+     kind: applicationComponent
+     name: Feed scheduler
+@@ -141,10 +135,6 @@ relationships:
+     kind: composition
+     from: miniflux-server
+     to: greader-api
+-  - id: server-composes-media-proxy
+-    kind: composition
+-    from: miniflux-server
+-    to: media-proxy
+   - id: server-composes-scheduler
+     kind: composition
+     from: miniflux-server
+@@ -170,12 +160,6 @@ relationships:
+     from: web-ui
+     to: reader
+     description: The reader browses, reads, stars, and saves entries in the web interface.
+-  - id: mediaproxy-serves-reader
+-    kind: serving
+-    from: media-proxy
+-    to: reader
+-    description: External images and media are delivered through the proxy to
+-      protect reader privacy.
+   - id: restapi-serves-clients
+     kind: serving
+     from: rest-api
+diff --git a/.yarramate/evidence/repository.yaml b/.yarramate/evidence/repository.yaml
+index a4d813c..01a3dcc 100644
+--- a/.yarramate/evidence/repository.yaml
++++ b/.yarramate/evidence/repository.yaml
+@@ -32,10 +32,6 @@ observations:
+       uri: repo:internal/googlereader
+       message: Mounted at /reader/api/0/ and /accounts/ClientLogin in
+         internal/http/server/routes.go.
+-  - subject: miniflux#media-proxy
+-    result: confirmed
+-    evidence:
+-      uri: repo:internal/mediaproxy
+   - subject: miniflux#feed-scheduler
+     result: confirmed
+     evidence:
+@@ -179,10 +175,6 @@ observations:
+     result: confirmed
+     evidence:
+       uri: repo:internal/oauth2/manager.go
+-  - claim: miniflux#mediaproxy-serves-reader
+-    result: confirmed
+-    evidence:
+-      uri: repo:internal/mediaproxy/rewriter.go
+   - claim: miniflux#reader-uses-clients
+     result: unknown
+     evidence:
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index e293368..e431b77 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -42,12 +42,6 @@ mappings:
+   - native: miniflux#integration-target
+     external: integrationTarget
+     type: concept
+-  - native: miniflux#media-proxy
+-    external: mediaProxy
+-    type: concept
+-  - native: miniflux#mediaproxy-serves-reader
+-    external: mediaproxyServesReader
+-    type: relationship
+   - native: miniflux#miniflux-server
+     external: minifluxServer
+     type: concept
+@@ -111,9 +105,6 @@ mappings:
+   - native: miniflux#server-composes-integration-hub
+     external: serverComposesIntegrationHub
+     type: relationship
+-  - native: miniflux#server-composes-media-proxy
+-    external: serverComposesMediaProxy
+-    type: relationship
+   - native: miniflux#server-composes-rest-api
+     external: serverComposesRestApi
+     type: relationship
+diff --git a/.yarramate/projections/http-surfaces.yaml b/.yarramate/projections/http-surfaces.yaml
+index 09e733a..cbecd2a 100644
+--- a/.yarramate/projections/http-surfaces.yaml
++++ b/.yarramate/projections/http-surfaces.yaml
+@@ -10,12 +10,11 @@ query:
+     - miniflux#rest-api
+     - miniflux#fever-api
+     - miniflux#greader-api
+-    - miniflux#media-proxy
+     - miniflux#storage
+   relationships: between
+ presentation:
+   title: HTTP surfaces and clients
+   description: >-
+     Entry points of the Miniflux HTTP server: the web UI for people, three
+-    API dialects for third-party clients, the media proxy, and the shared
+-    storage layer behind all of them.
++    API dialects for third-party clients, and the shared storage layer
++    behind all of them.
+diff --git a/.yarramate/projections/system-overview.yaml b/.yarramate/projections/system-overview.yaml
+index 804d709..635cd97 100644
+--- a/.yarramate/projections/system-overview.yaml
++++ b/.yarramate/projections/system-overview.yaml
+@@ -13,7 +13,6 @@ query:
+     - miniflux#rest-api
+     - miniflux#fever-api
+     - miniflux#greader-api
+-    - miniflux#media-proxy
+     - miniflux#feed-scheduler
+     - miniflux#worker-pool
+     - miniflux#feed-pipeline

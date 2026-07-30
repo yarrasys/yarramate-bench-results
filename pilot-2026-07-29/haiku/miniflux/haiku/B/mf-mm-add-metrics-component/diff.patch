@@ -1,0 +1,125 @@
+diff --git a/.yarramate/architecture/miniflux.yaml b/.yarramate/architecture/miniflux.yaml
+index 290dc13..9162a33 100644
+--- a/.yarramate/architecture/miniflux.yaml
++++ b/.yarramate/architecture/miniflux.yaml
+@@ -118,6 +118,14 @@ concepts:
+     description: >-
+       Data-access layer (internal/storage) that owns every SQL query and is
+       shared by all HTTP surfaces and background components.
++  - id: metrics-collector
++    kind: applicationComponent
++    name: Metrics collector
++    status: current
++    description: >-
++      Prometheus metrics collector (internal/metric) that periodically gathers
++      storage and database metrics, and records refresh performance from the
++      worker pool.
+ 
+   # --- Technology dependency ---
+   - id: postgresql
+@@ -193,6 +201,24 @@ relationships:
+     kind: composition
+     from: miniflux-server
+     to: storage
++  - id: server-composes-metrics-collector
++    kind: composition
++    from: miniflux-server
++    to: metrics-collector
++
++  # --- Metrics flow relationships ---
++  - id: workers-report-refresh-metrics
++    kind: flow
++    from: worker-pool
++    to: metrics-collector
++    content: Refresh duration metrics
++    description: Worker goroutines record refresh duration metrics (success/error status) as they execute feed jobs.
++  - id: storage-reports-db-metrics
++    kind: flow
++    from: storage
++    to: metrics-collector
++    content: Database connection and data count metrics
++    description: The metrics collector periodically gathers user counts, feed stats, entry counts, and database connection metrics from the storage layer.
+ 
+   # --- Serving: who consumes which surface ---
+   - id: webui-serves-reader
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index e293368..e1d3a88 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -48,6 +48,15 @@ mappings:
+   - native: miniflux#mediaproxy-serves-reader
+     external: mediaproxyServesReader
+     type: relationship
++  - native: miniflux#metrics-collector
++    external: metricsCollector
++    type: concept
++  - native: miniflux#storage-reports-db-metrics
++    external: storageReportsDbMetrics
++    type: relationship
++  - native: miniflux#workers-report-refresh-metrics
++    external: workersReportRefreshMetrics
++    type: relationship
+   - native: miniflux#miniflux-server
+     external: minifluxServer
+     type: concept
+@@ -114,6 +123,9 @@ mappings:
+   - native: miniflux#server-composes-media-proxy
+     external: serverComposesMediaProxy
+     type: relationship
++  - native: miniflux#server-composes-metrics-collector
++    external: serverComposesMetricsCollector
++    type: relationship
+   - native: miniflux#server-composes-rest-api
+     external: serverComposesRestApi
+     type: relationship
+diff --git a/.yarramate/projections/feed-refresh-flow.yaml b/.yarramate/projections/feed-refresh-flow.yaml
+index 3d1c0cf..2facfaa 100644
+--- a/.yarramate/projections/feed-refresh-flow.yaml
++++ b/.yarramate/projections/feed-refresh-flow.yaml
+@@ -10,6 +10,7 @@ query:
+     - miniflux#storage
+     - miniflux#integration-hub
+     - miniflux#integration-target
++    - miniflux#metrics-collector
+     - miniflux#feed
+   relationships: between
+ presentation:
+@@ -17,5 +18,5 @@ presentation:
+   description: >-
+     Ordered flow: the scheduler selects due feeds and dispatches jobs, the
+     worker pool runs RefreshFeed, the pipeline fetches and processes feed
+-    documents, new entries are persisted, and enabled integrations are
+-    notified.
++    documents, new entries are persisted, enabled integrations are notified,
++    and the metrics collector records refresh durations from the workers.
+diff --git a/.yarramate/projections/persistence.yaml b/.yarramate/projections/persistence.yaml
+index e2eac56..8a7fae7 100644
+--- a/.yarramate/projections/persistence.yaml
++++ b/.yarramate/projections/persistence.yaml
+@@ -5,6 +5,7 @@ query:
+   subjects:
+     - miniflux#storage
+     - miniflux#postgresql
++    - miniflux#metrics-collector
+     - miniflux#feed
+     - miniflux#entry
+     - miniflux#user-account
+@@ -14,4 +15,5 @@ presentation:
+   description: >-
+     The storage layer owns all SQL against PostgreSQL and manages the three
+     principal information objects: feed subscriptions, entries, and user
+-    accounts.
++    accounts. The metrics collector gathers data counts and connection metrics
++    from storage.
+diff --git a/.yarramate/projections/system-overview.yaml b/.yarramate/projections/system-overview.yaml
+index 804d709..d40bec9 100644
+--- a/.yarramate/projections/system-overview.yaml
++++ b/.yarramate/projections/system-overview.yaml
+@@ -18,6 +18,7 @@ query:
+     - miniflux#worker-pool
+     - miniflux#feed-pipeline
+     - miniflux#integration-hub
++    - miniflux#metrics-collector
+     - miniflux#storage
+     - miniflux#postgresql
+     - miniflux#feed

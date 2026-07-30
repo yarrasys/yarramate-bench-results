@@ -1,0 +1,93 @@
+diff --git a/.yarramate/architecture/miniflux.yaml b/.yarramate/architecture/miniflux.yaml
+index c2074bd..ed0c2f6 100644
+--- a/.yarramate/architecture/miniflux.yaml
++++ b/.yarramate/architecture/miniflux.yaml
+@@ -124,6 +124,16 @@ concepts:
+     status: current
+     description: A Miniflux user with preferences, sessions, API keys, and
+       integration settings (internal/model/user.go).
++  - id: metrics-collector
++    kind: applicationComponent
++    name: Metrics collector
++    status: current
++    description: Prometheus metrics collector (internal/metric) that gathers
++      Prometheus Histograms (background feed refresh duration, scraper requests,
++      archive operations) and Gauges (database connection pool stats, feed/entry
++      counts) for monitoring and observability; runs as a background goroutine
++      in the daemon and exposes metrics on the /metrics HTTP endpoint when
++      enabled.
+ relationships:
+   - id: server-composes-web-ui
+     kind: composition
+@@ -153,6 +163,10 @@ relationships:
+     kind: composition
+     from: miniflux-server
+     to: worker-pool
++  - id: server-composes-metrics-collector
++    kind: composition
++    from: miniflux-server
++    to: metrics-collector
+   - id: server-composes-feed-pipeline
+     kind: composition
+     from: miniflux-server
+@@ -310,3 +324,18 @@ relationships:
+     content: Saved entry
+     description: Saving an entry invokes SendEntry for the user's enabled
+       third-party providers.
++  - id: metrics-collector-observes-worker
++    kind: flow
++    from: metrics-collector
++    to: worker-pool
++    content: Refresh job duration and status observations
++    description: The metrics collector records refresh job duration and status
++      from completed jobs (internal/metric/metric.go, internal/worker/worker.go).
++  - id: metrics-collector-gathers-storage
++    kind: flow
++    from: metrics-collector
++    to: storage
++    content: Storage metrics queries (user/feed/entry counts, DB connection pool stats)
++    description: The collector queries the storage layer for counts and statistics
++      (users, feeds, entries) and database connection pool stats; runs periodically
++      in a background goroutine (internal/metric/metric.go#GatherStorageMetrics).
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index e293368..310ac6b 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -48,6 +48,15 @@ mappings:
+   - native: miniflux#mediaproxy-serves-reader
+     external: mediaproxyServesReader
+     type: relationship
++  - native: miniflux#metrics-collector
++    external: metricsCollector
++    type: concept
++  - native: miniflux#metrics-collector-gathers-storage
++    external: metricsCollectorGathersStorage
++    type: relationship
++  - native: miniflux#metrics-collector-observes-worker
++    external: metricsCollectorObservesWorker
++    type: relationship
+   - native: miniflux#miniflux-server
+     external: minifluxServer
+     type: concept
+@@ -114,6 +123,9 @@ mappings:
+   - native: miniflux#server-composes-media-proxy
+     external: serverComposesMediaProxy
+     type: relationship
++  - native: miniflux#server-composes-metrics-collector
++    external: serverComposesMetricsCollector
++    type: relationship
+   - native: miniflux#server-composes-rest-api
+     external: serverComposesRestApi
+     type: relationship
+diff --git a/.yarramate/projections/system-overview.yaml b/.yarramate/projections/system-overview.yaml
+index 804d709..d40bec9 100644
+--- a/.yarramate/projections/system-overview.yaml
++++ b/.yarramate/projections/system-overview.yaml
+@@ -18,6 +18,7 @@ query:
+     - miniflux#worker-pool
+     - miniflux#feed-pipeline
+     - miniflux#integration-hub
++    - miniflux#metrics-collector
+     - miniflux#storage
+     - miniflux#postgresql
+     - miniflux#feed

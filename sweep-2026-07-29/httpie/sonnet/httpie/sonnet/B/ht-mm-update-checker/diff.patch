@@ -1,0 +1,191 @@
+diff --git a/.yarramate/architecture/main.yaml b/.yarramate/architecture/main.yaml
+index f95e080..62d0650 100644
+--- a/.yarramate/architecture/main.yaml
++++ b/.yarramate/architecture/main.yaml
+@@ -65,6 +65,17 @@ concepts:
+       converter), the PluginManager registry, and built-in plugins
+       registered in registry.py. Third-party plugins load via package entry
+       points.
++  - id: update-checker
++    kind: applicationComponent
++    name: Update checker
++    description: >-
++      httpie/internal/update_warnings.py - check_updates, invoked from
++      raw_main in httpie/core.py on every run. Periodically fetches
++      https://packages.httpie.io/latest.json for the current build channel,
++      spawning a background daemon via httpie/internal/daemons.py and
++      httpie/internal/daemon_runner.py so the fetch does not block the
++      invocation, and warns through env.log_error when a newer release is
++      found.
+   - id: requests-lib
+     kind: applicationComponent
+     name: requests / urllib3
+@@ -100,6 +111,15 @@ concepts:
+       Per-host JSON session files (headers, cookies, auth) under the
+       sessions/ subdirectory of the config directory, or at an explicit
+       path (httpie/sessions.py, DEFAULT_SESSIONS_DIR).
++  - id: version-info-file
++    kind: dataObject
++    name: Update checker state (version_info.json)
++    description: >-
++      Persisted update-checker state file resolved by
++      Config.version_info_file in httpie/config.py (defaults to
++      version_info.json under the config directory). Stores
++      last_fetched_date, last_warned_date, and last_released_versions per
++      build channel.
+   - id: downloaded-file
+     kind: dataObject
+     name: Downloaded file
+@@ -131,6 +151,10 @@ relationships:
+     kind: composition
+     from: http-cli
+     to: plugin-manager
++  - id: cli-has-update-checker
++    kind: composition
++    from: http-cli
++    to: update-checker
+   - id: user-invokes-cli
+     kind: flow
+     from: terminal-user
+@@ -245,3 +269,30 @@ relationships:
+     description: >-
+       httpie plugins install/uninstall runs pip against the configured
+       plugins directory that the plugin manager loads at startup.
++  - id: cli-triggers-update-checker
++    kind: flow
++    from: http-cli
++    to: update-checker
++    content: environment
++    description: >-
++      raw_main in httpie/core.py calls check_updates(env) immediately after
++      argument parsing succeeds, on every invocation.
++  - id: update-checker-accesses-version-info
++    kind: access
++    from: update-checker
++    to: version-info-file
++    mode: read-write
++    description: >-
++      _get_update_status and _fetch_updates in
++      httpie/internal/update_warnings.py open
++      env.config.version_info_file to read last-fetched/last-warned state
++      and available release versions; check_updates and _fetch_updates
++      write the updated state back through open_with_lockfile(file, 'w').
++  - id: update-checker-uses-requests
++    kind: flow
++    from: update-checker
++    to: requests-lib
++    content: HTTPS GET request
++    description: >-
++      _fetch_updates calls requests.get(PACKAGE_INDEX_LINK, verify=False)
++      directly to fetch https://packages.httpie.io/latest.json.
+diff --git a/.yarramate/evidence/repository-inspection.yaml b/.yarramate/evidence/repository-inspection.yaml
+index e19ada9..f92c2ad 100644
+--- a/.yarramate/evidence/repository-inspection.yaml
++++ b/.yarramate/evidence/repository-inspection.yaml
+@@ -109,6 +109,24 @@ observations:
+       message: >-
+         filename_from_content_disposition, filename_from_url, and
+         get_unique_filename resolve the target file the downloader writes.
++  - subject: httpie#update-checker
++    result: confirmed
++    evidence:
++      uri: repo:httpie/internal/update_warnings.py
++      message: >-
++        check_updates is decorated with _update_checker and invoked from
++        raw_main in httpie/core.py on every run; it periodically fetches
++        PACKAGE_INDEX_LINK and spawns a background daemon via
++        httpie/internal/daemons.py (spawn_daemon), which is executed by
++        httpie/internal/daemon_runner.py (run_daemon_task).
++  - subject: httpie#version-info-file
++    result: confirmed
++    evidence:
++      uri: repo:httpie/config.py
++      message: >-
++        Config.version_info_file resolves to version_info.json under the
++        config directory by default; httpie/internal/update_warnings.py
++        reads and writes it via open_with_lockfile.
+   - claim: httpie#parser-feeds-builder
+     result: confirmed
+     evidence:
+@@ -177,6 +195,36 @@ observations:
+       message: >-
+         The plugins task runs pip install/uninstall against the configured
+         plugins directory.
++  - claim: httpie#cli-has-update-checker
++    result: confirmed
++    evidence:
++      uri: repo:httpie/core.py
++      message: >-
++        check_updates(env) is called from raw_main, httpie/core.py's core
++        orchestration function for the http/https command.
++  - claim: httpie#cli-triggers-update-checker
++    result: confirmed
++    evidence:
++      uri: repo:httpie/core.py
++      message: >-
++        raw_main calls check_updates(env) immediately after
++        parser.parse_args succeeds, before main_program runs.
++  - claim: httpie#update-checker-accesses-version-info
++    result: confirmed
++    evidence:
++      uri: repo:httpie/internal/update_warnings.py
++      message: >-
++        _get_update_status and _fetch_updates open
++        env.config.version_info_file for reading; check_updates and
++        _fetch_updates write the updated state back with
++        open_with_lockfile(file, 'w').
++  - claim: httpie#update-checker-uses-requests
++    result: confirmed
++    evidence:
++      uri: repo:httpie/internal/update_warnings.py
++      message: >-
++        _fetch_updates calls requests.get(PACKAGE_INDEX_LINK, verify=False)
++        to fetch https://packages.httpie.io/latest.json.
+   - claim: httpie#user-invokes-cli
+     result: not-observed
+     evidence:
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index 9a0cbca..2a00519 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -33,12 +33,18 @@ mappings:
+   - native: httpie#cli-has-session-manager
+     external: cliHasSessionManager
+     type: relationship
++  - native: httpie#cli-has-update-checker
++    external: cliHasUpdateChecker
++    type: relationship
+   - native: httpie#cli-parses-args
+     external: cliParsesArgs
+     type: relationship
+   - native: httpie#cli-reads-config
+     external: cliReadsConfig
+     type: relationship
++  - native: httpie#cli-triggers-update-checker
++    external: cliTriggersUpdateChecker
++    type: relationship
+   - native: httpie#config-file
+     external: configFile
+     type: concept
+@@ -108,9 +114,21 @@ mappings:
+   - native: httpie#terminal-user
+     external: terminalUser
+     type: concept
++  - native: httpie#update-checker
++    external: updateChecker
++    type: concept
++  - native: httpie#update-checker-accesses-version-info
++    external: updateCheckerAccessesVersionInfo
++    type: relationship
++  - native: httpie#update-checker-uses-requests
++    external: updateCheckerUsesRequests
++    type: relationship
+   - native: httpie#user-invokes-cli
+     external: userInvokesCli
+     type: relationship
+   - native: httpie#user-invokes-manager
+     external: userInvokesManager
+     type: relationship
++  - native: httpie#version-info-file
++    external: versionInfoFile
++    type: concept

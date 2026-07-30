@@ -1,0 +1,128 @@
+diff --git a/.yarramate/architecture/main.yaml b/.yarramate/architecture/main.yaml
+index 44fb113..06bc008 100644
+--- a/.yarramate/architecture/main.yaml
++++ b/.yarramate/architecture/main.yaml
+@@ -1,6 +1,24 @@
+ format: yarramate/v1
+ id: fastify
+ profile: yarramate/core@0.1
++states:
++  - id: baseline
++    kind: baseline
++    name: As-is (schema controller owns validation and serialization)
++    description: >-
++      The presently observed arrangement: lib/schema-controller.js owns both
++      request-side validation compilation and response-side serialization
++      compilation behind a single schema engine.
++  - id: target
++    kind: target
++    name: Target (serialization split into a dedicated controller)
++    after: baseline
++    description: >-
++      Planned arrangement: request-side validation (the shared schema bucket
++      plus validator compilation, applied in lib/validation.js) stays with the
++      schema engine; response-side serialization (serializer compilation and
++      the reply's serializer resolution) moves to a new, dedicated
++      serialization concept. Not yet implemented in the codebase.
+ concepts:
+   # --- Actors / consumers -------------------------------------------------
+   - id: app-developer
+@@ -78,6 +96,18 @@ concepts:
+       lib/validation.js: stores shared JSON schemas, builds validator and
+       serializer compilers (Ajv and fast-json-stringify by default, replaceable
+       via compilersFactory), and validates params/body/querystring/headers.
++  - id: serialization-engine
++    kind: applicationComponent
++    name: Serialization engine
++    status: planned
++    presentIn: [target]
++    description: >-
++      Target: a new, dedicated module (planned split out of
++      lib/schema-controller.js) that owns response-side serialization —
++      building the response serializer compiler (fast-json-stringify by
++      default, replaceable via compilersFactory) and resolving the compiled
++      serializer for the Request/Reply layer. Request-side validation and the
++      shared schema bucket remain with the schema engine.
+   - id: request-reply
+     kind: applicationComponent
+     name: Request/Reply layer
+@@ -269,6 +299,11 @@ relationships:
+     kind: composition
+     from: framework
+     to: schema-engine
++  - id: framework-has-serialization
++    kind: composition
++    from: framework
++    to: serialization-engine
++    presentIn: [target]
+   - id: framework-has-request-reply
+     kind: composition
+     from: framework
+@@ -328,7 +363,16 @@ relationships:
+     kind: serving
+     from: dep-fjs
+     to: schema-engine
++    presentIn: [baseline]
+     description: Default serializer compiler, lazily loaded (lib/schema-controller.js:26).
++  - id: fjs-serves-serialization
++    kind: serving
++    from: dep-fjs
++    to: serialization-engine
++    presentIn: [target]
++    description: >-
++      Target: default serializer compiler, lazily loaded by the planned
++      serialization engine after the split out of lib/schema-controller.js.
+   - id: lmr-serves-factory
+     kind: serving
+     from: dep-light-my-request
+@@ -343,7 +387,18 @@ relationships:
+     kind: serving
+     from: schema-engine
+     to: request-reply
++    presentIn: [baseline]
+     description: Provides compiled response serializers resolved through the route context (lib/reply.js:372-378).
++  - id: serialization-serves-reply
++    kind: serving
++    from: serialization-engine
++    to: request-reply
++    presentIn: [target]
++    description: >-
++      Target: the planned serialization engine provides compiled response
++      serializers resolved through the route context, taking over the
++      serializer-resolution responsibility from the schema engine
++      (lib/reply.js:372-378 today).
+   - id: errors-serve-reply
+     kind: serving
+     from: error-handling
+diff --git a/.yarramate/integrations/likec4/project.yaml b/.yarramate/integrations/likec4/project.yaml
+index a1e4b4a..be7c6d8 100644
+--- a/.yarramate/integrations/likec4/project.yaml
++++ b/.yarramate/integrations/likec4/project.yaml
+@@ -5,6 +5,7 @@ title: Fastify architecture
+ mapping: .yarramate/integrations/likec4/subject-mapping.yaml
+ views:
+   - projection: .yarramate/projections/framework-overview.yaml
++  - projection: .yarramate/projections/schema-serialization-target.yaml
+   - id: request-lifecycle
+     projection: .yarramate/projections/request-lifecycle.yaml
+     dynamic:
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index 48f1e9c..96d0786 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -243,3 +243,15 @@ mappings:
+   - native: fastify#validation-triggers-handler
+     external: validationTriggersHandler
+     type: relationship
++  - native: fastify#fjs-serves-serialization
++    external: fjsServesSerialization
++    type: relationship
++  - native: fastify#framework-has-serialization
++    external: frameworkHasSerialization
++    type: relationship
++  - native: fastify#serialization-engine
++    external: serializationEngine
++    type: concept
++  - native: fastify#serialization-serves-reply
++    external: serializationServesReply
++    type: relationship

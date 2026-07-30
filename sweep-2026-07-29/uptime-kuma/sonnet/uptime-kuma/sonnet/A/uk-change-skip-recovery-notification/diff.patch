@@ -1,0 +1,98 @@
+diff --git a/server/model/monitor.js b/server/model/monitor.js
+index e603d8a..92c66cc 100644
+--- a/server/model/monitor.js
++++ b/server/model/monitor.js
+@@ -156,6 +156,7 @@ class Monitor extends BeanModel {
+             domainExpiryNotification: Boolean(this.domainExpiryNotification),
+             ignoreTls: this.getIgnoreTls(),
+             upsideDown: this.isUpsideDown(),
++            skipRecoveryNotification: this.isSkipRecoveryNotification(),
+             packetSize: this.packetSize,
+             maxredirects: this.maxredirects,
+             accepted_statuscodes: this.getAcceptedStatuscodes(),
+@@ -334,6 +335,14 @@ class Monitor extends BeanModel {
+         return Boolean(this.upsideDown);
+     }
+ 
++    /**
++     * Parse to boolean
++     * @returns {boolean} Should the recovery (DOWN to UP) notification be skipped?
++     */
++    isSkipRecoveryNotification() {
++        return Boolean(this.skipRecoveryNotification);
++    }
++
+     /**
+      * Parse to boolean
+      * @returns {boolean} Invert keyword match?
+@@ -1450,6 +1459,11 @@ class Monitor extends BeanModel {
+      * @returns {Promise<void>}
+      */
+     static async sendNotification(isFirstBeat, monitor, bean) {
++        if (bean.status === UP && !isFirstBeat && monitor.isSkipRecoveryNotification()) {
++            log.debug("monitor", `[${monitor.name}] Skipping recovery notification due to skipRecoveryNotification setting`);
++            return;
++        }
++
+         if (!isFirstBeat || bean.status === DOWN) {
+             const notificationList = await Monitor.getNotificationList(monitor);
+ 
+diff --git a/server/server.js b/server/server.js
+index 288d722..3d15ada 100644
+--- a/server/server.js
++++ b/server/server.js
+@@ -889,6 +889,7 @@ let needSetup = false;
+                 bean.expiryNotification = monitor.expiryNotification;
+                 bean.domainExpiryNotification = monitor.domainExpiryNotification;
+                 bean.upsideDown = monitor.upsideDown;
++                bean.skipRecoveryNotification = monitor.skipRecoveryNotification;
+                 bean.packetSize = monitor.packetSize;
+                 bean.maxredirects = monitor.maxredirects;
+                 bean.accepted_statuscodes_json = JSON.stringify(monitor.accepted_statuscodes);
+diff --git a/src/lang/en.json b/src/lang/en.json
+index 722a536..2fa2d64 100644
+--- a/src/lang/en.json
++++ b/src/lang/en.json
+@@ -97,6 +97,8 @@
+     "retryCheckEverySecond": "Retry every {0} seconds",
+     "resendEveryXTimes": "Resend every {0} times",
+     "resendDisabled": "Resend disabled",
++    "Skip Recovery Notifications": "Skip Recovery Notifications",
++    "skipRecoveryNotificationDescription": "Do not send a notification when this monitor recovers from DOWN to UP. Down notifications are still sent.",
+     "retriesDescription": "Maximum retries before the service is marked as down and a notification is sent",
+     "Only retry if status code check fails": "Only retry if status code check fails",
+     "retryOnlyOnStatusCodeFailureDescription": "If enabled, retries will only occur when the HTTP status code check fails (e.g., server is down). If the status code check passes but the JSON query fails, the monitor will be marked as down immediately without retries.",
+diff --git a/src/pages/EditMonitor.vue b/src/pages/EditMonitor.vue
+index 8afd09b..397b84e 100644
+--- a/src/pages/EditMonitor.vue
++++ b/src/pages/EditMonitor.vue
+@@ -1679,6 +1679,21 @@
+                                 />
+                             </div>
+ 
++                            <div class="my-3 form-check">
++                                <input
++                                    id="skip-recovery-notification"
++                                    v-model="monitor.skipRecoveryNotification"
++                                    class="form-check-input"
++                                    type="checkbox"
++                                />
++                                <label class="form-check-label" for="skip-recovery-notification">
++                                    {{ $t("Skip Recovery Notifications") }}
++                                </label>
++                                <div class="form-text">
++                                    {{ $t("skipRecoveryNotificationDescription") }}
++                                </div>
++                            </div>
++
+                             <h2 v-if="monitor.type !== 'push'" class="mt-5 mb-2">{{ $t("Advanced") }}</h2>
+ 
+                             <div
+@@ -3279,6 +3294,7 @@ const monitorDefaults = {
+     notificationIDList: {},
+     ignoreTls: false,
+     upsideDown: false,
++    skipRecoveryNotification: false,
+     expiryNotification: false,
+     domainExpiryNotification: true,
+     maxredirects: 10,

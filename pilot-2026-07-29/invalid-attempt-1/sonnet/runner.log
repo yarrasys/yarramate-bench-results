@@ -1,0 +1,13 @@
+[1/12] miniflux A mf-comp-integration-dispatch
+[2/12] miniflux A mf-comp-worker-pool-retirement
+[3/12] miniflux A mf-comp-sql-ownership
+[4/12] miniflux A mf-change-async-single-feed-refresh
+[5/12] miniflux A mf-change-per-feed-integration-optout
+[6/12] miniflux B mf-comp-integration-dispatch
+[7/12] miniflux B mf-comp-worker-pool-retirement
+[8/12] miniflux B mf-comp-sql-ownership
+[9/12] miniflux B mf-change-async-single-feed-refresh
+[10/12] miniflux B mf-change-per-feed-integration-optout
+[11/12] miniflux B mf-mm-add-metrics-component
+[12/12] miniflux B mf-mm-remove-media-proxy
+done: 12 runs appended to /Users/nabsha/work/yarrasys/projects/yarramate-bench-results/pilot-2026-07-29/sonnet/runs.jsonl

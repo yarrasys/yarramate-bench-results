@@ -1,0 +1,263 @@
+diff --git a/.yarramate/architecture/main.yaml b/.yarramate/architecture/main.yaml
+index f95e080..dd9566f 100644
+--- a/.yarramate/architecture/main.yaml
++++ b/.yarramate/architecture/main.yaml
+@@ -6,106 +6,77 @@ concepts:
+     kind: businessActor
+     name: Terminal user
+     description: >-
+-      A developer or operator invoking HTTPie from a shell. The console
+-      entrypoints and manual pages are the only interfaces the project ships.
++      A developer or operator invoking HTTPie from a shell. The console entrypoints and manual pages are the only interfaces the project ships.
+   - id: http-cli
+     kind: applicationComponent
+     name: http/https command
+     description: >-
+-      The main HTTPie executable (console scripts `http` and `https`, both
+-      mapped to httpie.__main__:main). Orchestrates parsing, request
+-      execution, and output through httpie/core.py.
++      The main HTTPie executable (console scripts `http` and `https`, both mapped to httpie.__main__:main). Orchestrates parsing, request execution, and output through httpie/core.py.
+   - id: manager-cli
+     kind: applicationComponent
+     name: httpie manager command
+     description: >-
+-      The secondary `httpie` console script (httpie.manager.__main__:main).
+-      Provides maintenance tasks such as plugin install/uninstall/list and
+-      session upgrades, separate from request execution.
++      The secondary `httpie` console script (httpie.manager.__main__:main). Provides maintenance tasks such as plugin install/uninstall/list and session upgrades, separate from request execution.
+   - id: arg-parser
+     kind: applicationComponent
+     name: Argument parsing
+     description: >-
+-      httpie/cli/ - the extended argparse definition (definition.py,
+-      argparser.py), request-item syntax (requestitems.py), and nested JSON
+-      handling. Turns argv plus stdin into a fully resolved namespace.
++      httpie/cli/ - the extended argparse definition (definition.py, argparser.py), request-item syntax (requestitems.py), and nested JSON handling. Turns argv plus stdin into a fully resolved namespace.
+   - id: request-builder
+     kind: applicationComponent
+     name: Request building and sending
+     description: >-
+-      httpie/client.py with adapters.py, ssl_.py, and uploads.py. Builds a
+-      requests.Session and PreparedRequest from parsed arguments, applies
+-      session state, and yields the request/response message sequence.
++      httpie/client.py with adapters.py, ssl_.py, and uploads.py. Builds a requests.Session and PreparedRequest from parsed arguments, applies session state, and yields the request/response message sequence.
+   - id: session-manager
+     kind: applicationComponent
+     name: Session management
+     description: >-
+-      httpie/sessions.py. Loads and persists named or anonymous host-scoped
+-      sessions (headers, cookies, auth) built on the shared config
+-      dictionary machinery in httpie/config.py.
++      httpie/sessions.py. Loads and persists named or anonymous host-scoped sessions (headers, cookies, auth) built on the shared config dictionary machinery in httpie/config.py.
+   - id: output-pipeline
+     kind: applicationComponent
+     name: Output formatting and printing
+     description: >-
+-      httpie/output/ - stream selection (streams.py), processing chain
+-      (processing.py), formatter plugins (formatters/), Pygments lexers,
+-      and writer.py which writes messages to the terminal or a file.
++      httpie/output/ - stream selection (streams.py), processing chain (processing.py), formatter plugins (formatters/), Pygments lexers, and writer.py which writes messages to the terminal or a file.
+   - id: download-manager
+     kind: applicationComponent
+     name: Download mode
+     description: >-
+-      httpie/downloads.py. wget-like mode activated by --download; resolves
+-      target filenames, supports resume via Content-Range, tracks progress,
+-      and writes the response body to disk instead of the output pipeline.
++      httpie/downloads.py. wget-like mode activated by --download; resolves target filenames, supports resume via Content-Range, tracks progress, and writes the response body to disk instead of the output pipeline.
+   - id: plugin-manager
+     kind: applicationComponent
+     name: Plugin manager
+     description: >-
+-      httpie/plugins/ - plugin base interfaces (auth, formatter, transport,
+-      converter), the PluginManager registry, and built-in plugins
+-      registered in registry.py. Third-party plugins load via package entry
+-      points.
++      httpie/plugins/ - plugin base interfaces (auth, formatter, transport, converter), the PluginManager registry, and built-in plugins registered in registry.py. Third-party plugins load via package entry points.
+   - id: requests-lib
+     kind: applicationComponent
+     name: requests / urllib3
+     description: >-
+-      External dependency (install_requires requests[socks]). Provides the
+-      HTTP transport - Session, PreparedRequest, connection pooling via
+-      urllib3 - beneath HTTPie's custom adapters.
++      External dependency (install_requires requests[socks]). Provides the HTTP transport - Session, PreparedRequest, connection pooling via urllib3 - beneath HTTPie's custom adapters.
+   - id: pygments-lib
+     kind: applicationComponent
+     name: Pygments
+     description: >-
+-      External dependency (install_requires Pygments>=2.5.2). Supplies
+-      lexers, styles, and terminal formatters used by the colour formatter
+-      in the output pipeline.
++      External dependency (install_requires Pygments>=2.5.2). Supplies lexers, styles, and terminal formatters used by the colour formatter in the output pipeline.
+   - id: remote-server
+     kind: applicationComponent
+     name: Remote HTTP server
+     description: >-
+-      Interpretation - any HTTP endpoint named by the user-supplied URL.
+-      Not part of this repository; it is the destination of every prepared
+-      request and the source of every response.
++      Interpretation - any HTTP endpoint named by the user-supplied URL. Not part of this repository; it is the destination of every prepared request and the source of every response.
+   - id: config-file
+     kind: dataObject
+     name: HTTPie config.json
+     description: >-
+-      User configuration stored in the platform config directory
+-      (httpie/config.py, DEFAULT_CONFIG_DIR); supplies default_options and
+-      the plugins/sessions directory locations.
++      User configuration stored in the platform config directory (httpie/config.py, DEFAULT_CONFIG_DIR); supplies default_options and the plugins/sessions directory locations.
+   - id: session-store
+     kind: dataObject
+     name: Session files
+     description: >-
+-      Per-host JSON session files (headers, cookies, auth) under the
+-      sessions/ subdirectory of the config directory, or at an explicit
+-      path (httpie/sessions.py, DEFAULT_SESSIONS_DIR).
++      Per-host JSON session files (headers, cookies, auth) under the sessions/ subdirectory of the config directory, or at an explicit path (httpie/sessions.py, DEFAULT_SESSIONS_DIR).
+   - id: downloaded-file
+     kind: dataObject
+     name: Downloaded file
+     description: >-
+-      The on-disk file produced by --download, named from
+-      Content-Disposition or the URL and de-duplicated before writing.
++      The on-disk file produced by --download, named from Content-Disposition or the URL and de-duplicated before writing.
+ relationships:
+   - id: cli-has-arg-parser
+     kind: composition
+@@ -149,48 +120,42 @@ relationships:
+     to: request-builder
+     content: parsed argument namespace
+     description: >-
+-      The resolved namespace (method, URL, headers, data, auth, session
+-      flags) drives client.collect_messages.
++      The resolved namespace (method, URL, headers, data, auth, session flags) drives client.collect_messages.
+   - id: builder-uses-requests
+     kind: flow
+     from: request-builder
+     to: requests-lib
+     content: prepared HTTP request
+     description: >-
+-      collect_messages builds a requests.Session, prepares the request, and
+-      dispatches it through HTTPie's HTTP/HTTPS adapters.
++      collect_messages builds a requests.Session, prepares the request, and dispatches it through HTTPie's HTTP/HTTPS adapters.
+   - id: requests-exchanges-with-server
+     kind: flow
+     from: requests-lib
+     to: remote-server
+     content: HTTP request/response exchange
+     description: >-
+-      requests/urllib3 performs the network exchange, including redirects
+-      when --follow is set.
++      requests/urllib3 performs the network exchange, including redirects when --follow is set.
+   - id: builder-streams-messages
+     kind: flow
+     from: request-builder
+     to: output-pipeline
+     content: ordered request/response messages
+     description: >-
+-      core.program iterates the collected messages and writes each through
+-      the output pipeline honouring --print/--verbose selections.
++      core.program iterates the collected messages and writes each through the output pipeline honouring --print/--verbose selections.
+   - id: output-renders-to-user
+     kind: flow
+     from: output-pipeline
+     to: terminal-user
+     content: formatted output
+     description: >-
+-      Headers and bodies are formatted, optionally colourised, and written
+-      to stdout or the requested output file.
++      Headers and bodies are formatted, optionally colourised, and written to stdout or the requested output file.
+   - id: builder-feeds-downloader
+     kind: flow
+     from: request-builder
+     to: download-manager
+     content: final response body stream
+     description: >-
+-      With --download, core.program passes the final response to
+-      Downloader.start instead of printing the body.
++      With --download, core.program passes the final response to Downloader.start instead of printing the body.
+   - id: downloader-writes-file
+     kind: access
+     from: download-manager
+@@ -202,8 +167,7 @@ relationships:
+     from: session-manager
+     to: request-builder
+     description: >-
+-      When --session/--session-read-only is set, collect_messages loads the
+-      session and applies its headers, cookies, and auth to the request.
++      When --session/--session-read-only is set, collect_messages loads the session and applies its headers, cookies, and auth to the request.
+   - id: session-accesses-store
+     kind: access
+     from: session-manager
+@@ -216,22 +180,19 @@ relationships:
+     to: config-file
+     mode: read
+     description: >-
+-      Environment lazily loads Config from the config directory; parsing
+-      applies default_options before argv.
++      Environment lazily loads Config from the config directory; parsing applies default_options before argv.
+   - id: pygments-serves-output
+     kind: serving
+     from: pygments-lib
+     to: output-pipeline
+     description: >-
+-      The colour formatter builds Pygments lexers and terminal formatters
+-      to highlight headers and bodies.
++      The colour formatter builds Pygments lexers and terminal formatters to highlight headers and bodies.
+   - id: plugins-serve-cli
+     kind: serving
+     from: plugin-manager
+     to: http-cli
+     description: >-
+-      The registry supplies auth types, formatters, converters, and
+-      transport plugins resolved during parsing and request execution.
++      The registry supplies auth types, formatters, converters, and transport plugins resolved during parsing and request execution.
+   - id: user-invokes-manager
+     kind: flow
+     from: terminal-user
+@@ -243,5 +204,10 @@ relationships:
+     from: manager-cli
+     to: plugin-manager
+     description: >-
+-      httpie plugins install/uninstall runs pip against the configured
+-      plugins directory that the plugin manager loads at startup.
++      httpie plugins install/uninstall runs pip against the configured plugins directory that the plugin manager loads at startup.
++  - id: manager-accesses-store
++    kind: access
++    from: manager-cli
++    to: session-store
++    description: Session upgrade tasks load each session file via get_httpie_session and write it back via session.save(bump_version=True).
++    mode: read-write
+diff --git a/.yarramate/evidence/repository-inspection.yaml b/.yarramate/evidence/repository-inspection.yaml
+index e19ada9..067825a 100644
+--- a/.yarramate/evidence/repository-inspection.yaml
++++ b/.yarramate/evidence/repository-inspection.yaml
+@@ -177,6 +177,14 @@ observations:
+       message: >-
+         The plugins task runs pip install/uninstall against the configured
+         plugins directory.
++  - claim: httpie#manager-accesses-store
++    result: confirmed
++    evidence:
++      uri: repo:httpie/manager/tasks/sessions.py
++      message: >-
++        upgrade_session loads each session via get_httpie_session and calls
++        session.save(bump_version=True); cli_upgrade_all_sessions walks the
++        sessions/ directory under the config directory.
+   - claim: httpie#user-invokes-cli
+     result: not-observed
+     evidence:
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index 9a0cbca..0a6c77a 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -54,6 +54,9 @@ mappings:
+   - native: httpie#http-cli
+     external: httpCli
+     type: concept
++  - native: httpie#manager-accesses-store
++    external: managerAccessesStore
++    type: relationship
+   - native: httpie#manager-cli
+     external: managerCli
+     type: concept

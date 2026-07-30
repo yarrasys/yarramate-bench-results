@@ -1,0 +1,212 @@
+diff --git a/httpie/cli/definition.py b/httpie/cli/definition.py
+index 843b29c..e2dcc6d 100644
+--- a/httpie/cli/definition.py
++++ b/httpie/cli/definition.py
+@@ -575,6 +575,19 @@ output_options.add_argument(
+ 
+     """,
+ )
++output_options.add_argument(
++    '--redact-auth',
++    dest='redact_auth',
++    action='store_true',
++    default=False,
++    short_help='Redact the Authorization header value in request output.',
++    help="""
++    Redact the value of the Authorization header in printed request output.
++    The actual request sent on the wire is unaffected. Useful for sharing
++    HTTP transcripts without revealing authentication credentials.
++
++    """,
++)
+ 
+ #######################################################################
+ # Sessions
+diff --git a/httpie/core.py b/httpie/core.py
+index d0c26dc..6083726 100644
+--- a/httpie/core.py
++++ b/httpie/core.py
+@@ -237,7 +237,8 @@ def program(args: argparse.Namespace, env: Environment) -> ExitStatus:
+                 output_options=output_options._replace(
+                     body=do_write_body
+                 ),
+-                processing_options=processing_options
++                processing_options=processing_options,
++                redact_auth=getattr(args, 'redact_auth', False)
+             )
+             prev_with_body = output_options.body
+ 
+diff --git a/httpie/output/streams.py b/httpie/output/streams.py
+index 8110938..1ebc064 100644
+--- a/httpie/output/streams.py
++++ b/httpie/output/streams.py
+@@ -1,6 +1,7 @@
+ from abc import ABCMeta, abstractmethod
+ from itertools import chain
+ from typing import Callable, Iterable, Optional, Union
++import re
+ 
+ from .processing import Conversion, Formatting
+ from ..context import Environment
+@@ -16,6 +17,18 @@ BINARY_SUPPRESSED_NOTICE = (
+     b'+-----------------------------------------+'
+ )
+ 
++AUTH_REDACTION_PLACEHOLDER = '<redacted>'
++
++
++def redact_auth_header(headers: str) -> str:
++    """Redact the value of the Authorization header in a headers string."""
++    return re.sub(
++        r'^(Authorization:\s*)([^\r\n]+)',
++        r'\1' + AUTH_REDACTION_PLACEHOLDER,
++        headers,
++        flags=re.MULTILINE | re.IGNORECASE
++    )
++
+ 
+ class DataSuppressedError(Exception):
+     message = None
+@@ -35,22 +48,28 @@ class BaseStream(metaclass=ABCMeta):
+         msg: HTTPMessage,
+         output_options: OutputOptions,
+         on_body_chunk_downloaded: Callable[[bytes], None] = None,
++        redact_auth: bool = False,
+         **kwargs
+     ):
+         """
+         :param msg: a :class:`models.HTTPMessage` subclass
+         :param output_options: a :class:`OutputOptions` instance to represent
+                                which parts of the message is printed.
++        :param redact_auth: whether to redact Authorization header values
+         """
+         assert output_options.any()
+         self.msg = msg
+         self.output_options = output_options
+         self.on_body_chunk_downloaded = on_body_chunk_downloaded
++        self.redact_auth = redact_auth
+         self.extra_options = kwargs
+ 
+     def get_headers(self) -> bytes:
+         """Return the headers' bytes."""
+-        return self.msg.headers.encode()
++        headers = self.msg.headers
++        if self.redact_auth:
++            headers = redact_auth_header(headers)
++        return headers.encode()
+ 
+     def get_metadata(self) -> bytes:
+         """Return the message metadata."""
+@@ -188,8 +207,10 @@ class PrettyStream(EncodedStream):
+         self.conversion = conversion
+ 
+     def get_headers(self) -> bytes:
+-        return self.formatting.format_headers(
+-            self.msg.headers).encode(self.output_encoding)
++        headers = self.msg.headers
++        if self.redact_auth:
++            headers = redact_auth_header(headers)
++        return self.formatting.format_headers(headers).encode(self.output_encoding)
+ 
+     def get_metadata(self) -> bytes:
+         return self.formatting.format_metadata(
+diff --git a/httpie/output/writer.py b/httpie/output/writer.py
+index 4a2949b..8b5678f 100644
+--- a/httpie/output/writer.py
++++ b/httpie/output/writer.py
+@@ -29,10 +29,15 @@ def write_message(
+     env: Environment,
+     output_options: OutputOptions,
+     processing_options: ProcessingOptions,
+-    extra_stream_kwargs: Optional[Dict[str, Any]] = None
++    extra_stream_kwargs: Optional[Dict[str, Any]] = None,
++    redact_auth: bool = False
+ ):
+     if not output_options.any():
+         return
++    if extra_stream_kwargs is None:
++        extra_stream_kwargs = {}
++    if redact_auth:
++        extra_stream_kwargs['redact_auth'] = redact_auth
+     write_stream_kwargs = {
+         'stream': build_output_stream_for_message(
+             env=env,
+diff --git a/tests/test_output.py b/tests/test_output.py
+index 2242177..56dde17 100644
+--- a/tests/test_output.py
++++ b/tests/test_output.py
+@@ -629,3 +629,74 @@ def test_response_mime_overwrite_incorrect():
+     # The provided Content-Type is simply ignored, and so no formatting is done.
+     r = http('--response-mime=incorrect/type', DUMMY_URL)
+     assert XML_DATA_RAW in r
++
++
++class TestRedactAuth:
++    @responses.activate
++    def test_redact_auth_with_bearer_token(self):
++        responses.add(
++            method=responses.GET,
++            url=DUMMY_URL,
++            body='{"ok": true}',
++            content_type='application/json',
++        )
++        r = http(
++            '--print=HhBb',
++            '--redact-auth',
++            'GET', DUMMY_URL,
++            'Authorization:Bearer secret_token_12345'
++        )
++        assert 'Authorization: <redacted>' in r
++        assert 'secret_token_12345' not in r
++
++    @responses.activate
++    def test_redact_auth_with_basic_auth(self):
++        responses.add(
++            method=responses.GET,
++            url=DUMMY_URL,
++            body='{"authenticated": true}',
++            content_type='application/json',
++        )
++        r = http(
++            '--print=HhBb',
++            '--redact-auth',
++            '--auth=user:password',
++            'GET', DUMMY_URL
++        )
++        assert 'Authorization: <redacted>' in r
++        assert 'user' not in r or 'password' not in r
++
++    @responses.activate
++    def test_redact_auth_disabled_by_default(self):
++        responses.add(
++            method=responses.GET,
++            url=DUMMY_URL,
++            body='{"ok": true}',
++            content_type='application/json',
++        )
++        r = http(
++            '--print=HhBb',
++            'GET', DUMMY_URL,
++            'Authorization:Bearer secret_token_12345'
++        )
++        assert 'secret_token_12345' in r
++        assert '<redacted>' not in r
++
++    @responses.activate
++    def test_redact_auth_raw_stream(self):
++        responses.add(
++            method=responses.GET,
++            url=DUMMY_URL,
++            body='{"ok": true}',
++            content_type='application/json',
++        )
++        env = MockEnvironment(stdout_isatty=False)
++        r = http(
++            '--print=HhBb',
++            '--redact-auth',
++            'GET', DUMMY_URL,
++            'Authorization:Bearer secret_token_12345',
++            env=env
++        )
++        assert 'Authorization: <redacted>' in r
++        assert 'secret_token_12345' not in r

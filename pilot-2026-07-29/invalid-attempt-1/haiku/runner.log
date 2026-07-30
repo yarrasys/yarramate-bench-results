@@ -1,0 +1,5 @@
+[1/12] miniflux A mf-comp-integration-dispatch
+[2/12] miniflux A mf-comp-worker-pool-retirement
+[3/12] miniflux A mf-comp-sql-ownership
+[4/12] miniflux A mf-change-async-single-feed-refresh
+[5/12] miniflux A mf-change-per-feed-integration-optout

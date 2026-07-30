@@ -1,0 +1,50 @@
+diff --git a/.yarramate/architecture/main.yaml b/.yarramate/architecture/main.yaml
+index 6159965..ab48739 100644
+--- a/.yarramate/architecture/main.yaml
++++ b/.yarramate/architecture/main.yaml
+@@ -221,3 +221,12 @@ relationships:
+     to: plugin-manager
+     description: httpie plugins install/uninstall runs pip against the configured
+       plugins directory that the plugin manager loads at startup.
++  - id: manager-accesses-sessions
++    kind: access
++    from: manager-cli
++    to: session-store
++    mode: read-write
++    description: httpie cli sessions upgrade/upgrade-all load each stored session
++      via get_httpie_session and persist the fixed-up session back with
++      session.save(bump_version=True), walking the sessions/ directory under
++      the config directory for upgrade-all.
+diff --git a/.yarramate/evidence/repository-inspection.yaml b/.yarramate/evidence/repository-inspection.yaml
+index eca1252..7a5bf0e 100644
+--- a/.yarramate/evidence/repository-inspection.yaml
++++ b/.yarramate/evidence/repository-inspection.yaml
+@@ -152,6 +152,14 @@ observations:
+       uri: repo:httpie/manager/tasks/plugins.py
+       message: The plugins task runs pip install/uninstall against the configured
+         plugins directory.
++  - claim: httpie#manager-accesses-sessions
++    result: confirmed
++    evidence:
++      uri: repo:httpie/manager/tasks/sessions.py
++      message: upgrade_session calls get_httpie_session to load a session and
++        session.save(bump_version=True) to rewrite it; cli_upgrade_all_sessions
++        iterates env.config_dir / SESSIONS_DIR_NAME to reach every stored
++        session file.
+   - claim: httpie#user-invokes-cli
+     result: not-observed
+     evidence:
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index 9a0cbca..f42d431 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -54,6 +54,9 @@ mappings:
+   - native: httpie#http-cli
+     external: httpCli
+     type: concept
++  - native: httpie#manager-accesses-sessions
++    external: managerAccessesSessions
++    type: relationship
+   - native: httpie#manager-cli
+     external: managerCli
+     type: concept

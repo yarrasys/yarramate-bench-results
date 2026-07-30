@@ -1,0 +1,74 @@
+diff --git a/server/uptime-kuma-server.js b/server/uptime-kuma-server.js
+index 6393605..441c204 100644
+--- a/server/uptime-kuma-server.js
++++ b/server/uptime-kuma-server.js
+@@ -135,6 +135,7 @@ class UptimeKumaServer {
+         UptimeKumaServer.monitorTypeList["mysql"] = new MysqlMonitorType();
+         UptimeKumaServer.monitorTypeList["oracledb"] = new OracleDbMonitorType();
+         UptimeKumaServer.monitorTypeList["ntp"] = new NTPMonitorType();
++        UptimeKumaServer.monitorTypeList["tcp-banner"] = new TcpBannerMonitorType();
+ 
+         // Allow all CORS origins (polling) in development
+         let cors = undefined;
+@@ -590,4 +591,5 @@ const { MssqlMonitorType } = require("./monitor-types/mssql");
+ const { MysqlMonitorType } = require("./monitor-types/mysql");
+ const { OracleDbMonitorType } = require("./monitor-types/oracledb");
+ const { NTPMonitorType } = require("./monitor-types/ntp");
++const { TcpBannerMonitorType } = require("./monitor-types/tcp-banner");
+ const Monitor = require("./model/monitor");
+diff --git a/src/pages/EditMonitor.vue b/src/pages/EditMonitor.vue
+index 8afd09b..00bcec4 100644
+--- a/src/pages/EditMonitor.vue
++++ b/src/pages/EditMonitor.vue
+@@ -40,6 +40,7 @@
+                                         <option value="http">HTTP(s)</option>
+                                         <option value="keyword">HTTP(s) - {{ $t("Keyword") }}</option>
+                                         <option value="port">TCP Port</option>
++                                        <option value="tcp-banner">TCP Banner</option>
+                                         <option value="ping">Ping</option>
+                                         <option value="dns">DNS</option>
+                                         <option value="docker">
+@@ -271,7 +272,7 @@
+                             </div>
+ 
+                             <!-- Keyword -->
+-                            <div v-if="monitor.type === 'keyword' || monitor.type === 'grpc-keyword'" class="my-3">
++                            <div v-if="monitor.type === 'keyword' || monitor.type === 'grpc-keyword' || monitor.type === 'tcp-banner'" class="my-3">
+                                 <label for="keyword" class="form-label">{{ $t("Keyword") }}</label>
+                                 <input
+                                     id="keyword"
+@@ -480,6 +481,7 @@
+                             <div
+                                 v-if="
+                                     monitor.type === 'port' ||
++                                    monitor.type === 'tcp-banner' ||
+                                     monitor.type === 'ping' ||
+                                     monitor.type === 'dns' ||
+                                     monitor.type === 'steam' ||
+@@ -695,6 +697,7 @@
+                             <div
+                                 v-if="
+                                     monitor.type === 'port' ||
++                                    monitor.type === 'tcp-banner' ||
+                                     monitor.type === 'steam' ||
+                                     monitor.type === 'gamedig' ||
+                                     monitor.type === 'mqtt' ||
+@@ -1619,7 +1622,7 @@
+                                 </div>
+                             </div>
+ 
+-                            <!-- Timeout: HTTP / JSON query / Keyword / Ping / RabbitMQ / SNMP / Websocket Upgrade only -->
++                            <!-- Timeout: HTTP / JSON query / Keyword / Ping / RabbitMQ / SNMP / Websocket Upgrade / TCP Banner only -->
+                             <div
+                                 v-if="
+                                     monitor.type === 'http' ||
+@@ -1629,7 +1632,8 @@
+                                     monitor.type === 'rabbitmq' ||
+                                     monitor.type === 'snmp' ||
+                                     monitor.type === 'websocket-upgrade' ||
+-                                    monitor.type === 'kafka-producer'
++                                    monitor.type === 'kafka-producer' ||
++                                    monitor.type === 'tcp-banner'
+                                 "
+                                 class="my-3"
+                             >

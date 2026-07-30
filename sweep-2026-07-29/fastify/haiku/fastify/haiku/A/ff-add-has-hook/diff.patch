@@ -1,0 +1,46 @@
+diff --git a/fastify.js b/fastify.js
+index 5811e2e..09b9210 100644
+--- a/fastify.js
++++ b/fastify.js
+@@ -227,6 +227,7 @@ function fastify (serverOptions) {
+     withTypeProvider,
+     // hooks
+     addHook,
++    hasHook,
+     // schemas
+     addSchema,
+     getSchema: schemaController.getSchema.bind(schemaController),
+@@ -621,6 +622,15 @@ function fastify (serverOptions) {
+     }
+   }
+ 
++  // wrapper that we expose to the user for checking if a hook exists
++  function hasHook (name) {
++    if (typeof name !== 'string') throw new errorCodes.FST_ERR_HOOK_INVALID_TYPE()
++    if (Array.isArray(this[kHooks][name]) === false) {
++      throw new errorCodes.FST_ERR_HOOK_NOT_SUPPORTED(name)
++    }
++    return this[kHooks][name].length > 0
++  }
++
+   // wrapper that we expose to the user for schemas handling
+   function addSchema (schema) {
+     throwIfAlreadyStarted('Cannot call "addSchema"!')
+diff --git a/types/instance.d.ts b/types/instance.d.ts
+index f126a5b..99e9556 100644
+--- a/types/instance.d.ts
++++ b/types/instance.d.ts
+@@ -510,6 +510,13 @@ export interface FastifyInstance<
+     hook: Fn extends unknown ? Fn extends AsyncFunction ? HookAsyncLookup<K> : HookLookup<K> : Fn
+   ): FastifyInstance<RawServer, RawRequest, RawReply, Logger, TypeProvider>;
+ 
++  /**
++   * Checks whether at least one handler is registered for the given hook name in the calling instance's hook store.
++   * Returns true if the hook has at least one registered handler, false otherwise.
++   * Throws FST_ERR_HOOK_NOT_SUPPORTED if the hook name is not supported.
++   */
++  hasHook(name: ApplicationHook | LifecycleHook | string): boolean;
++
+   /**
+      * Set the 404 handler
+      */

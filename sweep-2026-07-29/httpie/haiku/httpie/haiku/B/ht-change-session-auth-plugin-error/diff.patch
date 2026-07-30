@@ -1,0 +1,92 @@
+diff --git a/httpie/core.py b/httpie/core.py
+index d0c26dc..6f60d91 100644
+--- a/httpie/core.py
++++ b/httpie/core.py
+@@ -22,6 +22,7 @@ from .models import (
+ from .output.models import ProcessingOptions
+ from .output.writer import write_message, write_stream, write_raw_data, MESSAGE_SEPARATOR_BYTES
+ from .plugins.registry import plugin_manager
++from .sessions import MissingAuthPluginError
+ from .status import ExitStatus, http_status_to_exit_status
+ from .utils import unwrap_context
+ from .internal.update_warnings import check_updates
+@@ -135,6 +136,9 @@ def raw_main(
+ 
+             handle_generic_error(propagated_exc, annotation=annotation)
+             exit_status = ExitStatus.ERROR
++        except MissingAuthPluginError as e:
++            handle_generic_error(e)
++            exit_status = ExitStatus.ERROR
+         except Exception as e:
+             # TODO: Further distinction between expected and unexpected errors.
+             handle_generic_error(e)
+diff --git a/httpie/sessions.py b/httpie/sessions.py
+index 99dcdba..065d76b 100644
+--- a/httpie/sessions.py
++++ b/httpie/sessions.py
+@@ -26,6 +26,10 @@ from .legacy import (
+ )
+ 
+ 
++class MissingAuthPluginError(Exception):
++    pass
++
++
+ SESSIONS_DIR_NAME = 'sessions'
+ DEFAULT_SESSIONS_DIR = DEFAULT_CONFIG_DIR / SESSIONS_DIR_NAME
+ VALID_SESSION_NAME_PATTERN = re.compile('^[a-zA-Z0-9_.-]+$')
+@@ -275,7 +279,14 @@ class Session(BaseConfigDict):
+         if not auth or not auth['type']:
+             return
+ 
+-        plugin = plugin_manager.get_auth_plugin(auth['type'])()
++        try:
++            plugin = plugin_manager.get_auth_plugin(auth['type'])()
++        except KeyError:
++            raise MissingAuthPluginError(
++                f'The auth plugin "{auth["type"]}" is not installed. '
++                f'Session location: {self.path}\n'
++                f'Please install the corresponding auth plugin to use this session.'
++            )
+ 
+         credentials = {'username': None, 'password': None}
+         try:
+diff --git a/tests/test_sessions.py b/tests/test_sessions.py
+index aa52434..29ad516 100644
+--- a/tests/test_sessions.py
++++ b/tests/test_sessions.py
+@@ -850,3 +850,34 @@ def test_secure_cookies_on_localhost(mock_env, tmp_path, server, expected_cookie
+         server + '/cookies'
+     )
+     assert r.json == {'cookies': expected_cookies}
++
++
++def test_missing_auth_plugin_error(tmp_path, mock_env):
++    from httpie.status import ExitStatus
++    session_path = tmp_path / 'session.json'
++
++    # Create a session with an unknown auth type
++    session_data = {
++        'auth': {
++            'type': 'unknown-auth-type',
++            'username': 'user',
++            'password': 'pass'
++        }
++    }
++    session_path.write_text(json.dumps(session_data), encoding=UTF8)
++
++    # Try to use the session - this should fail with a clean error
++    r = http(
++        '--session', str(session_path),
++        'https://httpbin.org/get',
++        env=mock_env,
++        tolerate_error_exit_status=True
++    )
++
++    # Check that the error message contains the necessary information
++    stderr_data = r.stderr
++    assert r.exit_status == ExitStatus.ERROR
++    assert 'MissingAuthPluginError' in stderr_data
++    assert 'unknown-auth-type' in stderr_data
++    assert str(session_path) in stderr_data
++    assert 'auth plugin' in stderr_data.lower()

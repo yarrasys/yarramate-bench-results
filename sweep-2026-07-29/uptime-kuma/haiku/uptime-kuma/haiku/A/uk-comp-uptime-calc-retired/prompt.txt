@@ -1,0 +1,3 @@
+Work in the repository at the current directory. Its README and documentation are available.
+
+Suppose the module server/uptime-calculator.js were retired from this repository without a replacement. Based on what actually imports and calls it, list the user-facing capabilities that would break, naming the consuming file (repo-relative path) responsible for each.

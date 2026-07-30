@@ -1,0 +1,3 @@
+Work in the repository at the current directory. It contains a committed .yarramate architecture workspace; the yarramate CLI is installed and can query it (status, context, check).
+
+In this repository, when an actively checked monitor transitions from UP to DOWN, an alert is delivered to the operator's configured channels (Telegram, Slack, email, and so on). Explain the code path with repo-relative file paths: (a) which file and function decide that the heartbeat warrants sending notifications, (b) which file and function resolve the concrete provider implementation that formats and delivers the message for a given channel type, and (c) where the individual per-channel provider implementations live and what contract they implement.

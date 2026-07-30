@@ -1,0 +1,194 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 0497ac3..6896ba4 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -3,6 +3,10 @@
+ This document records all notable changes to [HTTPie](https://httpie.io).
+ This project adheres to [Semantic Versioning](https://semver.org/).
+ 
++## [Unreleased](https://github.com/httpie/cli/compare/3.2.4...master)
++
++- Added `--redact-auth` to replace the `Authorization` request header value with `<redacted>` in printed output (the actual request sent is unaffected).
++
+ ## [3.2.4](https://github.com/httpie/cli/compare/3.2.3...3.2.4) (2024-11-01)
+ 
+ - Fix default certs loading and unpin `requests`. ([#1596](https://github.com/httpie/cli/issues/1596))
+diff --git a/httpie/cli/constants.py b/httpie/cli/constants.py
+index 09ca19e..482c9c0 100644
+--- a/httpie/cli/constants.py
++++ b/httpie/cli/constants.py
+@@ -127,6 +127,10 @@ OUTPUT_OPTIONS_DEFAULT = OUT_RESP_HEAD + OUT_RESP_BODY
+ OUTPUT_OPTIONS_DEFAULT_STDOUT_REDIRECTED = OUT_RESP_BODY
+ OUTPUT_OPTIONS_DEFAULT_OFFLINE = OUT_REQ_HEAD + OUT_REQ_BODY
+ 
++# --redact-auth
++REDACTED_AUTH_HEADER_NAME = 'authorization'
++REDACTED_AUTH_VALUE = '<redacted>'
++
+ 
+ class RequestType(enum.Enum):
+     FORM = enum.auto()
+diff --git a/httpie/cli/definition.py b/httpie/cli/definition.py
+index 843b29c..18b7665 100644
+--- a/httpie/cli/definition.py
++++ b/httpie/cli/definition.py
+@@ -372,6 +372,24 @@ output_processing.add_argument(
+ 
+     """,
+ )
++output_processing.add_argument(
++    '--redact-auth',
++    dest='redact_auth',
++    action='store_true',
++    default=False,
++    short_help='Replace the value of the Authorization header in the output.',
++    help="""
++    Replace the value of the Authorization request header with a fixed
++    placeholder ("<redacted>") in the printed output. This applies to both
++    pretty-printed and raw request header output. The actual request sent
++    over the wire is unaffected — only what is printed is redacted. Response
++    output is not affected.
++
++    Useful when sharing terminal transcripts or logs without leaking
++    credentials.
++
++    """,
++)
+ output_processing.add_argument(
+     '--format-options',
+     action='append',
+diff --git a/httpie/models.py b/httpie/models.py
+index a0a68c8..656972c 100644
+--- a/httpie/models.py
++++ b/httpie/models.py
+@@ -12,7 +12,9 @@ from .cli.constants import (
+     OUT_REQ_HEAD,
+     OUT_RESP_BODY,
+     OUT_RESP_HEAD,
+-    OUT_RESP_META
++    OUT_RESP_META,
++    REDACTED_AUTH_HEADER_NAME,
++    REDACTED_AUTH_VALUE,
+ )
+ from .compat import cached_property
+ from .utils import split_cookies, parse_content_type_header
+@@ -23,8 +25,9 @@ ELAPSED_TIME_LABEL = 'Elapsed time'
+ class HTTPMessage:
+     """Abstract class for HTTP messages."""
+ 
+-    def __init__(self, orig):
++    def __init__(self, orig, redact_auth: bool = False):
+         self._orig = orig
++        self._redact_auth = redact_auth
+ 
+     def iter_body(self, chunk_size: int) -> Iterable[bytes]:
+         """Return an iterator over the body."""
+@@ -151,7 +154,7 @@ class HTTPRequest(HTTPMessage):
+             headers['Host'] = url.netloc.split('@')[-1]
+ 
+         headers = [
+-            f'{name}: {value if isinstance(value, str) else value.decode()}'
++            f'{name}: {self._get_header_value(name, value)}'
+             for name, value in headers.items()
+             if not (name.lower() in SKIPPABLE_HEADERS and value == SKIP_HEADER)
+         ]
+@@ -160,6 +163,12 @@ class HTTPRequest(HTTPMessage):
+         headers = '\r\n'.join(headers).strip()
+         return headers
+ 
++    def _get_header_value(self, name: str, value: Union[str, bytes]) -> str:
++        value = value if isinstance(value, str) else value.decode()
++        if self._redact_auth and name.lower() == REDACTED_AUTH_HEADER_NAME:
++            return REDACTED_AUTH_VALUE
++        return value
++
+     @property
+     def body(self):
+         body = self._orig.body
+diff --git a/httpie/output/models.py b/httpie/output/models.py
+index e65199b..0a9f36e 100644
+--- a/httpie/output/models.py
++++ b/httpie/output/models.py
+@@ -25,6 +25,8 @@ class ProcessingOptions(NamedTuple):
+     json: bool = False
+     format_options: Dict[str, Any] = PARSED_DEFAULT_FORMAT_OPTIONS
+ 
++    redact_auth: bool = False
++
+     def get_prettify(self, env: Environment) -> List[str]:
+         if self.prettify is PRETTY_STDOUT_TTY_ONLY:
+             return PRETTY_MAP['all' if env.stdout_isatty else 'none']
+diff --git a/httpie/output/writer.py b/httpie/output/writer.py
+index 4a2949b..dedd265 100644
+--- a/httpie/output/writer.py
++++ b/httpie/output/writer.py
+@@ -139,7 +139,10 @@ def build_output_stream_for_message(
+     if extra_stream_kwargs:
+         stream_kwargs.update(extra_stream_kwargs)
+     yield from stream_class(
+-        msg=message_type(requests_message),
++        msg=message_type(
++            requests_message,
++            redact_auth=processing_options.redact_auth,
++        ),
+         output_options=output_options,
+         **stream_kwargs,
+     )
+diff --git a/tests/test_output.py b/tests/test_output.py
+index 2242177..c072978 100644
+--- a/tests/test_output.py
++++ b/tests/test_output.py
+@@ -16,6 +16,7 @@ from httpie.cli.argtypes import (
+     PARSED_DEFAULT_FORMAT_OPTIONS,
+     parse_format_options,
+ )
++from httpie.cli.constants import REDACTED_AUTH_VALUE
+ from httpie.cli.definition import parser
+ from httpie.encoding import UTF8
+ from httpie.output.formatters.colors import get_lexer, PIE_STYLE_NAMES, BUNDLED_STYLES
+@@ -219,6 +220,45 @@ class TestVerboseFlag:
+         assert HTTP_OK in r
+ 
+ 
++class TestRedactAuth:
++    def test_default_shows_real_auth_header(self, httpbin):
++        r = http('--verbose', '--auth-type', 'bearer', '--auth', 'secrettoken',
++                  httpbin + '/bearer')
++        assert HTTP_OK in r
++        assert 'Authorization: Bearer secrettoken' in r
++        assert REDACTED_AUTH_VALUE not in r
++
++    def test_redact_auth_pretty(self, httpbin):
++        r = http('--redact-auth', '--verbose', '--auth-type', 'bearer',
++                  '--auth', 'secrettoken', httpbin + '/bearer')
++        assert HTTP_OK in r
++        assert f'Authorization: {REDACTED_AUTH_VALUE}' in r
++        # The real token is still echoed back in the (unaffected) response
++        # body, but must never appear next to the header name.
++        assert 'Authorization: Bearer secrettoken' not in r
++
++    def test_redact_auth_raw(self, httpbin):
++        r = http('--redact-auth', '--verbose', '--pretty=none',
++                  '--auth-type', 'bearer', '--auth', 'secrettoken',
++                  httpbin + '/bearer')
++        assert HTTP_OK in r
++        assert f'Authorization: {REDACTED_AUTH_VALUE}' in r
++
++    def test_redact_auth_does_not_affect_wire_request(self, httpbin):
++        # The real token must still be sent to the server: httpbin's
++        # /bearer endpoint echoes it back only if authentication succeeded.
++        r = http('--redact-auth', '--auth-type', 'bearer',
++                  '--auth', 'secrettoken', httpbin + '/bearer')
++        assert HTTP_OK in r
++        assert r.json == {'authenticated': True, 'token': 'secrettoken'}
++
++    def test_redact_auth_does_not_affect_response_output(self, httpbin):
++        r = http('--redact-auth', '--verbose', '--auth-type', 'bearer',
++                  '--auth', 'secrettoken', httpbin + '/bearer')
++        assert HTTP_OK in r
++        assert r.json == {'authenticated': True, 'token': 'secrettoken'}
++
++
+ class TestColors:
+ 
+     @pytest.mark.parametrize(

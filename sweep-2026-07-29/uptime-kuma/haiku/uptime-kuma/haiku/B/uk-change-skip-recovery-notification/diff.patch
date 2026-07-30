@@ -1,0 +1,94 @@
+diff --git a/server/model/monitor.js b/server/model/monitor.js
+index e603d8a..ae4dac9 100644
+--- a/server/model/monitor.js
++++ b/server/model/monitor.js
+@@ -154,6 +154,7 @@ class Monitor extends BeanModel {
+             invertKeyword: this.isInvertKeyword(),
+             expiryNotification: this.isEnabledExpiryNotification(),
+             domainExpiryNotification: Boolean(this.domainExpiryNotification),
++            skipRecoveryNotification: Boolean(this.skip_recovery_notification),
+             ignoreTls: this.getIgnoreTls(),
+             upsideDown: this.isUpsideDown(),
+             packetSize: this.packetSize,
+@@ -1450,6 +1451,11 @@ class Monitor extends BeanModel {
+      * @returns {Promise<void>}
+      */
+     static async sendNotification(isFirstBeat, monitor, bean) {
++        // Skip recovery notifications if the setting is enabled and the status is UP
++        if (monitor.skip_recovery_notification && bean.status === UP) {
++            return;
++        }
++
+         if (!isFirstBeat || bean.status === DOWN) {
+             const notificationList = await Monitor.getNotificationList(monitor);
+ 
+diff --git a/server/server.js b/server/server.js
+index 288d722..65d0573 100644
+--- a/server/server.js
++++ b/server/server.js
+@@ -782,6 +782,9 @@ let needSetup = false;
+                 if (monitor.retryOnlyOnStatusCodeFailure !== undefined) {
+                     bean.retry_only_on_status_code_failure = monitor.retryOnlyOnStatusCodeFailure;
+                 }
++                if (monitor.skipRecoveryNotification !== undefined) {
++                    bean.skip_recovery_notification = monitor.skipRecoveryNotification;
++                }
+                 bean.user_id = socket.userID;
+ 
+                 bean.validate();
+@@ -888,6 +891,7 @@ let needSetup = false;
+                 bean.ignoreTls = monitor.ignoreTls;
+                 bean.expiryNotification = monitor.expiryNotification;
+                 bean.domainExpiryNotification = monitor.domainExpiryNotification;
++                bean.skip_recovery_notification = monitor.skipRecoveryNotification;
+                 bean.upsideDown = monitor.upsideDown;
+                 bean.packetSize = monitor.packetSize;
+                 bean.maxredirects = monitor.maxredirects;
+diff --git a/src/lang/en.json b/src/lang/en.json
+index 722a536..80e069a 100644
+--- a/src/lang/en.json
++++ b/src/lang/en.json
+@@ -1470,6 +1470,8 @@
+     "labelDomainExpiry": "Domain Exp.",
+     "labelDomainNameExpiryNotification": "Domain Name Expiry Notification",
+     "domainExpiryNotificationHelp": "The number of days in advance can be configured in Settings.",
++    "skipRecoveryNotification": "Skip Recovery Notifications",
++    "skipRecoveryNotificationHelp": "When enabled, recovery notifications (UP alerts) are suppressed, but DOWN alerts are still sent.",
+     "domainExpiryDescription": "Trigger notification when domain names expires in:",
+     "domain_expiry_unsupported_monitor_type": "Domain expiry monitoring is not supported for this monitor type",
+     "domain_expiry_unsupported_missing_target": "No valid domain or hostname is configured for this monitor",
+diff --git a/src/pages/EditMonitor.vue b/src/pages/EditMonitor.vue
+index 8afd09b..93b960a 100644
+--- a/src/pages/EditMonitor.vue
++++ b/src/pages/EditMonitor.vue
+@@ -1758,6 +1758,22 @@
+                                     {{ domainExpiryUnsupportedReason }}
+                                 </div>
+                             </div>
++
++                            <div class="my-3 form-check">
++                                <input
++                                    id="skip-recovery-notification"
++                                    v-model="monitor.skipRecoveryNotification"
++                                    class="form-check-input"
++                                    type="checkbox"
++                                />
++                                <label class="form-check-label" for="skip-recovery-notification">
++                                    {{ $t("skipRecoveryNotification") }}
++                                </label>
++                                <div class="form-text">
++                                    {{ $t("skipRecoveryNotificationHelp") }}
++                                </div>
++                            </div>
++
+                             <div v-if="monitor.type === 'websocket-upgrade'" class="my-3 form-check">
+                                 <input
+                                     id="wsIgnoreSecWebsocketAcceptHeader"
+@@ -3281,6 +3297,7 @@ const monitorDefaults = {
+     upsideDown: false,
+     expiryNotification: false,
+     domainExpiryNotification: true,
++    skipRecoveryNotification: false,
+     maxredirects: 10,
+     accepted_statuscodes: defaultValueList.http.accepted_statuscodes,
+     saveResponse: false,

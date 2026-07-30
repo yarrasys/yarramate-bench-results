@@ -1,0 +1,175 @@
+diff --git a/.yarramate/architecture/main.yaml b/.yarramate/architecture/main.yaml
+index f95e080..a3c81f0 100644
+--- a/.yarramate/architecture/main.yaml
++++ b/.yarramate/architecture/main.yaml
+@@ -106,6 +106,29 @@ concepts:
+     description: >-
+       The on-disk file produced by --download, named from
+       Content-Disposition or the URL and de-duplicated before writing.
++  - id: update-checker
++    kind: applicationComponent
++    name: Update checker
++    description: >-
++      httpie/internal/update_warnings.py - periodic fetching of available
++      versions from the package index, version comparison, and user warnings.
++      Integrates with the daemon spawner to fetch updates asynchronously
++      without blocking the main CLI.
++  - id: version-info
++    kind: dataObject
++    name: Version info file
++    description: >-
++      A JSON file in the config directory (version_info.json, resolved by
++      Config.version_info_file) that persists last_fetched_date,
++      last_warned_date, and last_released_versions for rate-limiting warnings
++      and tracking update state.
++  - id: package-index
++    kind: applicationComponent
++    name: Package index endpoint
++    description: >-
++      Interpretation - the HTTPS endpoint at https://packages.httpie.io/latest.json
++      that serves the available versions for each build channel (current, beta, etc.).
++      External to this repository; it is the source of version data for the update checker.
+ relationships:
+   - id: cli-has-arg-parser
+     kind: composition
+@@ -245,3 +268,39 @@ relationships:
+     description: >-
+       httpie plugins install/uninstall runs pip against the configured
+       plugins directory that the plugin manager loads at startup.
++  - id: cli-has-update-checker
++    kind: composition
++    from: http-cli
++    to: update-checker
++  - id: cli-triggers-check-updates
++    kind: flow
++    from: http-cli
++    to: update-checker
++    content: command execution
++    description: >-
++      core.py calls check_updates(env) after argument parsing on every run
++      (line 98 of httpie/core.py).
++  - id: checker-accesses-version-info
++    kind: access
++    from: update-checker
++    to: version-info
++    mode: read-write
++    description: >-
++      update_warnings.py reads and writes version_info_file to track
++      last_fetched_date, last_warned_date, and cached version data;
++      uses file locking to handle concurrent httpie processes.
++  - id: checker-fetches-from-index
++    kind: flow
++    from: update-checker
++    to: package-index
++    content: latest versions JSON
++    description: >-
++      _fetch_updates in update_warnings.py spawns a background daemon that
++      calls requests.get on PACKAGE_INDEX_LINK (https://packages.httpie.io/latest.json).
++  - id: checker-spawns-daemon
++    kind: association
++    from: update-checker
++    to: update-checker
++    description: >-
++      fetch_updates wraps _fetch_updates via spawn_daemon; the daemon
++      invocation is deferred to avoid blocking the main CLI process.
+diff --git a/.yarramate/evidence/repository-inspection.yaml b/.yarramate/evidence/repository-inspection.yaml
+index e19ada9..d7fd343 100644
+--- a/.yarramate/evidence/repository-inspection.yaml
++++ b/.yarramate/evidence/repository-inspection.yaml
+@@ -184,3 +184,64 @@ observations:
+       message: >-
+         Invocation by a human at a terminal is documented usage, not
+         behaviour observable from static repository inspection.
++  - subject: httpie#update-checker
++    result: confirmed
++    evidence:
++      uri: repo:httpie/internal/update_warnings.py
++      message: >-
++        check_updates, _fetch_updates, maybe_fetch_updates, and
++        _get_update_status implement the update checking and warning logic;
++        _update_checker decorator wraps the workflow.
++  - subject: httpie#version-info
++    result: confirmed
++    evidence:
++      uri: repo:httpie/config.py
++      message: >-
++        Config.version_info_file property resolves to version_info.json in
++        the config directory (line 162-163); file stores last_fetched_date,
++        last_warned_date, and last_released_versions.
++  - subject: httpie#package-index
++    result: confirmed
++    evidence:
++      uri: repo:httpie/internal/update_warnings.py
++      message: >-
++        PACKAGE_INDEX_LINK constant defines https://packages.httpie.io/latest.json;
++        _fetch_updates calls requests.get(PACKAGE_INDEX_LINK) to retrieve
++        available versions (line 16, 44-45).
++  - claim: httpie#cli-triggers-check-updates
++    result: confirmed
++    evidence:
++      uri: repo:httpie/core.py
++      message: >-
++        raw_main calls check_updates(env) on line 98 after parsing arguments
++        and before invoking main_program; this runs on every http/https command.
++  - claim: httpie#checker-accesses-version-info
++    result: confirmed
++    evidence:
++      uri: repo:httpie/internal/update_warnings.py
++      message: >-
++        _fetch_updates, _get_update_status, and check_updates open
++        env.config.version_info_file for reading and writing; open_with_lockfile
++        ensures atomicity under concurrent access (lines 41-52, 117-154, 170-171).
++  - claim: httpie#checker-fetches-from-index
++    result: confirmed
++    evidence:
++      uri: repo:httpie/internal/update_warnings.py
++      message: >-
++        _fetch_updates calls requests.get(PACKAGE_INDEX_LINK) to fetch
++        response.json() containing available versions by channel (lines 44-49).
++  - claim: httpie#cli-has-update-checker
++    result: confirmed
++    evidence:
++      uri: repo:httpie/core.py
++      message: >-
++        httpie/core.py imports check_updates from httpie.internal.update_warnings
++        and invokes it as part of the main command flow (lines 27-28, 98).
++  - claim: httpie#checker-spawns-daemon
++    result: confirmed
++    evidence:
++      uri: repo:httpie/internal/update_warnings.py
++      message: >-
++        fetch_updates calls spawn_daemon('fetch_updates') to run _fetch_updates
++        in a detached process; the lazy=True parameter (default) triggers
++        daemon mode (lines 55-59, 75).
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index 9a0cbca..76ad326 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -114,3 +114,27 @@ mappings:
+   - native: httpie#user-invokes-manager
+     external: userInvokesManager
+     type: relationship
++  - native: httpie#update-checker
++    external: updateChecker
++    type: concept
++  - native: httpie#version-info
++    external: versionInfo
++    type: concept
++  - native: httpie#package-index
++    external: packageIndex
++    type: concept
++  - native: httpie#cli-has-update-checker
++    external: cliHasUpdateChecker
++    type: relationship
++  - native: httpie#cli-triggers-check-updates
++    external: cliTriggersCheckUpdates
++    type: relationship
++  - native: httpie#checker-accesses-version-info
++    external: checkerAccessesVersionInfo
++    type: relationship
++  - native: httpie#checker-fetches-from-index
++    external: checkerFetchesFromIndex
++    type: relationship
++  - native: httpie#checker-spawns-daemon
++    external: checkerSpawnsDaemon
++    type: relationship

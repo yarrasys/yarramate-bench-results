@@ -1,0 +1,141 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 0497ac3..55d1b37 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -3,6 +3,10 @@
+ This document records all notable changes to [HTTPie](https://httpie.io).
+ This project adheres to [Semantic Versioning](https://semver.org/).
+ 
++## [Unreleased](https://github.com/httpie/cli/compare/3.2.4...master)
++
++- Added `--redact-auth` to redact the `Authorization` header value (as `<redacted>`) in printed request headers, without affecting the request actually sent or the response output.
++
+ ## [3.2.4](https://github.com/httpie/cli/compare/3.2.3...3.2.4) (2024-11-01)
+ 
+ - Fix default certs loading and unpin `requests`. ([#1596](https://github.com/httpie/cli/issues/1596))
+diff --git a/httpie/cli/definition.py b/httpie/cli/definition.py
+index 843b29c..29d5985 100644
+--- a/httpie/cli/definition.py
++++ b/httpie/cli/definition.py
+@@ -561,6 +561,20 @@ output_options.add_argument(
+ 
+     """,
+ )
++output_options.add_argument(
++    '--redact-auth',
++    dest='redact_auth',
++    action='store_true',
++    default=False,
++    short_help='Redact the value of the Authorization header from the output.',
++    help="""
++    Replace the value of the Authorization request header with '<redacted>'
++    wherever request headers are printed (e.g., with --print or --verbose).
++    The real header is still sent on the wire; only the displayed output is
++    affected. Response output is not affected.
++
++    """,
++)
+ output_options.add_argument(
+     '--quiet',
+     '-q',
+diff --git a/httpie/models.py b/httpie/models.py
+index a0a68c8..072b193 100644
+--- a/httpie/models.py
++++ b/httpie/models.py
+@@ -18,13 +18,15 @@ from .compat import cached_property
+ from .utils import split_cookies, parse_content_type_header
+ 
+ ELAPSED_TIME_LABEL = 'Elapsed time'
++REDACTED_AUTH_VALUE = '<redacted>'
+ 
+ 
+ class HTTPMessage:
+     """Abstract class for HTTP messages."""
+ 
+-    def __init__(self, orig):
++    def __init__(self, orig, redact_auth: bool = False):
+         self._orig = orig
++        self._redact_auth = redact_auth
+ 
+     def iter_body(self, chunk_size: int) -> Iterable[bytes]:
+         """Return an iterator over the body."""
+@@ -151,7 +153,12 @@ class HTTPRequest(HTTPMessage):
+             headers['Host'] = url.netloc.split('@')[-1]
+ 
+         headers = [
+-            f'{name}: {value if isinstance(value, str) else value.decode()}'
++            f'{name}: '
++            + (
++                REDACTED_AUTH_VALUE
++                if self._redact_auth and name.lower() == 'authorization'
++                else (value if isinstance(value, str) else value.decode())
++            )
+             for name, value in headers.items()
+             if not (name.lower() in SKIPPABLE_HEADERS and value == SKIP_HEADER)
+         ]
+diff --git a/httpie/output/models.py b/httpie/output/models.py
+index e65199b..0a9f36e 100644
+--- a/httpie/output/models.py
++++ b/httpie/output/models.py
+@@ -25,6 +25,8 @@ class ProcessingOptions(NamedTuple):
+     json: bool = False
+     format_options: Dict[str, Any] = PARSED_DEFAULT_FORMAT_OPTIONS
+ 
++    redact_auth: bool = False
++
+     def get_prettify(self, env: Environment) -> List[str]:
+         if self.prettify is PRETTY_STDOUT_TTY_ONLY:
+             return PRETTY_MAP['all' if env.stdout_isatty else 'none']
+diff --git a/httpie/output/writer.py b/httpie/output/writer.py
+index 4a2949b..d8f2970 100644
+--- a/httpie/output/writer.py
++++ b/httpie/output/writer.py
+@@ -139,7 +139,7 @@ def build_output_stream_for_message(
+     if extra_stream_kwargs:
+         stream_kwargs.update(extra_stream_kwargs)
+     yield from stream_class(
+-        msg=message_type(requests_message),
++        msg=message_type(requests_message, redact_auth=processing_options.redact_auth),
+         output_options=output_options,
+         **stream_kwargs,
+     )
+diff --git a/tests/test_output.py b/tests/test_output.py
+index 2242177..b7fba39 100644
+--- a/tests/test_output.py
++++ b/tests/test_output.py
+@@ -219,6 +219,35 @@ class TestVerboseFlag:
+         assert HTTP_OK in r
+ 
+ 
++class TestRedactAuthFlag:
++    secret_header = 'Authorization:Bearer __secret_token__'
++
++    def test_redact_auth_off_by_default(self, httpbin):
++        r = http('--verbose', 'GET', httpbin + '/headers', self.secret_header)
++        assert HTTP_OK in r
++        assert r.count('__secret_token__') == 2
++        assert '<redacted>' not in r
++
++    def test_redact_auth_pretty(self, httpbin):
++        r = http('--verbose', '--redact-auth', 'GET', httpbin + '/headers', self.secret_header)
++        assert HTTP_OK in r
++        # Redacted in the request headers, but the server still echoes back
++        # the real value it received in the response body.
++        assert r.count('__secret_token__') == 1
++        assert 'Authorization: <redacted>' in r
++
++    def test_redact_auth_raw(self, httpbin):
++        r = http('--verbose', '--redact-auth', 'GET', httpbin + '/headers', self.secret_header,
++                  env=MockEnvironment(stdout_isatty=False))
++        assert r.count('__secret_token__') == 1
++        assert 'Authorization: <redacted>' in r
++
++    def test_redact_auth_headers_only(self, httpbin):
++        r = http('--print=H', '--redact-auth', 'GET', httpbin + '/headers', self.secret_header)
++        assert 'Authorization: <redacted>' in r
++        assert '__secret_token__' not in r
++
++
+ class TestColors:
+ 
+     @pytest.mark.parametrize(

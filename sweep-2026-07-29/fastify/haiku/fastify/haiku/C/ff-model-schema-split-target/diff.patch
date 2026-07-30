@@ -1,0 +1,29 @@
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index 48f1e9c..83a5b03 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -234,6 +234,24 @@ mappings:
+   - native: fastify#serialization-triggers-respond
+     external: serializationTriggersRespond
+     type: relationship
++  - native: fastify-target#serialization-engine
++    external: serializationEngineTarget
++    type: concept
++  - native: fastify-target#serialization-triggers-respond
++    external: serializationTriggersRespondTarget
++    type: relationship
++  - native: fastify-target#framework-has-serialization-engine
++    external: frameworkHasSerializationEngineTarget
++    type: relationship
++  - native: fastify-target#fjs-serves-serialization
++    external: fjsServesSerializationTarget
++    type: relationship
++  - native: fastify-target#serialization-serves-reply
++    external: serializationServesReplyTarget
++    type: relationship
++  - native: fastify-target#schema-performs-validation
++    external: schemaPerformsValidationTarget
++    type: relationship
+   - native: fastify#server-adapter
+     external: serverAdapter
+     type: concept

@@ -1,0 +1,3 @@
+Work in the repository at the current directory. Its README and documentation are available.
+
+For an invocation like `http --session=api example.org/endpoint`, explain: (a) which module loads the named session and where on disk the session file lives, including how the path differs when the session name contains a path separator; (b) at which points in the request pipeline the session's stored headers, cookies, and auth are applied to the outgoing request, including the precedence between session headers and command-line headers, and between session auth and -a/--auth given on the command line; and (c) under exactly which conditions the session file is written back to disk at the end of the run.

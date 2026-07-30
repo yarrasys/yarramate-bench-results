@@ -1,0 +1,83 @@
+diff --git a/server/model/monitor.js b/server/model/monitor.js
+index e603d8a..22b5f58 100644
+--- a/server/model/monitor.js
++++ b/server/model/monitor.js
+@@ -150,6 +150,7 @@ class Monitor extends BeanModel {
+             retryInterval: this.retryInterval,
+             retryOnlyOnStatusCodeFailure: Boolean(this.retry_only_on_status_code_failure),
+             resendInterval: this.resendInterval,
++            skipRecoveryNotification: Boolean(this.skipRecoveryNotification),
+             keyword: this.keyword,
+             invertKeyword: this.isInvertKeyword(),
+             expiryNotification: this.isEnabledExpiryNotification(),
+@@ -1450,6 +1451,11 @@ class Monitor extends BeanModel {
+      * @returns {Promise<void>}
+      */
+     static async sendNotification(isFirstBeat, monitor, bean) {
++        if (bean.status === UP && monitor.skipRecoveryNotification) {
++            log.debug("monitor", `[${monitor.name}] Skip sending recovery notification`);
++            return;
++        }
++
+         if (!isFirstBeat || bean.status === DOWN) {
+             const notificationList = await Monitor.getNotificationList(monitor);
+ 
+diff --git a/server/server.js b/server/server.js
+index 288d722..ad1bc06 100644
+--- a/server/server.js
++++ b/server/server.js
+@@ -872,6 +872,7 @@ let needSetup = false;
+                 bean.interval = monitor.interval;
+                 bean.retryInterval = monitor.retryInterval;
+                 bean.resendInterval = monitor.resendInterval;
++                bean.skipRecoveryNotification = monitor.skipRecoveryNotification;
+                 bean.hostname = monitor.hostname;
+                 bean.game = monitor.game;
+                 bean.maxretries = monitor.maxretries;
+diff --git a/src/lang/en.json b/src/lang/en.json
+index 722a536..93ca645 100644
+--- a/src/lang/en.json
++++ b/src/lang/en.json
+@@ -97,6 +97,8 @@
+     "retryCheckEverySecond": "Retry every {0} seconds",
+     "resendEveryXTimes": "Resend every {0} times",
+     "resendDisabled": "Resend disabled",
++    "skipRecoveryNotification": "Skip recovery notifications",
++    "skipRecoveryNotificationDescription": "Down notifications are still sent, but the recovery (up) notification will be suppressed for this monitor.",
+     "retriesDescription": "Maximum retries before the service is marked as down and a notification is sent",
+     "Only retry if status code check fails": "Only retry if status code check fails",
+     "retryOnlyOnStatusCodeFailureDescription": "If enabled, retries will only occur when the HTTP status code check fails (e.g., server is down). If the status code check passes but the JSON query fails, the monitor will be marked as down immediately without retries.",
+diff --git a/src/pages/EditMonitor.vue b/src/pages/EditMonitor.vue
+index 8afd09b..b496301 100644
+--- a/src/pages/EditMonitor.vue
++++ b/src/pages/EditMonitor.vue
+@@ -1679,6 +1679,21 @@
+                                 />
+                             </div>
+ 
++                            <div class="my-3 form-check">
++                                <input
++                                    id="skip-recovery-notification"
++                                    v-model="monitor.skipRecoveryNotification"
++                                    class="form-check-input"
++                                    type="checkbox"
++                                />
++                                <label class="form-check-label" for="skip-recovery-notification">
++                                    {{ $t("skipRecoveryNotification") }}
++                                </label>
++                                <div class="form-text">
++                                    {{ $t("skipRecoveryNotificationDescription") }}
++                                </div>
++                            </div>
++
+                             <h2 v-if="monitor.type !== 'push'" class="mt-5 mb-2">{{ $t("Advanced") }}</h2>
+ 
+                             <div
+@@ -3274,6 +3289,7 @@ const monitorDefaults = {
+     humanReadableInterval: timeDurationFormatter.secondsToHumanReadableFormat(60),
+     retryInterval: 60,
+     resendInterval: 0,
++    skipRecoveryNotification: false,
+     maxretries: 0,
+     retryOnlyOnStatusCodeFailure: false,
+     notificationIDList: {},

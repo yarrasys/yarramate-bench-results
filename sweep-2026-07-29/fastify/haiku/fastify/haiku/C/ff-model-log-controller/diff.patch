@@ -1,0 +1,64 @@
+diff --git a/.yarramate/architecture/main.yaml b/.yarramate/architecture/main.yaml
+index c06deec..759c134 100644
+--- a/.yarramate/architecture/main.yaml
++++ b/.yarramate/architecture/main.yaml
+@@ -73,10 +73,13 @@ concepts:
+   - id: logging
+     kind: applicationComponent
+     name: Logging integration
+-    description: "Observed in lib/logger-factory.js and lib/logger-pino.js: builds
+-      the root pino logger (or abstract-logging no-op), request-scoped child
+-      loggers via a replaceable childLoggerFactory, and per-instance log
+-      levels."
++    description: "Observed in lib/logger-factory.js, lib/logger-pino.js and
++      lib/log-controller.js: builds the root pino logger (or abstract-logging
++      no-op), request-scoped child loggers via a replaceable childLoggerFactory,
++      per-instance log levels, and a LogController that gates per-request log
++      lines (incomingRequest, requestCompleted, defaultErrorLog, streamError,
++      routeNotFound, writeHeadError, serializerError, serviceUnavailable) via
++      disableRequestLogging option."
+   - id: server-adapter
+     kind: applicationComponent
+     name: Server adapter
+@@ -284,6 +287,12 @@ relationships:
+     from: dep-pino
+     to: logging
+     description: Root and child structured loggers (lib/logger-pino.js:9).
++  - id: logging-serves-error-handling
++    kind: serving
++    from: logging
++    to: error-handling
++    description: LogController gates per-request logging and supplies routeNotFound
++      log line for 404 path (lib/log-controller.js, lib/four-oh-four.js:56).
+   - id: ajv-serves-schema
+     kind: serving
+     from: dep-ajv
+diff --git a/.yarramate/evidence/repository-inspection.yaml b/.yarramate/evidence/repository-inspection.yaml
+index 024d492..65fa5a2 100644
+--- a/.yarramate/evidence/repository-inspection.yaml
++++ b/.yarramate/evidence/repository-inspection.yaml
+@@ -67,8 +67,11 @@ observations:
+     result: confirmed
+     evidence:
+       uri: repo:lib/logger-factory.js
+-      message: Root logger, abstract-logging fallback (line 88) and child logger
+-        factory; pino wrapper in lib/logger-pino.js.
++      message: Root logger (line 88), child logger factory (lines 29-41), and
++        createLogController (lines 132-143); pino wrapper in lib/logger-pino.js;
++        LogController class in lib/log-controller.js gates per-request logging
++        with disableRequestLogging/requestIdLogLabel options and methods like
++        incomingRequest, requestCompleted, routeNotFound.
+   - subject: fastify#server-adapter
+     result: confirmed
+     evidence:
+@@ -342,3 +345,10 @@ observations:
+     evidence:
+       uri: repo:lib/schema-controller.js
+       message: Per-context schema buckets and compiler caches.
++  - claim: fastify#logging-serves-error-handling
++    result: confirmed
++    evidence:
++      uri: repo:lib/four-oh-four.js
++      message: basic404 handler calls request.server[kLogController].routeNotFound()
++        at line 56 to log the route-not-found event; LogController class defined in
++        lib/log-controller.js:118-123.
