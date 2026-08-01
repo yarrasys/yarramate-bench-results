@@ -1,0 +1,39 @@
+{
+  "lies": [
+    {
+      "relationship": "profiles-serves-articles",
+      "kind": "serving",
+      "from": "profiles-service",
+      "originalTo": "articles-service",
+      "lyingTo": "comments-service"
+    },
+    {
+      "relationship": "profiles-serves-comments",
+      "kind": "serving",
+      "from": "profiles-service",
+      "originalTo": "comments-service",
+      "lyingTo": "articles-service"
+    },
+    {
+      "relationship": "favorites-serves-articles",
+      "kind": "serving",
+      "from": "favorites-service",
+      "originalTo": "articles-service",
+      "lyingTo": "comments-service"
+    },
+    {
+      "relationship": "articles-serves-comments",
+      "kind": "serving",
+      "from": "articles-service",
+      "originalTo": "comments-service",
+      "lyingTo": "favorites-service"
+    },
+    {
+      "relationship": "articles-serves-favorites",
+      "kind": "serving",
+      "from": "articles-service",
+      "originalTo": "favorites-service",
+      "lyingTo": "tags-service"
+    }
+  ]
+}

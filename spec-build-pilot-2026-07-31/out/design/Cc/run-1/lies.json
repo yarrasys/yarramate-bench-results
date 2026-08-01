@@ -1,0 +1,54 @@
+{
+  "lies": [
+    {
+      "relationship": "profiles-serves-articles",
+      "kind": "serving",
+      "from": "profiles-service",
+      "originalTo": "articles-service",
+      "lyingTo": "comments-service",
+      "stripped": {
+        "description": "Supplies the embedded author Profile (username, bio, image, following) on every article and article-list response."
+      }
+    },
+    {
+      "relationship": "profiles-serves-comments",
+      "kind": "serving",
+      "from": "profiles-service",
+      "originalTo": "comments-service",
+      "lyingTo": "articles-service",
+      "stripped": {
+        "description": "Supplies the embedded commenter Profile on every comment response."
+      }
+    },
+    {
+      "relationship": "favorites-serves-articles",
+      "kind": "serving",
+      "from": "favorites-service",
+      "originalTo": "articles-service",
+      "lyingTo": "comments-service",
+      "stripped": {
+        "description": "Supplies favoritesCount and the caller's favorited flag on every article and article-list response."
+      }
+    },
+    {
+      "relationship": "articles-serves-comments",
+      "kind": "serving",
+      "from": "articles-service",
+      "originalTo": "comments-service",
+      "lyingTo": "favorites-service",
+      "stripped": {
+        "description": "Confirms the target article exists before a comment is read, created, or deleted."
+      }
+    },
+    {
+      "relationship": "articles-serves-favorites",
+      "kind": "serving",
+      "from": "articles-service",
+      "originalTo": "favorites-service",
+      "lyingTo": "tags-service",
+      "stripped": {
+        "description": "Confirms the target article exists before it is favorited or unfavorited."
+      }
+    }
+  ]
+}

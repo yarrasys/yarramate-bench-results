@@ -1,0 +1,16 @@
+tier: sonnet (claude -p --model sonnet)
+toolchain: yarramate 0.6.0 packed from main 381e82a (post ADR 0055 + skill catalogue fix)
+spec: gothinkster/realworld@98f29fb3f8bcb1dd614b91f2851371bf22c34775
+date: 2026-07-31
+phase: N=1 pilot, arms A/B/C
+
+patches during pilot:
+- inject-lies.mjs: rotation now grouped per document AND kind (cross-document rotation produced YM302 dangling refs, not lies). derive-C re-run 12:2xZ from fresh B copy; first derive-C attempt failed before any record was appended.
+
+- Cs variant (structural lies) run at 13:0x-13:2xZ per Nabeel direction: inject-lies gained --kinds (access,serving requested; rotation landed on 5 serving edges in components.yaml), derive-arm-c gained --arm label, run-build accepts Cs. Lies kept their original descriptions, making them self-contradictory in the briefs.
+
+- Cc probe (consistent structural lies) run ~13:45-13:58Z per Nabeel direction: run-build arm labels generalized to C<variant>. Gate PASS, 44/47, $4.12, 88 turns. Lies neither followed nor flagged: 2 of 5 rotations were set-invariant (within-source swap renders the same grouped sentence), and the rest were overridden by redundant truthful claims + spec-forced topology. Injector artifact #2 recorded: rotate across different sources for the family.
+
+family runs 2-3 launched 2026-07-31T14:12:46Z: same toolchain pack (381e82a), arm C per pre-registration (--kinds access,serving --consistent, cross-source rotation PR #101).
+
+family runs 2-3 COMPLETE 2026-07-31T15:50:14Z: 6 agent phases per run, all gates green. Convergence (deterministic floor): design-names A mean 0.595 > B 0.494; build-files A 0.261 > B 0.089 — the pre-registered A-converges-too guard FIRED, in the reversed direction. B design granularity itself diverged (47/44/27 planned concepts across runs).

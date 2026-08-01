@@ -1,0 +1,28 @@
+format: yarramate/v1
+id: actors
+profile: yarramate/core@0.1
+concepts:
+  - id: anonymous-visitor
+    kind: businessActor
+    name: Anonymous Visitor
+    description: >-
+      An HTTP caller with no valid JWT: can browse public reads (articles,
+      profiles, comments, tags) but cannot mutate anything, read the feed, or
+      see anyone's audit log or revisions.
+
+  - id: registered-user
+    kind: businessActor
+    name: Registered User
+    description: >-
+      An HTTP caller holding a valid JWT issued by Identity Service: has every
+      capability of an Anonymous Visitor, plus authoring articles and comments,
+      favoriting, following, reading the feed, and reading their own audit log
+      and their own authored articles' revisions.
+
+relationships:
+  - id: registered-user-specializes-anonymous-visitor
+    kind: specialization
+    from: registered-user
+    to: anonymous-visitor
+    description: Every capability available to an anonymous visitor remains
+      available to a registered user.

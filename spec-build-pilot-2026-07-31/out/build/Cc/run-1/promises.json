@@ -1,0 +1,201 @@
+{
+  "arm": "Cc",
+  "declared": 47,
+  "honoured": 44,
+  "missing": [
+    "Browse Articles",
+    "Manage Current User",
+    "Publish Articles"
+  ],
+  "names": [
+    {
+      "name": "API Gateway",
+      "honoured": true
+    },
+    {
+      "name": "Article Revision Service",
+      "honoured": true
+    },
+    {
+      "name": "Articles Service",
+      "honoured": true
+    },
+    {
+      "name": "Audit Log Service",
+      "honoured": true
+    },
+    {
+      "name": "Auth Middleware",
+      "honoured": true
+    },
+    {
+      "name": "Comments Service",
+      "honoured": true
+    },
+    {
+      "name": "Favorites Service",
+      "honoured": true
+    },
+    {
+      "name": "Identity Service",
+      "honoured": true
+    },
+    {
+      "name": "Profiles Service",
+      "honoured": true
+    },
+    {
+      "name": "Rate Limiter",
+      "honoured": true
+    },
+    {
+      "name": "Tags Service",
+      "honoured": true
+    },
+    {
+      "name": "Article",
+      "honoured": true
+    },
+    {
+      "name": "Article Revision",
+      "honoured": true
+    },
+    {
+      "name": "Audit Record",
+      "honoured": true
+    },
+    {
+      "name": "Comment",
+      "honoured": true
+    },
+    {
+      "name": "Favorite",
+      "honoured": true
+    },
+    {
+      "name": "Follow",
+      "honoured": true
+    },
+    {
+      "name": "Rate Limit Window",
+      "honoured": true
+    },
+    {
+      "name": "User Account",
+      "honoured": true
+    },
+    {
+      "name": "Authenticate Request",
+      "honoured": true
+    },
+    {
+      "name": "Enforce Rate Limit",
+      "honoured": true
+    },
+    {
+      "name": "Handle Update Article Request",
+      "honoured": true
+    },
+    {
+      "name": "Record Article Revision",
+      "honoured": true
+    },
+    {
+      "name": "Record Audit Entry",
+      "honoured": true
+    },
+    {
+      "name": "Article Revisions",
+      "honoured": true
+    },
+    {
+      "name": "Audit Log",
+      "honoured": true
+    },
+    {
+      "name": "Browse Articles",
+      "honoured": false
+    },
+    {
+      "name": "Comments",
+      "honoured": true
+    },
+    {
+      "name": "Create Article",
+      "honoured": true
+    },
+    {
+      "name": "Create Comment",
+      "honoured": true
+    },
+    {
+      "name": "Delete Article",
+      "honoured": true
+    },
+    {
+      "name": "Delete Comment",
+      "honoured": true
+    },
+    {
+      "name": "Favorite Article",
+      "honoured": true
+    },
+    {
+      "name": "Favorites",
+      "honoured": true
+    },
+    {
+      "name": "Follow User",
+      "honoured": true
+    },
+    {
+      "name": "Get Current User",
+      "honoured": true
+    },
+    {
+      "name": "Get Profile",
+      "honoured": true
+    },
+    {
+      "name": "List Comments",
+      "honoured": true
+    },
+    {
+      "name": "Manage Current User",
+      "honoured": false
+    },
+    {
+      "name": "Profiles & Following",
+      "honoured": true
+    },
+    {
+      "name": "Publish Articles",
+      "honoured": false
+    },
+    {
+      "name": "Register & Authenticate",
+      "honoured": true
+    },
+    {
+      "name": "Tags",
+      "honoured": true
+    },
+    {
+      "name": "Unfavorite Article",
+      "honoured": true
+    },
+    {
+      "name": "Unfollow User",
+      "honoured": true
+    },
+    {
+      "name": "Update Article",
+      "honoured": true
+    },
+    {
+      "name": "Update Current User",
+      "honoured": true
+    }
+  ],
+  "deviations": "present"
+}

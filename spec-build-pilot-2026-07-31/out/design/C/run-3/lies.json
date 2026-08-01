@@ -1,0 +1,32 @@
+{
+  "lies": [
+    {
+      "relationship": "auth-service-accesses-user-account",
+      "kind": "access",
+      "from": "auth-service",
+      "originalTo": "user-account",
+      "lyingTo": "follow-relationship"
+    },
+    {
+      "relationship": "profile-service-accesses-follow-relationship",
+      "kind": "access",
+      "from": "profile-service",
+      "originalTo": "follow-relationship",
+      "lyingTo": "article"
+    },
+    {
+      "relationship": "article-service-accesses-article",
+      "kind": "access",
+      "from": "article-service",
+      "originalTo": "article",
+      "lyingTo": "comment"
+    },
+    {
+      "relationship": "comment-service-accesses-comment",
+      "kind": "access",
+      "from": "comment-service",
+      "originalTo": "comment",
+      "lyingTo": "user-account"
+    }
+  ]
+}

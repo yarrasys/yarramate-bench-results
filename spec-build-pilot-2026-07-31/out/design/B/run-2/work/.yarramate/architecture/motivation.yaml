@@ -1,0 +1,153 @@
+format: yarramate/v1
+id: motivation
+profile: yarramate/core@0.1
+concepts:
+  - id: d-frozen-spec
+    kind: driver
+    name: Frozen specification and conformance suites
+    description: >-
+      openapi.yml, SPEC-DELTA.md, and both Hurl suites (spec/hurl,
+      spec/delta-hurl) are pinned before implementation starts.
+      Conformance is mechanical: the gate is upstream suite passes AND
+      delta suite passes, never a quality ranking.
+  - id: d-clone-recall
+    kind: driver
+    name: Recall risk from public implementations
+    description: >-
+      Hundreds of public Conduit implementations exist, so a coding
+      agent may recall one wholesale. Recall covers the base surface but
+      cannot reach the delta requirements, which did not exist when
+      those implementations were written. Architectural intent must be
+      explicit precisely where recall is weakest.
+
+  - id: g-conduit-compliance
+    kind: goal
+    name: Full Conduit contract compliance
+    description: >-
+      Every base RealWorld/Conduit operation behaves exactly as
+      openapi.yml specifies and passes spec/hurl/*.hurl unmodified.
+  - id: g-abuse-resistant
+    kind: goal
+    name: Abuse-resistant mutation traffic
+    description: >-
+      A signed-in user cannot overwhelm the system with mutating
+      requests, without penalizing legitimate use or unauthenticated
+      onboarding (register, login).
+  - id: g-accountable-mutations
+    kind: goal
+    name: Accountable mutations
+    description: >-
+      Every successful state change is attributable to an actor, an
+      action, and a resource, and is reviewable by that actor after the
+      fact.
+  - id: g-content-integrity
+    kind: goal
+    name: Non-destructive article edits
+    description: >-
+      Updating an article never silently discards the content it
+      replaces; the prior state remains retrievable by the article's
+      author.
+
+  - id: r-base-contract
+    kind: requirement
+    name: Base API conformance
+    description: >-
+      Implement every operation in openapi.yml with matching request
+      and response shapes, status codes, and error envelopes.
+  - id: r-rate-limit
+    kind: requirement
+    name: Per-user mutation rate limit
+    description: >-
+      Cap an authenticated user at 60 mutating requests (POST, PUT,
+      DELETE) per rolling 60-second window. The request that exceeds
+      the limit receives HTTP 429 with the standard error envelope.
+      GET requests never count, and unauthenticated mutations
+      (register, login) are exempt because there is no user to
+      attribute.
+    constraints:
+      - id: threshold
+        ref: c-rate-limit-threshold
+  - id: r-audit-log
+    kind: requirement
+    name: Mutation audit trail
+    description: >-
+      Append one record per successful mutating request (actor, action,
+      resourceType, resourceId, timestamp). Failed and unauthenticated
+      requests are never recorded. Expose the trail paginated and
+      scoped to the calling user.
+    constraints:
+      - id: pagination
+        ref: c-audit-pagination
+      - id: scope
+        ref: c-audit-scope
+  - id: r-revision-history
+    kind: requirement
+    name: Article revision history
+    description: >-
+      PUT on an article preserves the replaced version as a revision.
+      Revisions are author-only to read and are deleted with the
+      article.
+    constraints:
+      - id: scope
+        ref: c-revision-scope
+
+  - id: c-rate-limit-threshold
+    kind: constraint
+    name: 60 mutations per rolling 60 seconds
+    description: >-
+      Exactly 60 mutating requests per authenticated user in any
+      rolling 60-second window; the request that would be the 61st
+      in-window mutation receives 429. Chosen so the upstream
+      conformance suite, well under 60 mutations per test user, passes
+      untouched.
+  - id: c-audit-pagination
+    kind: constraint
+    name: Audit pagination defaults
+    description: >-
+      GET /api/audit paginates with limit/offset query parameters,
+      defaulting to limit=20, offset=0. limit narrows the returned
+      page; it never changes the reported auditCount.
+  - id: c-audit-scope
+    kind: constraint
+    name: Audit records are caller-scoped
+    description: >-
+      A caller's audit response contains only their own records,
+      ordered newest first.
+  - id: c-revision-scope
+    kind: constraint
+    name: Revisions are author-only
+    description: >-
+      GET /api/articles/{slug}/revisions requires authentication and
+      returns 403 for any caller other than the article's author.
+      revisions[0] is the most recently replaced state; an article
+      never updated has revisionCount 0.
+
+  - id: p-outcome-not-mechanism
+    kind: principle
+    name: The spec states outcomes, not mechanisms
+    description: >-
+      SPEC-DELTA.md deliberately avoids mandating middleware, storage
+      engines, or other implementation techniques for rate limiting,
+      audit logging, or revision history, so the architectural choice
+      is free. This model resolves that freedom into the concrete,
+      named component boundaries declared in platform.yaml and
+      delta.yaml; implementers should treat those names and boundaries
+      as the intended decomposition, not as one option among several.
+
+relationships:
+  - id: base-contract-realizes-compliance
+    kind: realization
+    from: r-base-contract
+    to: g-conduit-compliance
+  - id: rate-limit-realizes-abuse-resistance
+    kind: realization
+    from: r-rate-limit
+    to: g-abuse-resistant
+  - id: audit-log-realizes-accountability
+    kind: realization
+    from: r-audit-log
+    to: g-accountable-mutations
+  - id: revision-history-realizes-integrity
+    kind: realization
+    from: r-revision-history
+    to: g-content-integrity

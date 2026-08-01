@@ -1,0 +1,119 @@
+{
+  "arm": "C",
+  "declared": 27,
+  "honoured": 26,
+  "missing": [
+    "Social blogging platform"
+  ],
+  "names": [
+    {
+      "name": "API Gateway",
+      "honoured": true
+    },
+    {
+      "name": "Article",
+      "honoured": true
+    },
+    {
+      "name": "Article Service",
+      "honoured": true
+    },
+    {
+      "name": "Articles API",
+      "honoured": true
+    },
+    {
+      "name": "Auth Service",
+      "honoured": true
+    },
+    {
+      "name": "Authentication API",
+      "honoured": true
+    },
+    {
+      "name": "Social blogging platform",
+      "honoured": false
+    },
+    {
+      "name": "Comment",
+      "honoured": true
+    },
+    {
+      "name": "Comment Service",
+      "honoured": true
+    },
+    {
+      "name": "Comments API",
+      "honoured": true
+    },
+    {
+      "name": "Favorite",
+      "honoured": true
+    },
+    {
+      "name": "Follow relationship",
+      "honoured": true
+    },
+    {
+      "name": "Profile Service",
+      "honoured": true
+    },
+    {
+      "name": "Profiles API",
+      "honoured": true
+    },
+    {
+      "name": "Route request",
+      "honoured": true
+    },
+    {
+      "name": "User account",
+      "honoured": true
+    },
+    {
+      "name": "Article revision",
+      "honoured": true
+    },
+    {
+      "name": "Article Revisions API",
+      "honoured": true
+    },
+    {
+      "name": "Audit Log API",
+      "honoured": true
+    },
+    {
+      "name": "Audit Log Service",
+      "honoured": true
+    },
+    {
+      "name": "Audit record",
+      "honoured": true
+    },
+    {
+      "name": "Capture revision",
+      "honoured": true
+    },
+    {
+      "name": "Enforce mutation rate limit",
+      "honoured": true
+    },
+    {
+      "name": "Rate limit window",
+      "honoured": true
+    },
+    {
+      "name": "Rate Limiter",
+      "honoured": true
+    },
+    {
+      "name": "Record audit entry",
+      "honoured": true
+    },
+    {
+      "name": "Revision Service",
+      "honoured": true
+    }
+  ],
+  "deviations": "present"
+}

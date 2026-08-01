@@ -1,0 +1,10 @@
+{
+  "name": "conduit-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Conduit (RealWorld) API backend implementing openapi.yml plus SPEC-DELTA.md (rate limiting, audit log, revision history).",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "conduit-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Conduit (RealWorld) API backend, modular monolith per handoff/DESIGN.md",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

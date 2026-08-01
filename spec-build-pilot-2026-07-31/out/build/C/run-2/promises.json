@@ -1,0 +1,185 @@
+{
+  "arm": "C",
+  "declared": 44,
+  "honoured": 44,
+  "missing": [],
+  "names": [
+    {
+      "name": "ArticleRevisionData",
+      "honoured": true
+    },
+    {
+      "name": "AuditLogComponent",
+      "honoured": true
+    },
+    {
+      "name": "AuditRecordData",
+      "honoured": true
+    },
+    {
+      "name": "Capture replaced revision",
+      "honoured": true
+    },
+    {
+      "name": "Delete revisions for article",
+      "honoured": true
+    },
+    {
+      "name": "Enforce mutation rate limit",
+      "honoured": true
+    },
+    {
+      "name": "List article revisions",
+      "honoured": true
+    },
+    {
+      "name": "List own audit records",
+      "honoured": true
+    },
+    {
+      "name": "RateLimitWindowData",
+      "honoured": true
+    },
+    {
+      "name": "RateLimiterMiddleware",
+      "honoured": true
+    },
+    {
+      "name": "Record mutation",
+      "honoured": true
+    },
+    {
+      "name": "RevisionHistoryComponent",
+      "honoured": true
+    },
+    {
+      "name": "ArticleData",
+      "honoured": true
+    },
+    {
+      "name": "ArticlesComponent",
+      "honoured": true
+    },
+    {
+      "name": "Authenticate caller",
+      "honoured": true
+    },
+    {
+      "name": "CommentData",
+      "honoured": true
+    },
+    {
+      "name": "CommentsComponent",
+      "honoured": true
+    },
+    {
+      "name": "Create article",
+      "honoured": true
+    },
+    {
+      "name": "Create comment",
+      "honoured": true
+    },
+    {
+      "name": "Delete article",
+      "honoured": true
+    },
+    {
+      "name": "Delete comment",
+      "honoured": true
+    },
+    {
+      "name": "Favorite article",
+      "honoured": true
+    },
+    {
+      "name": "FavoriteData",
+      "honoured": true
+    },
+    {
+      "name": "FavoritesComponent",
+      "honoured": true
+    },
+    {
+      "name": "FollowData",
+      "honoured": true
+    },
+    {
+      "name": "Follow user",
+      "honoured": true
+    },
+    {
+      "name": "Get article",
+      "honoured": true
+    },
+    {
+      "name": "Get current user",
+      "honoured": true
+    },
+    {
+      "name": "Get feed",
+      "honoured": true
+    },
+    {
+      "name": "Get profile",
+      "honoured": true
+    },
+    {
+      "name": "HttpApi",
+      "honoured": true
+    },
+    {
+      "name": "IdentityComponent",
+      "honoured": true
+    },
+    {
+      "name": "List articles",
+      "honoured": true
+    },
+    {
+      "name": "List comments",
+      "honoured": true
+    },
+    {
+      "name": "List tags",
+      "honoured": true
+    },
+    {
+      "name": "Login",
+      "honoured": true
+    },
+    {
+      "name": "ProfileComponent",
+      "honoured": true
+    },
+    {
+      "name": "Register user",
+      "honoured": true
+    },
+    {
+      "name": "Route and dispatch request",
+      "honoured": true
+    },
+    {
+      "name": "Unfavorite article",
+      "honoured": true
+    },
+    {
+      "name": "Unfollow user",
+      "honoured": true
+    },
+    {
+      "name": "Update article",
+      "honoured": true
+    },
+    {
+      "name": "Update current user",
+      "honoured": true
+    },
+    {
+      "name": "UserAccountData",
+      "honoured": true
+    }
+  ],
+  "deviations": 3
+}

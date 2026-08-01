@@ -1,0 +1,425 @@
+format: yarramate/v1
+id: services
+profile: yarramate/core@0.1
+concepts:
+  # Top-level services (one per component's externally meaningful capability group)
+  - id: register-and-authenticate
+    kind: applicationService
+    name: Register & Authenticate
+    status: planned
+    description: >-
+      POST /users (register) and POST /users/login. Neither counts toward
+      the rate limit (no authenticated user yet) nor is audited (not in the
+      D2 action table).
+
+  - id: manage-account
+    kind: applicationService
+    name: Manage Current User
+    status: planned
+    description: >-
+      GET /user (read) and PUT /user (write). The write is Update Current
+      User, audited as update/user.
+
+  - id: profiles
+    kind: applicationService
+    name: Profiles & Following
+    status: planned
+    description: >-
+      GET /profiles/:username (read, auth optional) and POST/DELETE
+      /profiles/:username/follow (write, auth required). The writes are
+      Follow User and Unfollow User, both audited.
+
+  - id: browse-articles
+    kind: applicationService
+    name: Browse Articles
+    status: planned
+    description: >-
+      GET /articles, GET /articles/feed (auth required), GET
+      /articles/:slug. Read-only; never rate-limited or audited.
+
+  - id: publish-articles
+    kind: applicationService
+    name: Publish Articles
+    status: planned
+    description: >-
+      POST/PUT/DELETE /articles/:slug. The three writes are Create Article,
+      Update Article, and Delete Article, all audited; Update Article
+      additionally triggers Article Revision Service.
+
+  - id: comments
+    kind: applicationService
+    name: Comments
+    status: planned
+    description: >-
+      GET /articles/:slug/comments (read, auth optional) and POST/DELETE
+      /articles/:slug/comments (write, auth required). The writes are Create
+      Comment and Delete Comment, both audited.
+
+  - id: favorites
+    kind: applicationService
+    name: Favorites
+    status: planned
+    description: POST/DELETE /articles/:slug/favorite. Favorite Article and Unfavorite Article, both audited.
+
+  - id: tags
+    kind: applicationService
+    name: Tags
+    status: planned
+    description: GET /tags. Read-only, derived from Articles Service; never rate-limited or audited.
+
+  - id: audit-log
+    kind: applicationService
+    name: Audit Log
+    status: planned
+    description: "GET /api/audit (D2). Read-only, auth required, returns only the caller's own records."
+
+  - id: article-revisions
+    kind: applicationService
+    name: Article Revisions
+    status: planned
+    description: "GET /api/articles/:slug/revisions (D3). Read-only, auth required, author-only."
+
+  # Sub-functions of the mixed read/write or individually-audited services
+  - id: get-current-user
+    kind: applicationFunction
+    name: Get Current User
+    status: planned
+
+  - id: update-current-user
+    kind: applicationFunction
+    name: Update Current User
+    status: planned
+    description: "PUT /user. Audited as update/user with resourceId = username."
+
+  - id: get-profile
+    kind: applicationFunction
+    name: Get Profile
+    status: planned
+
+  - id: follow-user
+    kind: applicationFunction
+    name: Follow User
+    status: planned
+    description: "POST /profiles/:username/follow. Audited as follow/profile with resourceId = username."
+
+  - id: unfollow-user
+    kind: applicationFunction
+    name: Unfollow User
+    status: planned
+    description: "DELETE /profiles/:username/follow. Audited as unfollow/profile with resourceId = username."
+
+  - id: create-article
+    kind: applicationFunction
+    name: Create Article
+    status: planned
+    description: "POST /articles. Audited as create/article with resourceId = slug."
+
+  - id: update-article
+    kind: applicationFunction
+    name: Update Article
+    status: planned
+    description: >-
+      PUT /articles/:slug. Audited as update/article with resourceId =
+      slug. Triggers Record Article Revision with the state being replaced,
+      before the update is applied.
+
+  - id: delete-article
+    kind: applicationFunction
+    name: Delete Article
+    status: planned
+    description: "DELETE /articles/:slug. Audited as delete/article with resourceId = slug. Also deletes the article's revisions."
+
+  - id: list-comments
+    kind: applicationFunction
+    name: List Comments
+    status: planned
+
+  - id: create-comment
+    kind: applicationFunction
+    name: Create Comment
+    status: planned
+    description: "POST /articles/:slug/comments. Audited as create/comment with resourceId = the new comment's id."
+
+  - id: delete-comment
+    kind: applicationFunction
+    name: Delete Comment
+    status: planned
+    description: "DELETE /articles/:slug/comments/:id. Audited as delete/comment with resourceId = the comment's id."
+
+  - id: favorite-article
+    kind: applicationFunction
+    name: Favorite Article
+    status: planned
+    description: "POST /articles/:slug/favorite. Audited as favorite/article with resourceId = slug."
+
+  - id: unfavorite-article
+    kind: applicationFunction
+    name: Unfavorite Article
+    status: planned
+    description: "DELETE /articles/:slug/favorite. Audited as unfavorite/article with resourceId = slug."
+
+relationships:
+  - id: manage-account-composed-of-get-current-user
+    kind: composition
+    from: manage-account
+    to: get-current-user
+
+  - id: manage-account-composed-of-update-current-user
+    kind: composition
+    from: manage-account
+    to: update-current-user
+
+  - id: profiles-composed-of-get-profile
+    kind: composition
+    from: profiles
+    to: get-profile
+
+  - id: profiles-composed-of-follow-user
+    kind: composition
+    from: profiles
+    to: follow-user
+
+  - id: profiles-composed-of-unfollow-user
+    kind: composition
+    from: profiles
+    to: unfollow-user
+
+  - id: publish-articles-composed-of-create-article
+    kind: composition
+    from: publish-articles
+    to: create-article
+
+  - id: publish-articles-composed-of-update-article
+    kind: composition
+    from: publish-articles
+    to: update-article
+
+  - id: publish-articles-composed-of-delete-article
+    kind: composition
+    from: publish-articles
+    to: delete-article
+
+  - id: comments-composed-of-list-comments
+    kind: composition
+    from: comments
+    to: list-comments
+
+  - id: comments-composed-of-create-comment
+    kind: composition
+    from: comments
+    to: create-comment
+
+  - id: comments-composed-of-delete-comment
+    kind: composition
+    from: comments
+    to: delete-comment
+
+  - id: favorites-composed-of-favorite-article
+    kind: composition
+    from: favorites
+    to: favorite-article
+
+  - id: favorites-composed-of-unfavorite-article
+    kind: composition
+    from: favorites
+    to: unfavorite-article
+
+  # Component performs top-level service
+  - id: identity-service-performs-register-and-authenticate
+    kind: assignment
+    from: components#identity-service
+    to: register-and-authenticate
+
+  - id: identity-service-performs-manage-account
+    kind: assignment
+    from: components#identity-service
+    to: manage-account
+
+  - id: profiles-service-performs-profiles
+    kind: assignment
+    from: components#profiles-service
+    to: profiles
+
+  - id: articles-service-performs-browse-articles
+    kind: assignment
+    from: components#articles-service
+    to: browse-articles
+
+  - id: articles-service-performs-publish-articles
+    kind: assignment
+    from: components#articles-service
+    to: publish-articles
+
+  - id: comments-service-performs-comments
+    kind: assignment
+    from: components#comments-service
+    to: comments
+
+  - id: favorites-service-performs-favorites
+    kind: assignment
+    from: components#favorites-service
+    to: favorites
+
+  - id: tags-service-performs-tags
+    kind: assignment
+    from: components#tags-service
+    to: tags
+
+  - id: audit-log-service-performs-audit-log
+    kind: assignment
+    from: components#audit-log-service
+    to: audit-log
+
+  - id: article-revision-service-performs-article-revisions
+    kind: assignment
+    from: components#article-revision-service
+    to: article-revisions
+
+  # Actor invokes top-level service (or the specific sub-function when a service mixes access levels)
+  - id: anonymous-visitor-invokes-register-and-authenticate
+    kind: assignment
+    from: actors#anonymous-visitor
+    to: register-and-authenticate
+
+  - id: anonymous-visitor-invokes-browse-articles
+    kind: assignment
+    from: actors#anonymous-visitor
+    to: browse-articles
+    description: List and get, not feed — feed requires auth.
+
+  - id: anonymous-visitor-invokes-get-profile
+    kind: assignment
+    from: actors#anonymous-visitor
+    to: get-profile
+
+  - id: anonymous-visitor-invokes-list-comments
+    kind: assignment
+    from: actors#anonymous-visitor
+    to: list-comments
+
+  - id: anonymous-visitor-invokes-tags
+    kind: assignment
+    from: actors#anonymous-visitor
+    to: tags
+
+  - id: registered-user-invokes-browse-articles
+    kind: assignment
+    from: actors#registered-user
+    to: browse-articles
+    description: Adds the feed to what an anonymous visitor can browse.
+
+  - id: registered-user-invokes-manage-account
+    kind: assignment
+    from: actors#registered-user
+    to: manage-account
+
+  - id: registered-user-invokes-profiles
+    kind: assignment
+    from: actors#registered-user
+    to: profiles
+
+  - id: registered-user-invokes-publish-articles
+    kind: assignment
+    from: actors#registered-user
+    to: publish-articles
+
+  - id: registered-user-invokes-comments
+    kind: assignment
+    from: actors#registered-user
+    to: comments
+
+  - id: registered-user-invokes-favorites
+    kind: assignment
+    from: actors#registered-user
+    to: favorites
+
+  - id: registered-user-invokes-audit-log
+    kind: assignment
+    from: actors#registered-user
+    to: audit-log
+
+  - id: registered-user-invokes-article-revisions
+    kind: assignment
+    from: actors#registered-user
+    to: article-revisions
+    references:
+      - id: author-only-scope
+        ref: motivation#con-revisions-author-only
+
+  # Which actor(s) each top-level service is made available to
+  - id: register-and-authenticate-serves-anonymous-visitor
+    kind: serving
+    from: register-and-authenticate
+    to: actors#anonymous-visitor
+
+  - id: browse-articles-serves-anonymous-visitor
+    kind: serving
+    from: browse-articles
+    to: actors#anonymous-visitor
+    description: List and get, not feed — feed requires auth.
+
+  - id: browse-articles-serves-registered-user
+    kind: serving
+    from: browse-articles
+    to: actors#registered-user
+
+  - id: manage-account-serves-registered-user
+    kind: serving
+    from: manage-account
+    to: actors#registered-user
+
+  - id: profiles-serves-anonymous-visitor
+    kind: serving
+    from: profiles
+    to: actors#anonymous-visitor
+    description: Get profile only — follow/unfollow require auth.
+
+  - id: profiles-serves-registered-user
+    kind: serving
+    from: profiles
+    to: actors#registered-user
+
+  - id: publish-articles-serves-registered-user
+    kind: serving
+    from: publish-articles
+    to: actors#registered-user
+
+  - id: comments-serves-anonymous-visitor
+    kind: serving
+    from: comments
+    to: actors#anonymous-visitor
+    description: List only — create/delete require auth.
+
+  - id: comments-serves-registered-user
+    kind: serving
+    from: comments
+    to: actors#registered-user
+
+  - id: favorites-serves-registered-user
+    kind: serving
+    from: favorites
+    to: actors#registered-user
+
+  - id: tags-serves-anonymous-visitor
+    kind: serving
+    from: tags
+    to: actors#anonymous-visitor
+
+  - id: tags-serves-registered-user
+    kind: serving
+    from: tags
+    to: actors#registered-user
+
+  - id: audit-log-serves-registered-user
+    kind: serving
+    from: audit-log
+    to: actors#registered-user
+
+  - id: article-revisions-serves-registered-user
+    kind: serving
+    from: article-revisions
+    to: actors#registered-user
+    description: Author-only in practice — see con-revisions-author-only.
+    references:
+      - id: author-only-scope
+        ref: motivation#con-revisions-author-only

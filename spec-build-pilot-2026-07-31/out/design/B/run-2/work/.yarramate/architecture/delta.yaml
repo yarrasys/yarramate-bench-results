@@ -1,0 +1,297 @@
+format: yarramate/v1
+id: delta
+profile: yarramate/core@0.1
+concepts:
+  # --- D1: Rate limiting ---
+  - id: rate-limiter
+    kind: applicationComponent
+    name: RateLimiterMiddleware
+    status: planned
+    presentIn: [states#target]
+    description: >-
+      Cross-cutting gate that HttpApi's route-and-dispatch invokes
+      before dispatching a mutating request from an authenticated
+      Member, independent of which domain component ultimately handles
+      it. Realizes r-rate-limit.
+  - id: rate-limit-window-data
+    kind: dataObject
+    name: RateLimitWindowData
+    status: planned
+    presentIn: [states#target]
+    owner: rate-limiter
+    description: >-
+      Per-authenticated-Member rolling count of mutating requests in
+      the current 60-second window.
+  - id: enforce-rate-limit
+    kind: applicationService
+    name: Enforce mutation rate limit
+    status: planned
+    presentIn: [states#target]
+    owner: rate-limiter
+    description: >-
+      Evaluates the calling Member's rolling 60-second mutation count
+      before HttpApi dispatches a mutating request; rejects the
+      request with HTTP 429 and the standard error envelope once the
+      count would exceed the threshold. Never invoked for GET requests
+      or for unauthenticated register/login.
+    constraints:
+      - id: threshold
+        ref: motivation#c-rate-limit-threshold
+
+  # --- D2: Audit log ---
+  - id: audit-log
+    kind: applicationComponent
+    name: AuditLogComponent
+    status: planned
+    presentIn: [states#target]
+    description: >-
+      Cross-cutting recorder that HttpApi's route-and-dispatch invokes
+      after a mutating request succeeds, independent of which domain
+      component handled it. Also serves the caller-scoped GET
+      /api/audit read. Realizes r-audit-log.
+  - id: audit-record-data
+    kind: dataObject
+    name: AuditRecordData
+    status: planned
+    presentIn: [states#target]
+    owner: audit-log
+    description: >-
+      One row per successful mutating request: actor, action,
+      resourceType, resourceId, timestamp.
+  - id: record-mutation
+    kind: applicationService
+    name: Record mutation
+    status: planned
+    presentIn: [states#target]
+    owner: audit-log
+    description: >-
+      Appends one audit record after HttpApi's dispatched operation
+      completes successfully, using the fixed action/resourceType/
+      resourceId table from SPEC-DELTA.md D2. Never invoked on failure
+      or for unauthenticated requests, since there is no actor to
+      attribute.
+  - id: list-own-audit-records
+    kind: applicationService
+    name: List own audit records
+    status: planned
+    presentIn: [states#target]
+    owner: audit-log
+    description: >-
+      Returns only the caller's own audit records, newest first,
+      paginated by limit/offset (default 20/0). Maps to GET /api/audit;
+      requires authentication.
+    constraints:
+      - id: pagination
+        ref: motivation#c-audit-pagination
+      - id: scope
+        ref: motivation#c-audit-scope
+
+  # --- D3: Revision history ---
+  - id: revision-history
+    kind: applicationComponent
+    name: RevisionHistoryComponent
+    status: planned
+    presentIn: [states#target]
+    description: >-
+      Captures the article state that ArticlesComponent's update
+      operation is about to replace, and serves the author-only GET
+      /api/articles/{slug}/revisions read. Revisions are deleted when
+      ArticlesComponent deletes the article. Realizes r-revision-history.
+  - id: article-revision-data
+    kind: dataObject
+    name: ArticleRevisionData
+    status: planned
+    presentIn: [states#target]
+    owner: revision-history
+    description: >-
+      One row per replaced article state: title, description, body,
+      revisedAt, and the article it belongs to.
+  - id: capture-replaced-revision
+    kind: applicationService
+    name: Capture replaced revision
+    status: planned
+    presentIn: [states#target]
+    owner: revision-history
+    description: >-
+      Snapshots the article's pre-update title, description, and body
+      as a new revision immediately before ArticlesComponent applies an
+      update. An article updated twice has two revisions.
+  - id: delete-revisions-for-article
+    kind: applicationService
+    name: Delete revisions for article
+    status: planned
+    presentIn: [states#target]
+    owner: revision-history
+    description: >-
+      Removes every revision belonging to an article when
+      ArticlesComponent deletes that article.
+  - id: list-article-revisions
+    kind: applicationService
+    name: List article revisions
+    status: planned
+    presentIn: [states#target]
+    owner: revision-history
+    description: >-
+      Returns an article's revisions, newest first (revisions[0] is
+      the most recently replaced state). Requires authentication and is
+      restricted to the article's Author; any other caller receives
+      403. An article never updated has revisionCount 0 and an empty
+      list. Maps to GET /api/articles/{slug}/revisions.
+    constraints:
+      - id: scope
+        ref: motivation#c-revision-scope
+
+relationships:
+  # --- Assignment: component performs its services ---
+  - id: rate-limiter-performs-enforce
+    kind: assignment
+    from: rate-limiter
+    to: enforce-rate-limit
+    presentIn: [states#target]
+  - id: audit-log-performs-record
+    kind: assignment
+    from: audit-log
+    to: record-mutation
+    presentIn: [states#target]
+  - id: audit-log-performs-list
+    kind: assignment
+    from: audit-log
+    to: list-own-audit-records
+    presentIn: [states#target]
+  - id: revision-history-performs-capture
+    kind: assignment
+    from: revision-history
+    to: capture-replaced-revision
+    presentIn: [states#target]
+  - id: revision-history-performs-delete
+    kind: assignment
+    from: revision-history
+    to: delete-revisions-for-article
+    presentIn: [states#target]
+  - id: revision-history-performs-list
+    kind: assignment
+    from: revision-history
+    to: list-article-revisions
+    presentIn: [states#target]
+
+  # --- Access ---
+  - id: rate-limiter-accesses-window-data
+    kind: access
+    from: rate-limiter
+    to: rate-limit-window-data
+    mode: read-write
+    presentIn: [states#target]
+  - id: audit-log-accesses-record-data
+    kind: access
+    from: audit-log
+    to: audit-record-data
+    mode: read-write
+    presentIn: [states#target]
+  - id: revision-history-accesses-revision-data
+    kind: access
+    from: revision-history
+    to: article-revision-data
+    mode: read-write
+    presentIn: [states#target]
+  - id: revision-history-accesses-article-data
+    kind: access
+    from: revision-history
+    to: platform#article-data
+    mode: read
+    presentIn: [states#target]
+    description: >-
+      Resolves the article's author to authorize revision access and
+      to snapshot the title, description, and body being replaced.
+
+  # --- Realization: components satisfy the delta requirements ---
+  - id: rate-limiter-realizes-requirement
+    kind: realization
+    from: rate-limiter
+    to: motivation#r-rate-limit
+    presentIn: [states#target]
+  - id: audit-log-realizes-requirement
+    kind: realization
+    from: audit-log
+    to: motivation#r-audit-log
+    presentIn: [states#target]
+  - id: revision-history-realizes-requirement
+    kind: realization
+    from: revision-history
+    to: motivation#r-revision-history
+    presentIn: [states#target]
+
+  # --- Serving: service consumers ---
+  - id: enforce-rate-limit-serves-dispatch
+    kind: serving
+    from: enforce-rate-limit
+    to: platform#route-and-dispatch
+    presentIn: [states#target]
+  - id: record-mutation-serves-dispatch
+    kind: serving
+    from: record-mutation
+    to: platform#route-and-dispatch
+    presentIn: [states#target]
+  - id: list-own-audit-records-serves-member
+    kind: serving
+    from: list-own-audit-records
+    to: actors#member
+    presentIn: [states#target]
+  - id: capture-replaced-revision-serves-update
+    kind: serving
+    from: capture-replaced-revision
+    to: platform#update-article
+    presentIn: [states#target]
+  - id: delete-revisions-serves-delete
+    kind: serving
+    from: delete-revisions-for-article
+    to: platform#delete-article
+    presentIn: [states#target]
+  - id: list-article-revisions-serves-author
+    kind: serving
+    from: list-article-revisions
+    to: actors#author
+    presentIn: [states#target]
+
+  # --- Triggering: HttpApi's pipeline attaches the cross-cutting steps ---
+  - id: dispatch-triggers-enforce-rate-limit
+    kind: triggering
+    from: platform#route-and-dispatch
+    to: enforce-rate-limit
+    presentIn: [states#target]
+    description: >-
+      Only for a mutating request (POST, PUT, DELETE) from an
+      authenticated Member; unauthenticated mutations (register, login)
+      and all GET requests skip this step.
+  - id: dispatch-triggers-record-mutation
+    kind: triggering
+    from: platform#route-and-dispatch
+    to: record-mutation
+    presentIn: [states#target]
+    description: >-
+      Only after the dispatched domain operation succeeds; skipped on
+      any failure and for unauthenticated requests.
+
+  # --- Triggering: ArticlesComponent's write path attaches revision capture ---
+  - id: update-article-triggers-capture
+    kind: triggering
+    from: platform#update-article
+    to: capture-replaced-revision
+    presentIn: [states#target]
+    description: Runs before the update is applied, snapshotting the state being replaced.
+  - id: delete-article-triggers-cleanup
+    kind: triggering
+    from: platform#delete-article
+    to: delete-revisions-for-article
+    presentIn: [states#target]
+
+  # --- Actor assignments ---
+  - id: member-lists-own-audit
+    kind: assignment
+    from: actors#member
+    to: list-own-audit-records
+    presentIn: [states#target]
+  - id: author-lists-revisions
+    kind: assignment
+    from: actors#author
+    to: list-article-revisions
+    presentIn: [states#target]

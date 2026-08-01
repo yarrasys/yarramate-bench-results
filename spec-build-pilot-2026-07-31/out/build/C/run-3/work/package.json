@@ -1,0 +1,10 @@
+{
+  "name": "conduit-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Conduit (RealWorld) API backend with SPEC-DELTA rate limiting, audit log, and article revisions.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  }
+}

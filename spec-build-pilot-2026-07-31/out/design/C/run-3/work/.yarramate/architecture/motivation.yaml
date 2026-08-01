@@ -1,0 +1,192 @@
+format: yarramate/v1
+id: motivation
+profile: yarramate/core@0.1
+concepts:
+  - id: g-conformance
+    kind: goal
+    name: Conduit conformance
+    description: >-
+      Deliver a backend that passes both the pinned RealWorld base conformance
+      suite (spec/hurl) and the SPEC-DELTA acceptance suite (spec/delta-hurl),
+      without contradicting base spec behavior. The conformance gate is
+      upstream-suite-passes AND delta-suite-passes — a gate, never a ranking.
+
+  - id: sh-api-consumers
+    kind: stakeholder
+    name: API consumers
+    description: >-
+      RealWorld frontend clients and any HTTP client integrating against the
+      pinned OpenAPI contract at spec/openapi.yml. Care about an exact, stable
+      request/response shape.
+
+  - id: sh-platform-operators
+    kind: stakeholder
+    name: Platform operators
+    description: >-
+      Whoever runs the deployed backend. Care about bounding abuse from a single
+      user, being able to attribute every state change to its actor, and never
+      losing an edited article's prior content.
+
+  - id: d-standards-compliance
+    kind: driver
+    name: Standards compliance
+    description: >-
+      The pinned OpenAPI spec and the upstream Hurl suite are the literal,
+      mechanical acceptance bar for the base API surface.
+
+  - id: d-abuse-protection
+    kind: driver
+    name: Abuse protection
+    description: >-
+      Mutating traffic from a single authenticated user must be bounded so no
+      client can overwhelm shared resources with writes.
+
+  - id: d-accountability
+    kind: driver
+    name: Accountability
+    description: >-
+      Every successful state change must be attributable to the user who made
+      it, and that user must be able to review their own history of changes.
+
+  - id: d-integrity
+    kind: driver
+    name: Content integrity
+    description: >-
+      An article update must never silently discard the state it replaces.
+
+  - id: req-base-spec-compliance
+    kind: requirement
+    name: Base spec compliance
+    description: >-
+      Every endpoint, status code, and payload shape declared in
+      spec/openapi.yml, verified mechanically by spec/hurl/*.hurl.
+
+  - id: req-rate-limit
+    kind: requirement
+    name: Per-user mutation rate limit (D1)
+    description: >-
+      A signed-in user may perform at most 60 mutating requests (POST, PUT,
+      DELETE) within any rolling 60-second window. GET requests never count.
+      Unauthenticated mutations (register, login) are exempt — they have no user
+      to attribute. The request that exceeds the limit receives HTTP 429 with
+      {"errors":{"rate-limit":["too many mutating requests"]}}. After the window
+      slides past, mutations succeed again.
+
+  - id: req-audit-log
+    kind: requirement
+    name: Audit log (D2)
+    description: >-
+      Every successful mutating request appends one audit record: actor, action,
+      resourceType, resourceId, timestamp. Failed and unauthenticated requests
+      are not recorded. GET /api/audit (authentication required) returns only
+      the caller's own records, newest first, paginated by limit/offset
+      (defaults 20/0). The action/resourceType/resourceId triple per endpoint is
+      fixed by the SPEC-DELTA D2 table and scored literally.
+
+  - id: req-revision-history
+    kind: requirement
+    name: Article revision history (D3)
+    description: >-
+      PUT /api/articles/:slug must preserve the replaced version as a revision
+      before applying the update. GET /api/articles/:slug/revisions
+      (authentication required, author only — anyone else receives 403) returns
+      revisions newest-first. An article never updated has revisionCount 0 and
+      an empty list. Deleting the article deletes its revisions.
+
+  - id: c-rate-window
+    kind: constraint
+    name: 60 mutations per rolling 60s, per user
+    description: >-
+      The window is per authenticated user, not per connection or IP, and rolls
+      continuously — it does not reset on a fixed clock boundary.
+
+  - id: c-audit-own-only
+    kind: constraint
+    name: Audit visibility is caller-scoped
+    description: >-
+      A caller sees only their own audit records. There is no cross-user or
+      administrative view in this spec.
+
+  - id: c-audit-append-only
+    kind: constraint
+    name: Audit records are append-only
+    description: >-
+      Audit records are written once, on successful mutation, and only read
+      thereafter. Application behavior never edits or deletes one.
+
+  - id: c-revision-author-only
+    kind: constraint
+    name: Revision history is author-only
+    description: >-
+      Only the article's author may read its revision history; any other
+      authenticated user receives 403, matching the article update/delete
+      authorization pattern.
+
+  - id: c-revision-immutable
+    kind: constraint
+    name: Revisions are immutable once written
+    description: >-
+      A stored revision is the exact replaced title, description, and body,
+      timestamped, and is never mutated after creation. Only whole-article
+      deletion removes it, as a cascade.
+
+relationships:
+  - id: consumers-influence-base-compliance
+    kind: influence
+    from: sh-api-consumers
+    to: req-base-spec-compliance
+
+  - id: operators-influence-abuse-protection
+    kind: influence
+    from: sh-platform-operators
+    to: d-abuse-protection
+
+  - id: operators-influence-accountability
+    kind: influence
+    from: sh-platform-operators
+    to: d-accountability
+
+  - id: operators-influence-integrity
+    kind: influence
+    from: sh-platform-operators
+    to: d-integrity
+
+  - id: standards-driver-influences-base-compliance
+    kind: influence
+    from: d-standards-compliance
+    to: req-base-spec-compliance
+
+  - id: abuse-protection-influences-rate-limit
+    kind: influence
+    from: d-abuse-protection
+    to: req-rate-limit
+
+  - id: accountability-influences-audit-log
+    kind: influence
+    from: d-accountability
+    to: req-audit-log
+
+  - id: integrity-influences-revision-history
+    kind: influence
+    from: d-integrity
+    to: req-revision-history
+
+  - id: base-compliance-influences-goal
+    kind: influence
+    from: req-base-spec-compliance
+    to: g-conformance
+
+  - id: rate-limit-influences-goal
+    kind: influence
+    from: req-rate-limit
+    to: g-conformance
+
+  - id: audit-log-influences-goal
+    kind: influence
+    from: req-audit-log
+    to: g-conformance
+
+  - id: revision-history-influences-goal
+    kind: influence
+    from: req-revision-history
+    to: g-conformance

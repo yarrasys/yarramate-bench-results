@@ -1,0 +1,202 @@
+format: yarramate/v1
+id: motivation
+profile: yarramate/core@0.1
+concepts:
+  - id: release-gate
+    kind: stakeholder
+    name: Release gate
+    description: >-
+      The automated conformance gate that accepts or rejects a build: it runs
+      the upstream RealWorld Hurl suite and the delta Hurl suite and treats
+      both as a pass/fail gate, never a ranking.
+
+  - id: standard-conformance-driver
+    kind: driver
+    name: Standard surface must be exactly as specified
+    description: >-
+      Hundreds of public Conduit implementations already exist, so the
+      standard API surface is where recall is most likely to substitute for
+      reading the spec. It must work exactly as spec/openapi.yml and
+      spec/hurl/*.hurl describe, unmodified.
+
+  - id: delta-conformance-driver
+    kind: driver
+    name: Delta requirements cannot be satisfied from recall
+    description: >-
+      Rate limiting, the audit log, and article revisions did not exist when
+      public Conduit implementations were written, so no recalled codebase
+      provides them. They must be designed for deliberately from
+      spec/SPEC-DELTA.md.
+
+  - id: api-conformance-goal
+    kind: goal
+    name: Full standard API conformance
+    description: >-
+      Every operation in spec/openapi.yml responds exactly as specified and
+      passes spec/hurl/*.hurl unmodified.
+
+  - id: mutation-safety-goal
+    kind: goal
+    name: Bounded mutation rate per user
+    description: No signed-in user can overwhelm the system with unbounded write traffic.
+
+  - id: accountability-goal
+    kind: goal
+    name: Traceable mutation history
+    description: Every successful mutation by a user is attributable and queryable after the fact.
+
+  - id: content-recoverability-goal
+    kind: goal
+    name: Recoverable article history
+    description: An article's prior published state is never silently lost to an edit.
+
+  - id: req-standard-api-surface
+    kind: requirement
+    name: Implement the pinned OpenAPI surface
+    description: >-
+      Implement every path, method, request/response schema, and status code
+      in spec/openapi.yml, and pass spec/hurl/*.hurl unmodified.
+
+  - id: req-rate-limit
+    kind: requirement
+    name: "D1 — per-user mutation rate limit"
+    description: >-
+      Reject the 61st+ mutating (POST/PUT/DELETE) request from the same
+      authenticated user inside any rolling 60-second window with HTTP 429
+      and the standard error envelope
+      {"errors":{"rate-limit":["too many mutating requests"]}}. GET requests
+      and unauthenticated mutations (register, login) never count toward or
+      trip the limit.
+
+  - id: req-audit-log
+    kind: requirement
+    name: "D2 — audit log"
+    description: >-
+      Append one audit record (actor, action, resourceType, resourceId,
+      timestamp) for every successful mutating request listed in
+      SPEC-DELTA.md's D2 table, and only those. Expose GET /api/audit (auth
+      required) returning the caller's own records newest-first, paginated by
+      limit/offset (defaults 20/0).
+
+  - id: req-revision-history
+    kind: requirement
+    name: "D3 — article revision history"
+    description: >-
+      PUT /api/articles/:slug preserves the replaced title/description/body
+      as a revision before applying the update. Expose GET
+      /api/articles/:slug/revisions (auth required, author-only, else 403)
+      returning revisions newest-first with revisionCount; an unedited
+      article returns an empty list and revisionCount 0; deleting the article
+      deletes its revisions.
+
+  - id: con-standard-suite-untouched
+    kind: constraint
+    name: Standard suite passes unmodified
+    description: >-
+      spec/hurl/*.hurl must pass without modification; the delta must not
+      change any standard response shape, status code, or field.
+
+  - id: con-error-envelope
+    kind: constraint
+    name: One error envelope everywhere
+    description: >-
+      Every error response, including 429, uses the GenericErrorModel
+      envelope: {"errors":{"<key>":["<message>", ...]}}.
+
+  - id: con-rate-limit-scope
+    kind: constraint
+    name: Rate limit is per authenticated user only
+    description: >-
+      The rate-limit window is keyed per authenticated user, not per
+      connection or IP, and only counts POST/PUT/DELETE from an authenticated
+      user.
+
+  - id: con-audit-own-records-only
+    kind: constraint
+    name: Audit log is caller-scoped
+    description: >-
+      GET /api/audit returns only the calling user's own records; it never
+      exposes another user's audit trail.
+
+  - id: con-revisions-author-only
+    kind: constraint
+    name: Revisions are author-only
+    description: >-
+      GET /api/articles/:slug/revisions returns 403 for any authenticated
+      caller who is not the article's author, and 401 when unauthenticated.
+
+relationships:
+  - id: release-gate-drives-standard-conformance
+    kind: influence
+    from: release-gate
+    to: standard-conformance-driver
+
+  - id: release-gate-drives-delta-conformance
+    kind: influence
+    from: release-gate
+    to: delta-conformance-driver
+
+  - id: standard-driver-influences-api-conformance-goal
+    kind: influence
+    from: standard-conformance-driver
+    to: api-conformance-goal
+
+  - id: delta-driver-influences-mutation-safety-goal
+    kind: influence
+    from: delta-conformance-driver
+    to: mutation-safety-goal
+
+  - id: delta-driver-influences-accountability-goal
+    kind: influence
+    from: delta-conformance-driver
+    to: accountability-goal
+
+  - id: delta-driver-influences-content-recoverability-goal
+    kind: influence
+    from: delta-conformance-driver
+    to: content-recoverability-goal
+
+  - id: standard-api-surface-realizes-api-conformance-goal
+    kind: realization
+    from: req-standard-api-surface
+    to: api-conformance-goal
+
+  - id: rate-limit-realizes-mutation-safety-goal
+    kind: realization
+    from: req-rate-limit
+    to: mutation-safety-goal
+
+  - id: audit-log-realizes-accountability-goal
+    kind: realization
+    from: req-audit-log
+    to: accountability-goal
+
+  - id: revision-history-realizes-content-recoverability-goal
+    kind: realization
+    from: req-revision-history
+    to: content-recoverability-goal
+
+  - id: standard-suite-untouched-influences-standard-api-surface
+    kind: influence
+    from: con-standard-suite-untouched
+    to: req-standard-api-surface
+
+  - id: error-envelope-influences-standard-api-surface
+    kind: influence
+    from: con-error-envelope
+    to: req-standard-api-surface
+
+  - id: rate-limit-scope-influences-rate-limit-requirement
+    kind: influence
+    from: con-rate-limit-scope
+    to: req-rate-limit
+
+  - id: audit-own-records-influences-audit-log-requirement
+    kind: influence
+    from: con-audit-own-records-only
+    to: req-audit-log
+
+  - id: revisions-author-only-influences-revision-requirement
+    kind: influence
+    from: con-revisions-author-only
+    to: req-revision-history

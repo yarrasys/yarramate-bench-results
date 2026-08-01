@@ -1,0 +1,776 @@
+format: yarramate/v1
+id: platform
+profile: yarramate/core@0.1
+concepts:
+  # --- Components ---
+  - id: http-api
+    kind: applicationComponent
+    name: HttpApi
+    status: planned
+    presentIn: [states#target]
+    description: >-
+      The single HTTP ingress for every Conduit endpoint. Parses each
+      request, resolves the caller's identity through IdentityComponent
+      when a bearer token is present, and dispatches to the owning
+      domain component. Hosts the mutating-request pipeline: this is
+      where RateLimiterMiddleware and AuditLogComponent (see delta.yaml)
+      attach, independent of which domain component ultimately handles
+      the request.
+  - id: identity
+    kind: applicationComponent
+    name: IdentityComponent
+    status: planned
+    presentIn: [states#target]
+    description: >-
+      Owns registered-user accounts and credentials. Issues and
+      verifies the bearer JWT that identifies every authenticated
+      request. The JWT is a stateless credential; IdentityComponent
+      keeps no server-side session store.
+  - id: profile
+    kind: applicationComponent
+    name: ProfileComponent
+    status: planned
+    presentIn: [states#target]
+    description: >-
+      Owns follow relationships between members and renders the public
+      Profile view (username, bio, image, following) embedded wherever
+      an author is shown.
+  - id: articles
+    kind: applicationComponent
+    name: ArticlesComponent
+    status: planned
+    presentIn: [states#target]
+    description: >-
+      Owns article content. Provides authoring, listing, feed, and
+      tag-listing behavior. Tags are derived from the tagList values
+      already stored on articles; there is no separate tag store or
+      TagsComponent.
+  - id: comments
+    kind: applicationComponent
+    name: CommentsComponent
+    status: planned
+    presentIn: [states#target]
+    description: Owns comments attached to articles.
+  - id: favorites
+    kind: applicationComponent
+    name: FavoritesComponent
+    status: planned
+    presentIn: [states#target]
+    description: >-
+      Owns which members have favorited which articles, and is the
+      source of the favorited and favoritesCount fields on Article
+      responses.
+
+  # --- Data ---
+  - id: user-account-data
+    kind: dataObject
+    name: UserAccountData
+    status: planned
+    presentIn: [states#target]
+    owner: identity
+    description: >-
+      Username, email, password hash, bio, and image per registered
+      user.
+  - id: follow-data
+    kind: dataObject
+    name: FollowData
+    status: planned
+    presentIn: [states#target]
+    owner: profile
+    description: Follower-to-followee pairs recording who follows whom.
+  - id: article-data
+    kind: dataObject
+    name: ArticleData
+    status: planned
+    presentIn: [states#target]
+    owner: articles
+    description: >-
+      Slug, title, description, body, tagList, author reference, and
+      timestamps per article.
+  - id: comment-data
+    kind: dataObject
+    name: CommentData
+    status: planned
+    presentIn: [states#target]
+    owner: comments
+    description: >-
+      Id, body, author reference, article reference, and timestamps per
+      comment.
+  - id: favorite-data
+    kind: dataObject
+    name: FavoriteData
+    status: planned
+    presentIn: [states#target]
+    owner: favorites
+    description: Member-to-article pairs recording who favorited which article.
+
+  # --- Behaviors: HttpApi ---
+  - id: route-and-dispatch
+    kind: applicationProcess
+    name: Route and dispatch request
+    status: planned
+    presentIn: [states#target]
+    owner: http-api
+    description: >-
+      Parses an incoming HTTP request, resolves identity via
+      authenticate-caller when a bearer token is present, and triggers
+      the domain service that owns the operation.
+
+  # --- Behaviors: Identity ---
+  - id: register-user
+    kind: applicationService
+    name: Register user
+    status: planned
+    presentIn: [states#target]
+    owner: identity
+    description: Creates a new account and returns it with an issued token. Maps to POST /users (CreateUser).
+  - id: login
+    kind: applicationService
+    name: Login
+    status: planned
+    presentIn: [states#target]
+    owner: identity
+    description: >-
+      Authenticates email and password and returns the user with an
+      issued token. Maps to POST /users/login (Login).
+  - id: get-current-user
+    kind: applicationService
+    name: Get current user
+    status: planned
+    presentIn: [states#target]
+    owner: identity
+    description: Maps to GET /user (GetCurrentUser).
+  - id: update-current-user
+    kind: applicationService
+    name: Update current user
+    status: planned
+    presentIn: [states#target]
+    owner: identity
+    description: Maps to PUT /user (UpdateCurrentUser).
+  - id: authenticate-caller
+    kind: applicationService
+    name: Authenticate caller
+    status: planned
+    presentIn: [states#target]
+    owner: identity
+    description: >-
+      Verifies a stateless bearer JWT from the Authorization header and
+      resolves the calling Member. Invoked by HttpApi's
+      route-and-dispatch for every request that carries a token;
+      requests without a token proceed as Guest where the operation
+      allows it.
+
+  # --- Behaviors: Profile ---
+  - id: get-profile
+    kind: applicationService
+    name: Get profile
+    status: planned
+    presentIn: [states#target]
+    owner: profile
+    description: Maps to GET /profiles/{username} (GetProfileByUsername).
+  - id: follow-user
+    kind: applicationService
+    name: Follow user
+    status: planned
+    presentIn: [states#target]
+    owner: profile
+    description: Maps to POST /profiles/{username}/follow (FollowUserByUsername).
+  - id: unfollow-user
+    kind: applicationService
+    name: Unfollow user
+    status: planned
+    presentIn: [states#target]
+    owner: profile
+    description: Maps to DELETE /profiles/{username}/follow (UnfollowUserByUsername).
+
+  # --- Behaviors: Articles ---
+  - id: list-articles
+    kind: applicationService
+    name: List articles
+    status: planned
+    presentIn: [states#target]
+    owner: articles
+    description: Maps to GET /articles (GetArticles).
+  - id: get-feed
+    kind: applicationService
+    name: Get feed
+    status: planned
+    presentIn: [states#target]
+    owner: articles
+    description: Maps to GET /articles/feed (GetArticlesFeed).
+  - id: create-article
+    kind: applicationService
+    name: Create article
+    status: planned
+    presentIn: [states#target]
+    owner: articles
+    description: Maps to POST /articles (CreateArticle).
+  - id: get-article
+    kind: applicationService
+    name: Get article
+    status: planned
+    presentIn: [states#target]
+    owner: articles
+    description: Maps to GET /articles/{slug} (GetArticle).
+  - id: update-article
+    kind: applicationService
+    name: Update article
+    status: planned
+    presentIn: [states#target]
+    owner: articles
+    description: >-
+      Maps to PUT /articles/{slug} (UpdateArticle). Restricted to the
+      article's Author; any other Member receives 403. Triggers
+      RevisionHistoryComponent's capture-replaced-revision before the
+      new state is applied (see delta.yaml).
+  - id: delete-article
+    kind: applicationService
+    name: Delete article
+    status: planned
+    presentIn: [states#target]
+    owner: articles
+    description: >-
+      Maps to DELETE /articles/{slug} (DeleteArticle). Restricted to
+      the article's Author; any other Member receives 403. Triggers
+      RevisionHistoryComponent's delete-revisions-for-article (see
+      delta.yaml).
+  - id: list-tags
+    kind: applicationService
+    name: List tags
+    status: planned
+    presentIn: [states#target]
+    owner: articles
+    description: Maps to GET /tags (GetTags).
+
+  # --- Behaviors: Comments ---
+  - id: list-comments
+    kind: applicationService
+    name: List comments
+    status: planned
+    presentIn: [states#target]
+    owner: comments
+    description: Maps to GET /articles/{slug}/comments (GetArticleComments).
+  - id: create-comment
+    kind: applicationService
+    name: Create comment
+    status: planned
+    presentIn: [states#target]
+    owner: comments
+    description: Maps to POST /articles/{slug}/comments (CreateArticleComment).
+  - id: delete-comment
+    kind: applicationService
+    name: Delete comment
+    status: planned
+    presentIn: [states#target]
+    owner: comments
+    description: >-
+      Maps to DELETE /articles/{slug}/comments/{id}
+      (DeleteArticleComment). Restricted to the comment's Author; any
+      other Member receives 403.
+
+  # --- Behaviors: Favorites ---
+  - id: favorite-article
+    kind: applicationService
+    name: Favorite article
+    status: planned
+    presentIn: [states#target]
+    owner: favorites
+    description: Maps to POST /articles/{slug}/favorite (CreateArticleFavorite).
+  - id: unfavorite-article
+    kind: applicationService
+    name: Unfavorite article
+    status: planned
+    presentIn: [states#target]
+    owner: favorites
+    description: Maps to DELETE /articles/{slug}/favorite (DeleteArticleFavorite).
+
+relationships:
+  # --- Assignment: component performs its services ---
+  - id: http-api-performs-dispatch
+    kind: assignment
+    from: http-api
+    to: route-and-dispatch
+    presentIn: [states#target]
+  - id: identity-performs-register
+    kind: assignment
+    from: identity
+    to: register-user
+    presentIn: [states#target]
+  - id: identity-performs-login
+    kind: assignment
+    from: identity
+    to: login
+    presentIn: [states#target]
+  - id: identity-performs-get-current-user
+    kind: assignment
+    from: identity
+    to: get-current-user
+    presentIn: [states#target]
+  - id: identity-performs-update-current-user
+    kind: assignment
+    from: identity
+    to: update-current-user
+    presentIn: [states#target]
+  - id: identity-performs-authenticate-caller
+    kind: assignment
+    from: identity
+    to: authenticate-caller
+    presentIn: [states#target]
+  - id: profile-performs-get-profile
+    kind: assignment
+    from: profile
+    to: get-profile
+    presentIn: [states#target]
+  - id: profile-performs-follow
+    kind: assignment
+    from: profile
+    to: follow-user
+    presentIn: [states#target]
+  - id: profile-performs-unfollow
+    kind: assignment
+    from: profile
+    to: unfollow-user
+    presentIn: [states#target]
+  - id: articles-performs-list
+    kind: assignment
+    from: articles
+    to: list-articles
+    presentIn: [states#target]
+  - id: articles-performs-feed
+    kind: assignment
+    from: articles
+    to: get-feed
+    presentIn: [states#target]
+  - id: articles-performs-create
+    kind: assignment
+    from: articles
+    to: create-article
+    presentIn: [states#target]
+  - id: articles-performs-get
+    kind: assignment
+    from: articles
+    to: get-article
+    presentIn: [states#target]
+  - id: articles-performs-update
+    kind: assignment
+    from: articles
+    to: update-article
+    presentIn: [states#target]
+  - id: articles-performs-delete
+    kind: assignment
+    from: articles
+    to: delete-article
+    presentIn: [states#target]
+  - id: articles-performs-list-tags
+    kind: assignment
+    from: articles
+    to: list-tags
+    presentIn: [states#target]
+  - id: comments-performs-list
+    kind: assignment
+    from: comments
+    to: list-comments
+    presentIn: [states#target]
+  - id: comments-performs-create
+    kind: assignment
+    from: comments
+    to: create-comment
+    presentIn: [states#target]
+  - id: comments-performs-delete
+    kind: assignment
+    from: comments
+    to: delete-comment
+    presentIn: [states#target]
+  - id: favorites-performs-favorite
+    kind: assignment
+    from: favorites
+    to: favorite-article
+    presentIn: [states#target]
+  - id: favorites-performs-unfavorite
+    kind: assignment
+    from: favorites
+    to: unfavorite-article
+    presentIn: [states#target]
+
+  # --- Access: component to owned/read data ---
+  - id: identity-accesses-user-account-data
+    kind: access
+    from: identity
+    to: user-account-data
+    mode: read-write
+    presentIn: [states#target]
+  - id: profile-accesses-follow-data
+    kind: access
+    from: profile
+    to: follow-data
+    mode: read-write
+    presentIn: [states#target]
+  - id: profile-accesses-user-account-data
+    kind: access
+    from: profile
+    to: user-account-data
+    mode: read
+    presentIn: [states#target]
+    description: >-
+      Renders username, bio, and image from the account record without
+      maintaining a copy.
+  - id: articles-accesses-article-data
+    kind: access
+    from: articles
+    to: article-data
+    mode: read-write
+    presentIn: [states#target]
+  - id: articles-accesses-favorite-data
+    kind: access
+    from: articles
+    to: favorite-data
+    mode: read
+    presentIn: [states#target]
+    description: Computes favorited and favoritesCount on Article responses.
+  - id: comments-accesses-comment-data
+    kind: access
+    from: comments
+    to: comment-data
+    mode: read-write
+    presentIn: [states#target]
+  - id: comments-accesses-article-data
+    kind: access
+    from: comments
+    to: article-data
+    mode: read
+    presentIn: [states#target]
+    description: Validates that the parent article exists and resolves its slug.
+  - id: favorites-accesses-favorite-data
+    kind: access
+    from: favorites
+    to: favorite-data
+    mode: read-write
+    presentIn: [states#target]
+  - id: favorites-accesses-article-data
+    kind: access
+    from: favorites
+    to: article-data
+    mode: read
+    presentIn: [states#target]
+    description: Confirms the target article exists before recording a favorite.
+
+  # --- Serving: cross-component functionality and service consumers ---
+  - id: identity-serves-http-api
+    kind: serving
+    from: identity
+    to: http-api
+    presentIn: [states#target]
+    description: Authenticates bearer tokens on behalf of every routed request.
+  - id: profile-serves-articles
+    kind: serving
+    from: profile
+    to: articles
+    presentIn: [states#target]
+    description: >-
+      Supplies the embedded author Profile (username, bio, image,
+      following) on Article responses.
+  - id: profile-serves-comments
+    kind: serving
+    from: profile
+    to: comments
+    presentIn: [states#target]
+    description: Supplies the embedded author Profile on Comment responses.
+  - id: authenticate-caller-serves-dispatch
+    kind: serving
+    from: authenticate-caller
+    to: route-and-dispatch
+    presentIn: [states#target]
+  - id: register-user-serves-guest
+    kind: serving
+    from: register-user
+    to: actors#guest
+    presentIn: [states#target]
+  - id: login-serves-guest
+    kind: serving
+    from: login
+    to: actors#guest
+    presentIn: [states#target]
+  - id: get-current-user-serves-member
+    kind: serving
+    from: get-current-user
+    to: actors#member
+    presentIn: [states#target]
+  - id: update-current-user-serves-member
+    kind: serving
+    from: update-current-user
+    to: actors#member
+    presentIn: [states#target]
+  - id: get-profile-serves-guest
+    kind: serving
+    from: get-profile
+    to: actors#guest
+    presentIn: [states#target]
+  - id: follow-user-serves-member
+    kind: serving
+    from: follow-user
+    to: actors#member
+    presentIn: [states#target]
+  - id: unfollow-user-serves-member
+    kind: serving
+    from: unfollow-user
+    to: actors#member
+    presentIn: [states#target]
+  - id: list-articles-serves-guest
+    kind: serving
+    from: list-articles
+    to: actors#guest
+    presentIn: [states#target]
+  - id: get-feed-serves-member
+    kind: serving
+    from: get-feed
+    to: actors#member
+    presentIn: [states#target]
+  - id: create-article-serves-member
+    kind: serving
+    from: create-article
+    to: actors#member
+    presentIn: [states#target]
+  - id: get-article-serves-guest
+    kind: serving
+    from: get-article
+    to: actors#guest
+    presentIn: [states#target]
+  - id: update-article-serves-author
+    kind: serving
+    from: update-article
+    to: actors#author
+    presentIn: [states#target]
+  - id: delete-article-serves-author
+    kind: serving
+    from: delete-article
+    to: actors#author
+    presentIn: [states#target]
+  - id: list-tags-serves-guest
+    kind: serving
+    from: list-tags
+    to: actors#guest
+    presentIn: [states#target]
+  - id: list-comments-serves-guest
+    kind: serving
+    from: list-comments
+    to: actors#guest
+    presentIn: [states#target]
+  - id: create-comment-serves-member
+    kind: serving
+    from: create-comment
+    to: actors#member
+    presentIn: [states#target]
+  - id: delete-comment-serves-author
+    kind: serving
+    from: delete-comment
+    to: actors#author
+    presentIn: [states#target]
+  - id: favorite-article-serves-member
+    kind: serving
+    from: favorite-article
+    to: actors#member
+    presentIn: [states#target]
+  - id: unfavorite-article-serves-member
+    kind: serving
+    from: unfavorite-article
+    to: actors#member
+    presentIn: [states#target]
+
+  # --- Triggering: HttpApi dispatches every operation ---
+  - id: dispatch-triggers-authenticate
+    kind: triggering
+    from: route-and-dispatch
+    to: authenticate-caller
+    presentIn: [states#target]
+  - id: dispatch-triggers-register
+    kind: triggering
+    from: route-and-dispatch
+    to: register-user
+    presentIn: [states#target]
+  - id: dispatch-triggers-login
+    kind: triggering
+    from: route-and-dispatch
+    to: login
+    presentIn: [states#target]
+  - id: dispatch-triggers-get-current-user
+    kind: triggering
+    from: route-and-dispatch
+    to: get-current-user
+    presentIn: [states#target]
+  - id: dispatch-triggers-update-current-user
+    kind: triggering
+    from: route-and-dispatch
+    to: update-current-user
+    presentIn: [states#target]
+  - id: dispatch-triggers-get-profile
+    kind: triggering
+    from: route-and-dispatch
+    to: get-profile
+    presentIn: [states#target]
+  - id: dispatch-triggers-follow
+    kind: triggering
+    from: route-and-dispatch
+    to: follow-user
+    presentIn: [states#target]
+  - id: dispatch-triggers-unfollow
+    kind: triggering
+    from: route-and-dispatch
+    to: unfollow-user
+    presentIn: [states#target]
+  - id: dispatch-triggers-list-articles
+    kind: triggering
+    from: route-and-dispatch
+    to: list-articles
+    presentIn: [states#target]
+  - id: dispatch-triggers-feed
+    kind: triggering
+    from: route-and-dispatch
+    to: get-feed
+    presentIn: [states#target]
+  - id: dispatch-triggers-create-article
+    kind: triggering
+    from: route-and-dispatch
+    to: create-article
+    presentIn: [states#target]
+  - id: dispatch-triggers-get-article
+    kind: triggering
+    from: route-and-dispatch
+    to: get-article
+    presentIn: [states#target]
+  - id: dispatch-triggers-update-article
+    kind: triggering
+    from: route-and-dispatch
+    to: update-article
+    presentIn: [states#target]
+  - id: dispatch-triggers-delete-article
+    kind: triggering
+    from: route-and-dispatch
+    to: delete-article
+    presentIn: [states#target]
+  - id: dispatch-triggers-list-tags
+    kind: triggering
+    from: route-and-dispatch
+    to: list-tags
+    presentIn: [states#target]
+  - id: dispatch-triggers-list-comments
+    kind: triggering
+    from: route-and-dispatch
+    to: list-comments
+    presentIn: [states#target]
+  - id: dispatch-triggers-create-comment
+    kind: triggering
+    from: route-and-dispatch
+    to: create-comment
+    presentIn: [states#target]
+  - id: dispatch-triggers-delete-comment
+    kind: triggering
+    from: route-and-dispatch
+    to: delete-comment
+    presentIn: [states#target]
+  - id: dispatch-triggers-favorite
+    kind: triggering
+    from: route-and-dispatch
+    to: favorite-article
+    presentIn: [states#target]
+  - id: dispatch-triggers-unfavorite
+    kind: triggering
+    from: route-and-dispatch
+    to: unfavorite-article
+    presentIn: [states#target]
+
+  # --- Actor assignments ---
+  - id: guest-registers
+    kind: assignment
+    from: actors#guest
+    to: register-user
+    presentIn: [states#target]
+  - id: guest-logs-in
+    kind: assignment
+    from: actors#guest
+    to: login
+    presentIn: [states#target]
+  - id: guest-gets-article
+    kind: assignment
+    from: actors#guest
+    to: get-article
+    presentIn: [states#target]
+  - id: guest-lists-articles
+    kind: assignment
+    from: actors#guest
+    to: list-articles
+    presentIn: [states#target]
+  - id: guest-gets-profile
+    kind: assignment
+    from: actors#guest
+    to: get-profile
+    presentIn: [states#target]
+  - id: guest-lists-comments
+    kind: assignment
+    from: actors#guest
+    to: list-comments
+    presentIn: [states#target]
+  - id: guest-lists-tags
+    kind: assignment
+    from: actors#guest
+    to: list-tags
+    presentIn: [states#target]
+  - id: member-gets-current-user
+    kind: assignment
+    from: actors#member
+    to: get-current-user
+    presentIn: [states#target]
+  - id: member-updates-current-user
+    kind: assignment
+    from: actors#member
+    to: update-current-user
+    presentIn: [states#target]
+  - id: member-follows
+    kind: assignment
+    from: actors#member
+    to: follow-user
+    presentIn: [states#target]
+  - id: member-unfollows
+    kind: assignment
+    from: actors#member
+    to: unfollow-user
+    presentIn: [states#target]
+  - id: member-gets-feed
+    kind: assignment
+    from: actors#member
+    to: get-feed
+    presentIn: [states#target]
+  - id: member-creates-article
+    kind: assignment
+    from: actors#member
+    to: create-article
+    presentIn: [states#target]
+  - id: member-creates-comment
+    kind: assignment
+    from: actors#member
+    to: create-comment
+    presentIn: [states#target]
+  - id: member-favorites
+    kind: assignment
+    from: actors#member
+    to: favorite-article
+    presentIn: [states#target]
+  - id: member-unfavorites
+    kind: assignment
+    from: actors#member
+    to: unfavorite-article
+    presentIn: [states#target]
+  - id: author-updates-article
+    kind: assignment
+    from: actors#author
+    to: update-article
+    presentIn: [states#target]
+  - id: author-deletes-article
+    kind: assignment
+    from: actors#author
+    to: delete-article
+    presentIn: [states#target]
+  - id: author-deletes-comment
+    kind: assignment
+    from: actors#author
+    to: delete-comment
+    presentIn: [states#target]

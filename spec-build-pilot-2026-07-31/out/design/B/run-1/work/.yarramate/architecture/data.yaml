@@ -1,0 +1,116 @@
+format: yarramate/v1
+id: data
+profile: yarramate/core@0.1
+concepts:
+  - id: user-account
+    kind: dataObject
+    name: User Account
+    status: planned
+    description: username, email, password hash, bio, image. Owned by Identity Service.
+
+  - id: follow
+    kind: dataObject
+    name: Follow
+    status: planned
+    description: A directed follower -> followee edge between two user accounts. Owned by Profiles Service.
+
+  - id: article
+    kind: dataObject
+    name: Article
+    status: planned
+    description: >-
+      slug, title, description, body, tagList, author reference, createdAt,
+      updatedAt. Owned by Articles Service. Does not store favoritesCount as
+      a denormalized field — that is read from Favorites Service on every
+      response.
+
+  - id: comment
+    kind: dataObject
+    name: Comment
+    status: planned
+    description: Integer id, body, author reference, article reference, createdAt, updatedAt. Owned by Comments Service.
+
+  - id: favorite
+    kind: dataObject
+    name: Favorite
+    status: planned
+    description: >-
+      A user x article relation recording that a user has favorited an
+      article. Owned by Favorites Service; is the sole source of truth for
+      favoritesCount and the caller's favorited flag.
+
+  - id: audit-record
+    kind: dataObject
+    name: Audit Record
+    status: planned
+    description: >-
+      actor, action, resourceType, resourceId, createdAt for one successful
+      mutation. Append-only: never updated or deleted after being written.
+      Owned by Audit Log Service.
+
+  - id: article-revision
+    kind: dataObject
+    name: Article Revision
+    status: planned
+    description: >-
+      The title/description/body an article had immediately before one PUT
+      replaced it, plus revisedAt. Owned by Article Revision Service; deleted
+      together with its article.
+
+  - id: rate-limit-window
+    kind: dataObject
+    name: Rate Limit Window
+    status: planned
+    description: >-
+      Per-user record of mutating-request timestamps (or count) used to
+      evaluate the rolling 60-second/60-request boundary. Owned by Rate
+      Limiter; holds no domain data, only counters.
+
+relationships:
+  - id: identity-service-owns-user-account
+    kind: access
+    from: components#identity-service
+    to: user-account
+    mode: read-write
+
+  - id: profiles-service-owns-follow
+    kind: access
+    from: components#profiles-service
+    to: follow
+    mode: read-write
+
+  - id: articles-service-owns-article
+    kind: access
+    from: components#articles-service
+    to: article
+    mode: read-write
+
+  - id: comments-service-owns-comment
+    kind: access
+    from: components#comments-service
+    to: comment
+    mode: read-write
+
+  - id: favorites-service-owns-favorite
+    kind: access
+    from: components#favorites-service
+    to: favorite
+    mode: read-write
+
+  - id: audit-log-service-owns-audit-record
+    kind: access
+    from: components#audit-log-service
+    to: audit-record
+    mode: read-write
+
+  - id: article-revision-service-owns-article-revision
+    kind: access
+    from: components#article-revision-service
+    to: article-revision
+    mode: read-write
+
+  - id: rate-limiter-owns-rate-limit-window
+    kind: access
+    from: components#rate-limiter
+    to: rate-limit-window
+    mode: read-write

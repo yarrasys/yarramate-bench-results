@@ -1,0 +1,22 @@
+format: yarramate/projection/v1
+id: mutation-lifecycle-flow
+version: "1.0"
+query:
+  subjects:
+    - core#route-request
+    - delta#enforce-mutation-rate-limit
+    - core#articles-api
+    - delta#capture-revision
+    - delta#record-audit-entry
+  relationships: between
+presentation:
+  title: Mutation request lifecycle
+  description: >-
+    Ordering intent for a mutating request, using Articles as the
+    representative domain path: the Gateway routes and gates through the
+    rate limiter first; once past it, the domain service dispatches, and a
+    PUT specifically also triggers revision capture before persisting; a
+    successful mutation always ends in one audit record. The same gate and
+    audit step apply analogously to every mutating endpoint on Comments,
+    Profiles, and current-user update — see SPEC-DELTA's D2 table for the
+    exact per-endpoint action/resourceType/resourceId mapping.

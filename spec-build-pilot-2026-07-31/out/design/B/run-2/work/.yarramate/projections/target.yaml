@@ -1,0 +1,13 @@
+format: yarramate/projection/v1
+id: target
+version: "1.0"
+query:
+  documents:
+    - motivation
+    - actors
+    - platform
+    - delta
+  relationships: between
+presentation:
+  title: Conduit backend target architecture
+  description: "The full planned system for implementers: every component, its owned data, its services, the actors that use it, and the motivation that justifies it."

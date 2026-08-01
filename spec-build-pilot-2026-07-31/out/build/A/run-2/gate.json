@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "up": true,
+  "results": {
+    "upstream": {
+      "ok": true,
+      "report": [
+        "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-2/work/spec/hurl/articles.hurl (17 request(s) in 35 ms)",
+        "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-2/work/spec/hurl/auth.hurl (20 request(s) in 50 ms)",
+        "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-2/work/spec/hurl/comments.hurl (13 request(s) in 27 ms)",
+        "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-2/work/spec/hurl/errors_articles.hurl (20 request(s) in 26 ms)",
+        "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-2/work/spec/hurl/errors_auth.hurl (20 request(s) in 97 ms)",
+        "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-2/work/spec/hurl/errors_authorization.hurl (9 request(s) in 48 ms)",
+        "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-2/work/spec/hurl/errors_comments.hurl (10 request(s) in 24 ms)",
+        "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-2/work/spec/hurl/errors_profiles.hurl (6 request(s) in 23 ms)",
+        "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-2/work/spec/hurl/favorites.hurl (9 request(s) in 27 ms)",
+        "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-2/work/spec/hurl/feed.hurl (12 request(s) in 48 ms)",
+        "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-2/work/spec/hurl/pagination.hurl (7 request(s) in 24 ms)",
+        "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-2/work/spec/hurl/profiles.hurl (7 request(s) in 47 ms)",
+        "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-2/work/spec/hurl/tags.hurl (4 request(s) in 23 ms)",
+        "Failed files:      0 (0.0%)"
+      ]
+    },
+    "delta": {
+      "ok": true,
+      "report": [
+        "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-2/work/spec/delta-hurl/audit-log.hurl (11 request(s) in 52 ms)",
+        "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-2/work/spec/delta-hurl/rate-limit.hurl (63 request(s) in 32 ms)",
+        "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-2/work/spec/delta-hurl/revisions.hurl (9 request(s) in 47 ms)",
+        "Failed files:      0 (0.0%)"
+      ]
+    }
+  },
+  "serverLogTail": [
+    "Conduit backend listening on port 3199",
+    ""
+  ]
+}

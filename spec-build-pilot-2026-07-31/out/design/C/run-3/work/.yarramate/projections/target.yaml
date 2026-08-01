@@ -1,0 +1,17 @@
+format: yarramate/projection/v1
+id: conduit-target
+version: "1.0"
+query:
+  documents:
+    - core
+    - delta
+  statuses:
+    - planned
+  relationships: between
+presentation:
+  title: Conduit backend — implementation target
+  description: >-
+    Every component, service, and data object implementers must build:
+    the four base-spec domain services, the API Gateway that fronts them,
+    and the three SPEC-DELTA obligations (rate limiting, audit log,
+    revision history) as their own named components.

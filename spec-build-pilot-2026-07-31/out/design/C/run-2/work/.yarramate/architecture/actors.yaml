@@ -1,0 +1,45 @@
+format: yarramate/v1
+id: actors
+profile: yarramate/core@0.1
+concepts:
+  - id: guest
+    kind: businessActor
+    name: Guest
+    description: >-
+      An unauthenticated visitor. May register, log in, and read public content
+      (articles, profiles, comments, tags). Holds no session and is exempt from
+      mutation rate limiting because there is no user to attribute a mutation
+      to.
+  - id: member
+    kind: businessActor
+    name: Member
+    description: >-
+      An authenticated, registered user identified by a bearer JWT. The subject
+      of mutation rate limiting, the actor recorded in the audit log, and the
+      caller whose own audit records and article revisions (when Author) are
+      returned.
+  - id: author
+    kind: businessRole
+    name: Author
+    description: >-
+      The Member who owns the specific article or comment a request acts on.
+      Determined per request by comparing the caller to the resource's stored
+      author, not a persistent designation. Update, delete, and revision-listing
+      operations authorize against this role and return 403 for any other
+      Member.
+
+relationships:
+  - id: member-specializes-guest
+    kind: specialization
+    from: member
+    to: guest
+    description: >-
+      Every behavior available to a Guest remains available once authenticated;
+      Member additionally gains the behaviors that require a token.
+  - id: author-specializes-member
+    kind: specialization
+    from: author
+    to: member
+    description: >-
+      Author is a Member evaluated against a specific resource's ownership, not
+      a separate account type.

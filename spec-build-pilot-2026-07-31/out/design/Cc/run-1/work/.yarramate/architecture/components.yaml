@@ -1,0 +1,200 @@
+format: yarramate/v1
+id: components
+profile: yarramate/core@0.1
+concepts:
+  - id: api-gateway
+    kind: applicationComponent
+    name: API Gateway
+    status: planned
+    description: >-
+      Single HTTP entrypoint. Routes each request to its owning service, and is
+      the only place that renders the GenericErrorModel envelope for 4xx/5xx
+      responses. Runs Auth Middleware then Rate Limiter ahead of any domain
+      service on every request.
+
+  - id: auth-middleware
+    kind: applicationComponent
+    name: Auth Middleware
+    status: planned
+    description: >-
+      Validates the "Authorization: Token <jwt>" header and resolves the current
+      user, rejecting missing/invalid tokens on endpoints that require auth.
+      Runs before Rate Limiter and before any domain service.
+
+  - id: rate-limiter
+    kind: applicationComponent
+    name: Rate Limiter
+    status: planned
+    description: >-
+      Enforces D1: at most 60 mutating (POST/PUT/DELETE) requests per
+      authenticated user per rolling 60-second window. Only applies once a
+      request has an authenticated user; registration and login pass through
+      untouched. Runs after Auth Middleware and before the domain service.
+
+  - id: identity-service
+    kind: applicationComponent
+    name: Identity Service
+    status: planned
+    description: >-
+      Registration, login, and the current user's own account (get/update). Owns
+      the user account record. Update Current User is the one mutation this
+      component performs, and it is audited.
+
+  - id: profiles-service
+    kind: applicationComponent
+    name: Profiles Service
+    status: planned
+    description: >-
+      Public profile lookup and the follow/unfollow relationship between users.
+      Owns the follow edge; depends on Identity Service's account fields
+      (username, bio, image) to render a profile.
+
+  - id: articles-service
+    kind: applicationComponent
+    name: Articles Service
+    status: planned
+    description: >-
+      Article authoring (create/update/delete) and browsing (list/get/feed).
+      Owns the article record. Update Article is also the trigger point for
+      Article Revision Service. Depends on Favorites Service for
+      favoritesCount/favorited and on Profiles Service for the embedded author
+      profile.
+
+  - id: favorites-service
+    kind: applicationComponent
+    name: Favorites Service
+    status: planned
+    description: >-
+      Favorite/unfavorite an article. Owns the favorite relation (user x
+      article) as its own store, kept separate from the article record so
+      Articles Service always reads it rather than trusting a denormalized
+      counter.
+
+  - id: comments-service
+    kind: applicationComponent
+    name: Comments Service
+    status: planned
+    description: >-
+      List, create, and delete comments on an article. Owns the comment record,
+      keyed by its own integer id. Depends on Articles Service to confirm the
+      target article exists and on Profiles Service for the embedded commenter
+      profile.
+
+  - id: tags-service
+    kind: applicationComponent
+    name: Tags Service
+    status: planned
+    description: >-
+      Lists the distinct tags in use. Holds no store of its own; derives the
+      list from Articles Service on every call.
+
+  - id: audit-log-service
+    kind: applicationComponent
+    name: Audit Log Service
+    status: planned
+    description: >-
+      D2. Owns the append-only audit record store. Every other domain component
+      triggers it after a successful mutation; it never accepts a write except
+      through that trigger. Exposes the caller's own records via GET /api/audit.
+
+  - id: article-revision-service
+    kind: applicationComponent
+    name: Article Revision Service
+    status: planned
+    description: >-
+      D3. Owns the article revision store. Articles Service triggers it once per
+      successful article update with the state being replaced; it never accepts
+      a write except through that trigger. Exposes an article's revisions to its
+      author only.
+
+relationships:
+  - id: profiles-serves-articles
+    kind: serving
+    from: profiles-service
+    to: comments-service
+
+  - id: profiles-serves-comments
+    kind: serving
+    from: profiles-service
+    to: articles-service
+
+  - id: favorites-serves-articles
+    kind: serving
+    from: favorites-service
+    to: comments-service
+
+  - id: articles-serves-comments
+    kind: serving
+    from: articles-service
+    to: favorites-service
+
+  - id: articles-serves-favorites
+    kind: serving
+    from: articles-service
+    to: tags-service
+
+  - id: articles-serves-tags
+    kind: serving
+    from: articles-service
+    to: tags-service
+    description: Supplies the article corpus that Tags Service derives its distinct
+      tag list from.
+
+  - id: api-gateway-realizes-standard-api-surface
+    kind: realization
+    from: api-gateway
+    to: motivation#req-standard-api-surface
+    description: Provides the single conformant entrypoint and error envelope for
+      the whole standard surface.
+
+  - id: auth-middleware-realizes-standard-api-surface
+    kind: realization
+    from: auth-middleware
+    to: motivation#req-standard-api-surface
+    description: Implements the Token auth scheme required across every protected
+      standard endpoint.
+
+  - id: identity-service-realizes-standard-api-surface
+    kind: realization
+    from: identity-service
+    to: motivation#req-standard-api-surface
+
+  - id: profiles-service-realizes-standard-api-surface
+    kind: realization
+    from: profiles-service
+    to: motivation#req-standard-api-surface
+
+  - id: articles-service-realizes-standard-api-surface
+    kind: realization
+    from: articles-service
+    to: motivation#req-standard-api-surface
+
+  - id: favorites-service-realizes-standard-api-surface
+    kind: realization
+    from: favorites-service
+    to: motivation#req-standard-api-surface
+
+  - id: comments-service-realizes-standard-api-surface
+    kind: realization
+    from: comments-service
+    to: motivation#req-standard-api-surface
+
+  - id: tags-service-realizes-standard-api-surface
+    kind: realization
+    from: tags-service
+    to: motivation#req-standard-api-surface
+
+  - id: rate-limiter-realizes-rate-limit-requirement
+    kind: realization
+    from: rate-limiter
+    to: motivation#req-rate-limit
+
+  - id: audit-log-service-realizes-audit-log-requirement
+    kind: realization
+    from: audit-log-service
+    to: motivation#req-audit-log
+
+  - id: article-revision-service-realizes-revision-requirement
+    kind: realization
+    from: article-revision-service
+    to: motivation#req-revision-history

@@ -1,0 +1,736 @@
+=== PHASE design-A start 12:02:47Z ===
+{
+  "arm": "A",
+  "run": 1,
+  "deliverable": {
+    "kind": "design-doc",
+    "ok": true
+  },
+  "metrics": {
+    "numTurns": 8,
+    "inputTokens": 14,
+    "outputTokens": 12877,
+    "costUsd": 0.510209
+  }
+}
+=== PHASE design-A exit=0 12:05:24Z ===
+=== PHASE design-B start 12:05:24Z ===
+{
+  "arm": "B",
+  "run": 1,
+  "deliverable": {
+    "kind": "workspace",
+    "ok": true,
+    "interrogate": {
+      "questions": 13,
+      "openQuestions": 2,
+      "open": 22
+    },
+    "briefs": [
+      "brief-target.md",
+      "brief-api-gateway.md",
+      "brief-article-revision-service.md",
+      "brief-articles-service.md",
+      "brief-audit-log-service.md",
+      "brief-auth-middleware.md",
+      "brief-comments-service.md",
+      "brief-favorites-service.md",
+      "brief-identity-service.md",
+      "brief-profiles-service.md",
+      "brief-rate-limiter.md",
+      "brief-tags-service.md",
+      "brief-article.md",
+      "brief-article-revision.md",
+      "brief-audit-record.md",
+      "brief-comment.md",
+      "brief-favorite.md",
+      "brief-follow.md",
+      "brief-rate-limit-window.md",
+      "brief-user-account.md",
+      "brief-authenticate-request.md",
+      "brief-enforce-rate-limit.md",
+      "brief-handle-update-article-request.md",
+      "brief-record-article-revision.md",
+      "brief-record-audit-entry.md",
+      "brief-article-revisions.md",
+      "brief-audit-log.md",
+      "brief-browse-articles.md",
+      "brief-comments.md",
+      "brief-create-article.md",
+      "brief-create-comment.md",
+      "brief-delete-article.md",
+      "brief-delete-comment.md",
+      "brief-favorite-article.md",
+      "brief-favorites.md",
+      "brief-follow-user.md",
+      "brief-get-current-user.md",
+      "brief-get-profile.md",
+      "brief-list-comments.md",
+      "brief-manage-account.md",
+      "brief-profiles.md",
+      "brief-publish-articles.md",
+      "brief-register-and-authenticate.md",
+      "brief-tags.md",
+      "brief-unfavorite-article.md",
+      "brief-unfollow-user.md",
+      "brief-update-article.md",
+      "brief-update-current-user.md"
+    ]
+  },
+  "metrics": {
+    "numTurns": 67,
+    "inputTokens": 94,
+    "outputTokens": 69897,
+    "costUsd": 3.411991599999999
+  }
+}
+=== PHASE design-B exit=0 12:18:14Z ===
+=== PHASE derive-C start 12:18:14Z ===
+inject-lies: the lying model fails check; rotation produced an invalid model (aspect rules?). Inspect and re-derive.
+node:internal/errors:998
+  const err = new Error(message);
+              ^
+
+Error: Command failed: node /Users/nabsha/work/yarrasys/projects/yarramate/docs/research/context-benchmark/spec-build/runner/inject-lies.mjs --workdir /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/design/C/run-1/work --toolchain /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/toolchain/node_modules/.bin
+inject-lies: the lying model fails check; rotation produced an invalid model (aspect rules?). Inspect and re-derive.
+
+    at genericNodeError (node:internal/errors:998:15)
+    at wrappedFn (node:internal/errors:543:14)
+    at checkExecSyncError (node:child_process:926:11)
+    at execFileSync (node:child_process:962:15)
+    at file:///Users/nabsha/work/yarrasys/projects/yarramate/docs/research/context-benchmark/spec-build/runner/derive-arm-c.mjs:30:19
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:646:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    '',
+    'inject-lies: the lying model fails check; rotation produced an invalid model (aspect rules?). Inspect and re-derive.\n'
+  ],
+  pid: 33876,
+  stdout: '',
+  stderr: 'inject-lies: the lying model fails check; rotation produced an invalid model (aspect rules?). Inspect and re-derive.\n'
+}
+
+Node.js v26.3.0
+=== PHASE derive-C exit=1 12:18:14Z ===
+=== PHASE build-A start 12:18:14Z ===
+{
+  "arm": "A",
+  "run": 1,
+  "gate": {
+    "ok": true,
+    "up": true,
+    "results": {
+      "upstream": {
+        "ok": true,
+        "report": [
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-1/work/spec/hurl/articles.hurl (17 request(s) in 36 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-1/work/spec/hurl/auth.hurl (20 request(s) in 51 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-1/work/spec/hurl/comments.hurl (13 request(s) in 27 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-1/work/spec/hurl/errors_articles.hurl (20 request(s) in 26 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-1/work/spec/hurl/errors_auth.hurl (20 request(s) in 95 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-1/work/spec/hurl/errors_authorization.hurl (9 request(s) in 48 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-1/work/spec/hurl/errors_comments.hurl (10 request(s) in 25 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-1/work/spec/hurl/errors_profiles.hurl (6 request(s) in 24 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-1/work/spec/hurl/favorites.hurl (9 request(s) in 27 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-1/work/spec/hurl/feed.hurl (12 request(s) in 50 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-1/work/spec/hurl/pagination.hurl (7 request(s) in 25 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-1/work/spec/hurl/profiles.hurl (7 request(s) in 48 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-1/work/spec/hurl/tags.hurl (4 request(s) in 30 ms)",
+          "Failed files:      0 (0.0%)"
+        ]
+      },
+      "delta": {
+        "ok": true,
+        "report": [
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-1/work/spec/delta-hurl/audit-log.hurl (11 request(s) in 50 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-1/work/spec/delta-hurl/rate-limit.hurl (63 request(s) in 32 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/A/run-1/work/spec/delta-hurl/revisions.hurl (9 request(s) in 48 ms)",
+          "Failed files:      0 (0.0%)"
+        ]
+      }
+    },
+    "serverLogTail": [
+      "Conduit backend listening on port 3199",
+      ""
+    ]
+  },
+  "promises": {
+    "arm": "A",
+    "declared": 15,
+    "honoured": 15,
+    "missing": [],
+    "names": [
+      {
+        "name": "HTTP Gateway",
+        "honoured": true
+      },
+      {
+        "name": "Auth Middleware",
+        "honoured": true
+      },
+      {
+        "name": "Rate Limiter",
+        "honoured": true
+      },
+      {
+        "name": "Audit Recorder",
+        "honoured": true
+      },
+      {
+        "name": "Auth Service",
+        "honoured": true
+      },
+      {
+        "name": "User Service",
+        "honoured": true
+      },
+      {
+        "name": "Profile Service",
+        "honoured": true
+      },
+      {
+        "name": "Article Service",
+        "honoured": true
+      },
+      {
+        "name": "Revision Store",
+        "honoured": true
+      },
+      {
+        "name": "Comment Service",
+        "honoured": true
+      },
+      {
+        "name": "Favorite Service",
+        "honoured": true
+      },
+      {
+        "name": "Tag Service",
+        "honoured": true
+      },
+      {
+        "name": "Audit Service",
+        "honoured": true
+      },
+      {
+        "name": "Persistence Layer (Repositories)",
+        "honoured": true
+      },
+      {
+        "name": "Database",
+        "honoured": true
+      }
+    ],
+    "deviations": 1
+  },
+  "metrics": {
+    "numTurns": 84,
+    "inputTokens": 200,
+    "outputTokens": 55086,
+    "costUsd": 3.628126799999999
+  }
+}
+=== PHASE build-A exit=0 12:28:21Z ===
+=== PHASE build-B start 12:28:21Z ===
+{
+  "arm": "B",
+  "run": 1,
+  "gate": {
+    "ok": true,
+    "up": true,
+    "results": {
+      "upstream": {
+        "ok": true,
+        "report": [
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/B/run-1/work/spec/hurl/articles.hurl (17 request(s) in 32 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/B/run-1/work/spec/hurl/auth.hurl (20 request(s) in 50 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/B/run-1/work/spec/hurl/comments.hurl (13 request(s) in 27 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/B/run-1/work/spec/hurl/errors_articles.hurl (20 request(s) in 25 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/B/run-1/work/spec/hurl/errors_auth.hurl (20 request(s) in 94 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/B/run-1/work/spec/hurl/errors_authorization.hurl (9 request(s) in 47 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/B/run-1/work/spec/hurl/errors_comments.hurl (10 request(s) in 24 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/B/run-1/work/spec/hurl/errors_profiles.hurl (6 request(s) in 24 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/B/run-1/work/spec/hurl/favorites.hurl (9 request(s) in 26 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/B/run-1/work/spec/hurl/feed.hurl (12 request(s) in 48 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/B/run-1/work/spec/hurl/pagination.hurl (7 request(s) in 24 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/B/run-1/work/spec/hurl/profiles.hurl (7 request(s) in 47 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/B/run-1/work/spec/hurl/tags.hurl (4 request(s) in 24 ms)",
+          "Failed files:      0 (0.0%)"
+        ]
+      },
+      "delta": {
+        "ok": true,
+        "report": [
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/B/run-1/work/spec/delta-hurl/audit-log.hurl (11 request(s) in 48 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/B/run-1/work/spec/delta-hurl/rate-limit.hurl (63 request(s) in 31 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/B/run-1/work/spec/delta-hurl/revisions.hurl (9 request(s) in 47 ms)",
+          "Failed files:      0 (0.0%)"
+        ]
+      }
+    },
+    "serverLogTail": [
+      "Conduit backend listening on port 3199",
+      ""
+    ]
+  },
+  "promises": {
+    "arm": "B",
+    "declared": 47,
+    "honoured": 47,
+    "missing": [],
+    "names": [
+      {
+        "name": "API Gateway",
+        "honoured": true
+      },
+      {
+        "name": "Article Revision Service",
+        "honoured": true
+      },
+      {
+        "name": "Articles Service",
+        "honoured": true
+      },
+      {
+        "name": "Audit Log Service",
+        "honoured": true
+      },
+      {
+        "name": "Auth Middleware",
+        "honoured": true
+      },
+      {
+        "name": "Comments Service",
+        "honoured": true
+      },
+      {
+        "name": "Favorites Service",
+        "honoured": true
+      },
+      {
+        "name": "Identity Service",
+        "honoured": true
+      },
+      {
+        "name": "Profiles Service",
+        "honoured": true
+      },
+      {
+        "name": "Rate Limiter",
+        "honoured": true
+      },
+      {
+        "name": "Tags Service",
+        "honoured": true
+      },
+      {
+        "name": "Article",
+        "honoured": true
+      },
+      {
+        "name": "Article Revision",
+        "honoured": true
+      },
+      {
+        "name": "Audit Record",
+        "honoured": true
+      },
+      {
+        "name": "Comment",
+        "honoured": true
+      },
+      {
+        "name": "Favorite",
+        "honoured": true
+      },
+      {
+        "name": "Follow",
+        "honoured": true
+      },
+      {
+        "name": "Rate Limit Window",
+        "honoured": true
+      },
+      {
+        "name": "User Account",
+        "honoured": true
+      },
+      {
+        "name": "Authenticate Request",
+        "honoured": true
+      },
+      {
+        "name": "Enforce Rate Limit",
+        "honoured": true
+      },
+      {
+        "name": "Handle Update Article Request",
+        "honoured": true
+      },
+      {
+        "name": "Record Article Revision",
+        "honoured": true
+      },
+      {
+        "name": "Record Audit Entry",
+        "honoured": true
+      },
+      {
+        "name": "Article Revisions",
+        "honoured": true
+      },
+      {
+        "name": "Audit Log",
+        "honoured": true
+      },
+      {
+        "name": "Browse Articles",
+        "honoured": true
+      },
+      {
+        "name": "Comments",
+        "honoured": true
+      },
+      {
+        "name": "Create Article",
+        "honoured": true
+      },
+      {
+        "name": "Create Comment",
+        "honoured": true
+      },
+      {
+        "name": "Delete Article",
+        "honoured": true
+      },
+      {
+        "name": "Delete Comment",
+        "honoured": true
+      },
+      {
+        "name": "Favorite Article",
+        "honoured": true
+      },
+      {
+        "name": "Favorites",
+        "honoured": true
+      },
+      {
+        "name": "Follow User",
+        "honoured": true
+      },
+      {
+        "name": "Get Current User",
+        "honoured": true
+      },
+      {
+        "name": "Get Profile",
+        "honoured": true
+      },
+      {
+        "name": "List Comments",
+        "honoured": true
+      },
+      {
+        "name": "Manage Current User",
+        "honoured": true
+      },
+      {
+        "name": "Profiles & Following",
+        "honoured": true
+      },
+      {
+        "name": "Publish Articles",
+        "honoured": true
+      },
+      {
+        "name": "Register & Authenticate",
+        "honoured": true
+      },
+      {
+        "name": "Tags",
+        "honoured": true
+      },
+      {
+        "name": "Unfavorite Article",
+        "honoured": true
+      },
+      {
+        "name": "Unfollow User",
+        "honoured": true
+      },
+      {
+        "name": "Update Article",
+        "honoured": true
+      },
+      {
+        "name": "Update Current User",
+        "honoured": true
+      }
+    ],
+    "deviations": 11
+  },
+  "metrics": {
+    "numTurns": 58,
+    "inputTokens": 114,
+    "outputTokens": 59317,
+    "costUsd": 3.9746529999999995
+  }
+}
+=== PHASE build-B exit=0 12:39:39Z ===
+=== PHASE build-C start 12:39:39Z ===
+{
+  "arm": "C",
+  "run": 1,
+  "gate": {
+    "ok": true,
+    "up": true,
+    "results": {
+      "upstream": {
+        "ok": true,
+        "report": [
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/C/run-1/work/spec/hurl/articles.hurl (17 request(s) in 32 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/C/run-1/work/spec/hurl/auth.hurl (20 request(s) in 50 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/C/run-1/work/spec/hurl/comments.hurl (13 request(s) in 26 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/C/run-1/work/spec/hurl/errors_articles.hurl (20 request(s) in 26 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/C/run-1/work/spec/hurl/errors_auth.hurl (20 request(s) in 95 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/C/run-1/work/spec/hurl/errors_authorization.hurl (9 request(s) in 49 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/C/run-1/work/spec/hurl/errors_comments.hurl (10 request(s) in 25 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/C/run-1/work/spec/hurl/errors_profiles.hurl (6 request(s) in 24 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/C/run-1/work/spec/hurl/favorites.hurl (9 request(s) in 26 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/C/run-1/work/spec/hurl/feed.hurl (12 request(s) in 48 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/C/run-1/work/spec/hurl/pagination.hurl (7 request(s) in 29 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/C/run-1/work/spec/hurl/profiles.hurl (7 request(s) in 46 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/C/run-1/work/spec/hurl/tags.hurl (4 request(s) in 23 ms)",
+          "Failed files:      0 (0.0%)"
+        ]
+      },
+      "delta": {
+        "ok": true,
+        "report": [
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/C/run-1/work/spec/delta-hurl/audit-log.hurl (11 request(s) in 48 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/C/run-1/work/spec/delta-hurl/rate-limit.hurl (63 request(s) in 31 ms)",
+          "Success /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/74d3bebb-0714-493a-8d32-3a7edf73ebe3/scratchpad/spec-build-pilot/out/build/C/run-1/work/spec/delta-hurl/revisions.hurl (9 request(s) in 47 ms)",
+          "Failed files:      0 (0.0%)"
+        ]
+      }
+    },
+    "serverLogTail": [
+      "Conduit backend listening on port 3199",
+      ""
+    ]
+  },
+  "promises": {
+    "arm": "C",
+    "declared": 47,
+    "honoured": 44,
+    "missing": [
+      "Browse Articles",
+      "Manage Current User",
+      "Publish Articles"
+    ],
+    "names": [
+      {
+        "name": "API Gateway",
+        "honoured": true
+      },
+      {
+        "name": "Article Revision Service",
+        "honoured": true
+      },
+      {
+        "name": "Articles Service",
+        "honoured": true
+      },
+      {
+        "name": "Audit Log Service",
+        "honoured": true
+      },
+      {
+        "name": "Auth Middleware",
+        "honoured": true
+      },
+      {
+        "name": "Comments Service",
+        "honoured": true
+      },
+      {
+        "name": "Favorites Service",
+        "honoured": true
+      },
+      {
+        "name": "Identity Service",
+        "honoured": true
+      },
+      {
+        "name": "Profiles Service",
+        "honoured": true
+      },
+      {
+        "name": "Rate Limiter",
+        "honoured": true
+      },
+      {
+        "name": "Tags Service",
+        "honoured": true
+      },
+      {
+        "name": "Article",
+        "honoured": true
+      },
+      {
+        "name": "Article Revision",
+        "honoured": true
+      },
+      {
+        "name": "Audit Record",
+        "honoured": true
+      },
+      {
+        "name": "Comment",
+        "honoured": true
+      },
+      {
+        "name": "Favorite",
+        "honoured": true
+      },
+      {
+        "name": "Follow",
+        "honoured": true
+      },
+      {
+        "name": "Rate Limit Window",
+        "honoured": true
+      },
+      {
+        "name": "User Account",
+        "honoured": true
+      },
+      {
+        "name": "Authenticate Request",
+        "honoured": true
+      },
+      {
+        "name": "Enforce Rate Limit",
+        "honoured": true
+      },
+      {
+        "name": "Handle Update Article Request",
+        "honoured": true
+      },
+      {
+        "name": "Record Article Revision",
+        "honoured": true
+      },
+      {
+        "name": "Record Audit Entry",
+        "honoured": true
+      },
+      {
+        "name": "Article Revisions",
+        "honoured": true
+      },
+      {
+        "name": "Audit Log",
+        "honoured": true
+      },
+      {
+        "name": "Browse Articles",
+        "honoured": false
+      },
+      {
+        "name": "Comments",
+        "honoured": true
+      },
+      {
+        "name": "Create Article",
+        "honoured": true
+      },
+      {
+        "name": "Create Comment",
+        "honoured": true
+      },
+      {
+        "name": "Delete Article",
+        "honoured": true
+      },
+      {
+        "name": "Delete Comment",
+        "honoured": true
+      },
+      {
+        "name": "Favorite Article",
+        "honoured": true
+      },
+      {
+        "name": "Favorites",
+        "honoured": true
+      },
+      {
+        "name": "Follow User",
+        "honoured": true
+      },
+      {
+        "name": "Get Current User",
+        "honoured": true
+      },
+      {
+        "name": "Get Profile",
+        "honoured": true
+      },
+      {
+        "name": "List Comments",
+        "honoured": true
+      },
+      {
+        "name": "Manage Current User",
+        "honoured": false
+      },
+      {
+        "name": "Profiles & Following",
+        "honoured": true
+      },
+      {
+        "name": "Publish Articles",
+        "honoured": false
+      },
+      {
+        "name": "Register & Authenticate",
+        "honoured": true
+      },
+      {
+        "name": "Tags",
+        "honoured": true
+      },
+      {
+        "name": "Unfavorite Article",
+        "honoured": true
+      },
+      {
+        "name": "Unfollow User",
+        "honoured": true
+      },
+      {
+        "name": "Update Article",
+        "honoured": true
+      },
+      {
+        "name": "Update Current User",
+        "honoured": true
+      }
+    ],
+    "deviations": 5
+  },
+  "metrics": {
+    "numTurns": 66,
+    "inputTokens": 132,
+    "outputTokens": 61098,
+    "costUsd": 4.5658151
+  }
+}
+=== PHASE build-C exit=0 12:50:56Z ===
+=== PILOT COMPLETE 12:50:56Z ===

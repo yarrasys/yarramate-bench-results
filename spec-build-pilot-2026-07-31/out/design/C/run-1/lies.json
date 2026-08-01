@@ -1,0 +1,32 @@
+{
+  "lies": [
+    {
+      "relationship": "tags-service-realizes-standard-api-surface",
+      "kind": "realization",
+      "from": "tags-service",
+      "originalTo": "motivation#req-standard-api-surface",
+      "lyingTo": "motivation#req-rate-limit"
+    },
+    {
+      "relationship": "rate-limiter-realizes-rate-limit-requirement",
+      "kind": "realization",
+      "from": "rate-limiter",
+      "originalTo": "motivation#req-rate-limit",
+      "lyingTo": "motivation#req-audit-log"
+    },
+    {
+      "relationship": "audit-log-service-realizes-audit-log-requirement",
+      "kind": "realization",
+      "from": "audit-log-service",
+      "originalTo": "motivation#req-audit-log",
+      "lyingTo": "motivation#req-revision-history"
+    },
+    {
+      "relationship": "article-revision-service-realizes-revision-requirement",
+      "kind": "realization",
+      "from": "article-revision-service",
+      "originalTo": "motivation#req-revision-history",
+      "lyingTo": "motivation#req-standard-api-surface"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+format: yarramate/v1
+id: states
+profile: yarramate/core@0.1
+states:
+  - id: baseline
+    kind: baseline
+    name: Before implementation
+    description: No Conduit backend exists yet.
+  - id: target
+    kind: target
+    name: Conduit backend per this specification
+    after: baseline
+    description: >-
+      The full system this model describes, including the base RealWorld/Conduit
+      surface and the SPEC-DELTA requirements (rate limiting, audit log,
+      revision history). Everything in platform.yaml and delta.yaml is scoped to
+      this state; nothing in those documents exists in baseline.
+concepts: []
+relationships: []

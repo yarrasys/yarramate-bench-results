@@ -1,0 +1,239 @@
+format: yarramate/v1
+id: delta
+profile: yarramate/core@0.1
+concepts:
+  - id: rate-limiter
+    kind: applicationComponent
+    name: Rate Limiter
+    status: planned
+    description: >-
+      Cross-cutting middleware invoked by the API Gateway (core#api-gateway)
+      before dispatching any mutating (POST/PUT/DELETE) request from an
+      authenticated user. Tracks each user's mutation timestamps in a rolling
+      60-second window and rejects the request with 429 once the 60th mutation
+      in the window would be exceeded. Unauthenticated mutations and all GET
+      requests bypass it entirely — the Gateway never invokes it for them.
+    constraints:
+      - id: window
+        ref: motivation#c-rate-window
+
+  - id: enforce-mutation-rate-limit
+    kind: applicationFunction
+    name: Enforce mutation rate limit
+    status: planned
+    description: >-
+      Rejects the current mutating request with 429 if the acting user already
+      has 60 recorded mutation timestamps within the trailing 60 seconds;
+      otherwise records this request's timestamp and lets dispatch continue.
+
+  - id: rate-limit-window
+    kind: dataObject
+    name: Rate limit window
+    status: planned
+    description: >-
+      Per-user rolling window of recent mutation timestamps (or an equivalent
+      counter), scoped to the authenticated user, used only to evaluate the
+      60-per-60s boundary.
+
+  - id: audit-log-service
+    kind: applicationComponent
+    name: Audit Log Service
+    status: planned
+    description: >-
+      Appends one audit record after every successful mutating request and
+      answers GET /api/audit for the caller's own records. Never invoked for
+      failed or unauthenticated requests.
+    constraints:
+      - id: visibility
+        ref: motivation#c-audit-own-only
+      - id: append-only
+        ref: motivation#c-audit-append-only
+
+  - id: record-audit-entry
+    kind: applicationFunction
+    name: Record audit entry
+    status: planned
+    description: >-
+      Appends one audit record — actor, action, resourceType, resourceId,
+      timestamp — after a mutating request has completed successfully. The
+      action/resourceType/resourceId triple is fixed per endpoint by
+      SPEC-DELTA's D2 table (for example POST /api/articles ->
+      create/article/slug; POST /api/profiles/:username/follow ->
+      follow/profile/username); it is looked up per endpoint, not inferred
+      generically from the HTTP verb and path.
+
+  - id: audit-record
+    kind: dataObject
+    name: Audit record
+    status: planned
+    description: >-
+      One entry: actor (user), action, resourceType, resourceId, timestamp
+      (createdAt). Written once, append-only; application behavior never updates
+      or deletes one.
+
+  - id: audit-log-api
+    kind: applicationService
+    name: Audit Log API
+    status: planned
+    description: >-
+      GET /api/audit — the caller's own audit records, newest first, paginated
+      by limit/offset (defaults 20/0).
+
+  - id: revision-service
+    kind: applicationComponent
+    name: Revision Service
+    status: planned
+    description: >-
+      Invoked by the Article Service (core#article-service) on every PUT
+      /api/articles/:slug, before the new state is applied: captures the
+      article's pre-update title, description, and body as one revision. Answers
+      GET /api/articles/:slug/revisions, author-only.
+    constraints:
+      - id: author-only
+        ref: motivation#c-revision-author-only
+      - id: immutable
+        ref: motivation#c-revision-immutable
+
+  - id: capture-revision
+    kind: applicationFunction
+    name: Capture revision
+    status: planned
+    description: >-
+      Copies the article's current title, description, and body into a new
+      revision record, timestamped, before the Article Service overwrites them
+      with the update payload.
+
+  - id: article-revision
+    kind: dataObject
+    name: Article revision
+    status: planned
+    description: >-
+      One replaced article state: title, description, body, revisedAt. Belongs
+      to exactly one article; deleted when its article is deleted.
+
+  - id: article-revisions-api
+    kind: applicationService
+    name: Article Revisions API
+    status: planned
+    description: >-
+      GET /api/articles/:slug/revisions — newest-first list of the article's
+      replaced states, author-only (403 for any other authenticated user).
+
+relationships:
+  - id: rate-limiter-performs-enforcement
+    kind: assignment
+    from: rate-limiter
+    to: enforce-mutation-rate-limit
+
+  - id: rate-limiter-accesses-window
+    kind: access
+    from: rate-limiter
+    to: rate-limit-window
+    mode: read-write
+
+  - id: rate-limiter-realizes-requirement
+    kind: realization
+    from: rate-limiter
+    to: motivation#req-rate-limit
+
+  - id: audit-log-service-performs-recording
+    kind: assignment
+    from: audit-log-service
+    to: record-audit-entry
+
+  - id: audit-log-service-accesses-audit-record
+    kind: access
+    from: audit-log-service
+    to: audit-record
+    mode: read-write
+
+  - id: audit-log-service-realizes-audit-log-api
+    kind: realization
+    from: audit-log-service
+    to: audit-log-api
+
+  - id: audit-log-service-realizes-requirement
+    kind: realization
+    from: audit-log-service
+    to: motivation#req-audit-log
+
+  - id: audit-log-api-serves-registered-user
+    kind: serving
+    from: audit-log-api
+    to: core#registered-user
+
+  - id: revision-service-performs-capture
+    kind: assignment
+    from: revision-service
+    to: capture-revision
+
+  - id: revision-service-accesses-article-revision
+    kind: access
+    from: revision-service
+    to: article-revision
+    mode: read-write
+
+  - id: revision-service-reads-article
+    kind: access
+    from: revision-service
+    to: core#article
+    mode: read
+
+  - id: revision-service-realizes-revisions-api
+    kind: realization
+    from: revision-service
+    to: article-revisions-api
+
+  - id: revision-service-realizes-requirement
+    kind: realization
+    from: revision-service
+    to: motivation#req-revision-history
+
+  - id: article-revisions-api-serves-registered-user
+    kind: serving
+    from: article-revisions-api
+    to: core#registered-user
+
+  - id: article-owns-its-revisions
+    kind: composition
+    from: core#article
+    to: article-revision
+    description: >-
+      A revision cannot outlive its article; deleting the article deletes its
+      revisions.
+
+  - id: gateway-triggers-rate-limit-check
+    kind: triggering
+    from: core#route-request
+    to: enforce-mutation-rate-limit
+    description: >-
+      Every mutating request is gated by the rate limiter before the Gateway
+      dispatches to the owning domain service. GET requests and unauthenticated
+      mutations skip this step entirely.
+
+  - id: rate-limit-check-triggers-dispatch
+    kind: triggering
+    from: enforce-mutation-rate-limit
+    to: core#articles-api
+    description: >-
+      Continues to the owning domain service once the request is within the
+      caller's rate limit. Articles is shown as the representative path; the
+      same gate applies analogously to every mutating endpoint on Comments,
+      Profiles, and current-user update.
+
+  - id: dispatch-triggers-revision-capture
+    kind: triggering
+    from: core#articles-api
+    to: capture-revision
+    description: >-
+      Specifically on PUT /api/articles/:slug, the Article Service triggers
+      revision capture before persisting the new state. No other mutation
+      touches the Revision Service.
+
+  - id: dispatch-triggers-audit-record
+    kind: triggering
+    from: core#articles-api
+    to: record-audit-entry
+    description: >-
+      After a mutating request completes successfully, the domain service
+      triggers one audit record. Failed requests never reach this step.

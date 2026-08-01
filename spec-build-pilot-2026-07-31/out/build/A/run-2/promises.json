@@ -1,0 +1,73 @@
+{
+  "arm": "A",
+  "declared": 16,
+  "honoured": 16,
+  "missing": [],
+  "names": [
+    {
+      "name": "HTTP Router",
+      "honoured": true
+    },
+    {
+      "name": "Auth Middleware",
+      "honoured": true
+    },
+    {
+      "name": "Rate Limit Middleware",
+      "honoured": true
+    },
+    {
+      "name": "Auth Service",
+      "honoured": true
+    },
+    {
+      "name": "User Service",
+      "honoured": true
+    },
+    {
+      "name": "Profile Service",
+      "honoured": true
+    },
+    {
+      "name": "Article Service",
+      "honoured": true
+    },
+    {
+      "name": "Favorite Service",
+      "honoured": true
+    },
+    {
+      "name": "Comment Service",
+      "honoured": true
+    },
+    {
+      "name": "Tag Service",
+      "honoured": true
+    },
+    {
+      "name": "Audit Log Service",
+      "honoured": true
+    },
+    {
+      "name": "Revision Store",
+      "honoured": true
+    },
+    {
+      "name": "Audit Interceptor",
+      "honoured": true
+    },
+    {
+      "name": "Persistence Layer",
+      "honoured": true
+    },
+    {
+      "name": "Error Mapper",
+      "honoured": true
+    },
+    {
+      "name": "Slug Generator",
+      "honoured": true
+    }
+  ],
+  "deviations": "present"
+}

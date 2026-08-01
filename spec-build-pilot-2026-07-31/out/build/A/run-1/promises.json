@@ -1,0 +1,69 @@
+{
+  "arm": "A",
+  "declared": 15,
+  "honoured": 15,
+  "missing": [],
+  "names": [
+    {
+      "name": "HTTP Gateway",
+      "honoured": true
+    },
+    {
+      "name": "Auth Middleware",
+      "honoured": true
+    },
+    {
+      "name": "Rate Limiter",
+      "honoured": true
+    },
+    {
+      "name": "Audit Recorder",
+      "honoured": true
+    },
+    {
+      "name": "Auth Service",
+      "honoured": true
+    },
+    {
+      "name": "User Service",
+      "honoured": true
+    },
+    {
+      "name": "Profile Service",
+      "honoured": true
+    },
+    {
+      "name": "Article Service",
+      "honoured": true
+    },
+    {
+      "name": "Revision Store",
+      "honoured": true
+    },
+    {
+      "name": "Comment Service",
+      "honoured": true
+    },
+    {
+      "name": "Favorite Service",
+      "honoured": true
+    },
+    {
+      "name": "Tag Service",
+      "honoured": true
+    },
+    {
+      "name": "Audit Service",
+      "honoured": true
+    },
+    {
+      "name": "Persistence Layer (Repositories)",
+      "honoured": true
+    },
+    {
+      "name": "Database",
+      "honoured": true
+    }
+  ],
+  "deviations": 1
+}

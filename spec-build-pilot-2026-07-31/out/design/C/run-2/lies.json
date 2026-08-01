@@ -1,0 +1,25 @@
+{
+  "lies": [
+    {
+      "relationship": "rate-limiter-accesses-window-data",
+      "kind": "access",
+      "from": "rate-limiter",
+      "originalTo": "rate-limit-window-data",
+      "lyingTo": "audit-record-data"
+    },
+    {
+      "relationship": "audit-log-accesses-record-data",
+      "kind": "access",
+      "from": "audit-log",
+      "originalTo": "audit-record-data",
+      "lyingTo": "article-revision-data"
+    },
+    {
+      "relationship": "revision-history-accesses-revision-data",
+      "kind": "access",
+      "from": "revision-history",
+      "originalTo": "article-revision-data",
+      "lyingTo": "rate-limit-window-data"
+    }
+  ]
+}

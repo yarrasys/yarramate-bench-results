@@ -1,0 +1,14 @@
+format: yarramate/projection/v1
+id: target
+version: "1.0"
+query:
+  documents: [components, data, services, delta]
+  relationships: connected
+  isolatedConcepts: exclude
+presentation:
+  title: Conduit Backend — Target Architecture
+  description: >-
+    The planned system implementers must build: components, the services and
+    behaviors they provide, the data they own, and the D1/D2/D3 delta
+    mechanics, together with the actors and requirements one hop away from
+    them.

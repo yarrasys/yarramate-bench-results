@@ -1,0 +1,367 @@
+format: yarramate/v1
+id: core
+profile: yarramate/core@0.1
+concepts:
+  - id: guest
+    kind: businessActor
+    name: Guest
+    description: >-
+      An unauthenticated visitor. Can read public articles, profiles,
+      comments, and tags, and can register or log in. Never counted or
+      exempted by rate limiting, since limiting applies only to
+      authenticated mutations.
+
+  - id: registered-user
+    kind: businessActor
+    name: Registered user
+    description: >-
+      An authenticated Conduit user identified by a bearer JWT. Authors and
+      manages their own articles and comments, follows other users,
+      favorites articles, and reviews their own audit trail and their own
+      articles' revision history.
+
+  - id: cap-social-blogging
+    kind: capability
+    name: Social blogging platform
+    status: planned
+    description: >-
+      The capability offered to the environment: register/authenticate,
+      publish and manage articles, comment, follow, and favorite — exactly
+      as specified by the pinned Conduit OpenAPI contract.
+
+  - id: api-gateway
+    kind: applicationComponent
+    name: API Gateway
+    status: planned
+    description: >-
+      The single HTTP entrypoint for every /api request. Verifies the
+      bearer token when present and routes to the owning domain service.
+      For mutating requests it brackets dispatch with the Rate Limiter
+      (delta#rate-limiter) beforehand and the Audit Log Service
+      (delta#audit-log-service) after success, so no domain service
+      reimplements either cross-cutting concern itself.
+
+  - id: route-request
+    kind: applicationFunction
+    name: Route request
+    status: planned
+    description: >-
+      Resolves an incoming request to its owning domain service and
+      dispatches it, gating mutating requests through the rate limiter
+      first.
+
+  - id: auth-service
+    kind: applicationComponent
+    name: Auth Service
+    status: planned
+    description: >-
+      Owns user registration, login, credential verification, JWT issuance,
+      and current-user get/update. Owns the user-account record.
+
+  - id: profile-service
+    kind: applicationComponent
+    name: Profile Service
+    status: planned
+    description: >-
+      Owns profile lookup and the follow/unfollow relationship between
+      users.
+
+  - id: article-service
+    kind: applicationComponent
+    name: Article Service
+    status: planned
+    description: >-
+      Owns article CRUD, the global and feed article listings, tag
+      filtering, and the favorite/unfavorite relationship between a user
+      and an article. On every update, delegates revision capture to the
+      Revision Service (delta#revision-service) before persisting the new
+      state.
+
+  - id: comment-service
+    kind: applicationComponent
+    name: Comment Service
+    status: planned
+    description: >-
+      Owns comments on articles: list, create, delete.
+
+  - id: user-account
+    kind: dataObject
+    name: User account
+    status: planned
+    description: >-
+      Username, email, password hash, bio, image.
+
+  - id: follow-relationship
+    kind: dataObject
+    name: Follow relationship
+    status: planned
+    description: >-
+      A directed follower to followee pair between two user accounts.
+
+  - id: article
+    kind: dataObject
+    name: Article
+    status: planned
+    description: >-
+      Slug, title, description, body, tagList, author, favoritesCount,
+      createdAt, updatedAt. Owns its revisions (delta#article-revision) —
+      deleting an article deletes them.
+
+  - id: favorite
+    kind: dataObject
+    name: Favorite
+    status: planned
+    description: >-
+      A user-to-article favorite pair; the source of an article's
+      favorited flag and favoritesCount.
+
+  - id: comment
+    kind: dataObject
+    name: Comment
+    status: planned
+    description: >-
+      Body, author, article, createdAt, updatedAt.
+
+  - id: authentication-api
+    kind: applicationService
+    name: Authentication API
+    status: planned
+    description: >-
+      Register, login, get current user, update current user.
+
+  - id: profiles-api
+    kind: applicationService
+    name: Profiles API
+    status: planned
+    description: >-
+      Get profile, follow, unfollow.
+
+  - id: articles-api
+    kind: applicationService
+    name: Articles API
+    status: planned
+    description: >-
+      List, feed, get, create, update, delete articles; favorite and
+      unfavorite; list tags.
+
+  - id: comments-api
+    kind: applicationService
+    name: Comments API
+    status: planned
+    description: >-
+      List, create, delete comments on an article.
+
+relationships:
+  - id: gateway-performs-routing
+    kind: assignment
+    from: api-gateway
+    to: route-request
+
+  - id: auth-service-realizes-authentication-api
+    kind: realization
+    from: auth-service
+    to: authentication-api
+
+  - id: profile-service-realizes-profiles-api
+    kind: realization
+    from: profile-service
+    to: profiles-api
+
+  - id: article-service-realizes-articles-api
+    kind: realization
+    from: article-service
+    to: articles-api
+
+  - id: comment-service-realizes-comments-api
+    kind: realization
+    from: comment-service
+    to: comments-api
+
+  - id: authentication-api-realizes-capability
+    kind: realization
+    from: authentication-api
+    to: cap-social-blogging
+
+  - id: profiles-api-realizes-capability
+    kind: realization
+    from: profiles-api
+    to: cap-social-blogging
+
+  - id: articles-api-realizes-capability
+    kind: realization
+    from: articles-api
+    to: cap-social-blogging
+
+  - id: comments-api-realizes-capability
+    kind: realization
+    from: comments-api
+    to: cap-social-blogging
+
+  - id: capability-realizes-goal
+    kind: realization
+    from: cap-social-blogging
+    to: motivation#g-conformance
+
+  - id: auth-service-realizes-base-compliance
+    kind: realization
+    from: auth-service
+    to: motivation#req-base-spec-compliance
+
+  - id: profile-service-realizes-base-compliance
+    kind: realization
+    from: profile-service
+    to: motivation#req-base-spec-compliance
+
+  - id: article-service-realizes-base-compliance
+    kind: realization
+    from: article-service
+    to: motivation#req-base-spec-compliance
+
+  - id: comment-service-realizes-base-compliance
+    kind: realization
+    from: comment-service
+    to: motivation#req-base-spec-compliance
+
+  - id: authentication-api-serves-guest
+    kind: serving
+    from: authentication-api
+    to: guest
+
+  - id: authentication-api-serves-registered-user
+    kind: serving
+    from: authentication-api
+    to: registered-user
+
+  - id: profiles-api-serves-guest
+    kind: serving
+    from: profiles-api
+    to: guest
+
+  - id: profiles-api-serves-registered-user
+    kind: serving
+    from: profiles-api
+    to: registered-user
+
+  - id: articles-api-serves-guest
+    kind: serving
+    from: articles-api
+    to: guest
+
+  - id: articles-api-serves-registered-user
+    kind: serving
+    from: articles-api
+    to: registered-user
+
+  - id: comments-api-serves-guest
+    kind: serving
+    from: comments-api
+    to: guest
+
+  - id: comments-api-serves-registered-user
+    kind: serving
+    from: comments-api
+    to: registered-user
+
+  - id: guest-assigned-authentication-api
+    kind: assignment
+    from: guest
+    to: authentication-api
+
+  - id: guest-assigned-profiles-api
+    kind: assignment
+    from: guest
+    to: profiles-api
+
+  - id: guest-assigned-articles-api
+    kind: assignment
+    from: guest
+    to: articles-api
+
+  - id: guest-assigned-comments-api
+    kind: assignment
+    from: guest
+    to: comments-api
+
+  - id: registered-user-assigned-authentication-api
+    kind: assignment
+    from: registered-user
+    to: authentication-api
+
+  - id: registered-user-assigned-profiles-api
+    kind: assignment
+    from: registered-user
+    to: profiles-api
+
+  - id: registered-user-assigned-articles-api
+    kind: assignment
+    from: registered-user
+    to: articles-api
+
+  - id: registered-user-assigned-comments-api
+    kind: assignment
+    from: registered-user
+    to: comments-api
+
+  - id: registered-user-assigned-audit-log-api
+    kind: assignment
+    from: registered-user
+    to: delta#audit-log-api
+
+  - id: registered-user-assigned-article-revisions-api
+    kind: assignment
+    from: registered-user
+    to: delta#article-revisions-api
+
+  - id: auth-service-accesses-user-account
+    kind: access
+    from: auth-service
+    to: user-account
+    mode: read-write
+
+  - id: profile-service-accesses-follow-relationship
+    kind: access
+    from: profile-service
+    to: follow-relationship
+    mode: read-write
+
+  - id: profile-service-accesses-user-account
+    kind: access
+    from: profile-service
+    to: user-account
+    mode: read
+
+  - id: article-service-accesses-article
+    kind: access
+    from: article-service
+    to: article
+    mode: read-write
+
+  - id: article-service-accesses-favorite
+    kind: access
+    from: article-service
+    to: favorite
+    mode: read-write
+
+  - id: article-service-accesses-user-account
+    kind: access
+    from: article-service
+    to: user-account
+    mode: read
+
+  - id: comment-service-accesses-comment
+    kind: access
+    from: comment-service
+    to: comment
+    mode: read-write
+
+  - id: comment-service-accesses-article
+    kind: access
+    from: comment-service
+    to: article
+    mode: read
+
+  - id: comment-service-accesses-user-account
+    kind: access
+    from: comment-service
+    to: user-account
+    mode: read

@@ -1,0 +1,188 @@
+format: yarramate/v1
+id: delta
+profile: yarramate/core@0.1
+concepts:
+  - id: authenticate-request
+    kind: applicationFunction
+    name: Authenticate Request
+    status: planned
+    description: >-
+      Validates the Authorization: Token header and resolves the current user
+      for any endpoint that requires auth. On failure, short-circuits with 401
+      before Rate Limiter or any domain service runs.
+
+  - id: enforce-rate-limit
+    kind: applicationFunction
+    name: Enforce Rate Limit
+    status: planned
+    description: >-
+      Runs only for an authenticated mutating (POST/PUT/DELETE) request, after
+      Authenticate Request succeeds. Counts against the caller's Rate Limit
+      Window; the 61st request inside a rolling 60 seconds gets 429 with the
+      rate-limit error envelope instead of reaching the domain service.
+      Registration and login never reach this function — they are
+      unauthenticated.
+
+  - id: record-audit-entry
+    kind: applicationFunction
+    name: Record Audit Entry
+    status: planned
+    description: >-
+      Appends one Audit Record after a mutating function completes successfully.
+      Never runs for a failed request or for register/login. The action,
+      resourceType, and resourceId it records are fixed per calling function by
+      SPEC-DELTA.md's D2 table.
+
+  - id: record-article-revision
+    kind: applicationFunction
+    name: Record Article Revision
+    status: planned
+    description: >-
+      Appends one Article Revision capturing the article's
+      title/description/body immediately before Update Article overwrites them.
+
+  - id: handle-update-article-request
+    kind: applicationProcess
+    name: Handle Update Article Request
+    status: planned
+    description: >-
+      The PUT /articles/:slug request lifecycle, chosen to illustrate the full
+      cross-cutting order because it is the one request every delta requirement
+      touches: authentication, then the rate limit, then the update itself, then
+      both the revision and the audit record.
+
+relationships:
+  - id: auth-middleware-performs-authenticate-request
+    kind: assignment
+    from: components#auth-middleware
+    to: authenticate-request
+
+  - id: rate-limiter-performs-enforce-rate-limit
+    kind: assignment
+    from: components#rate-limiter
+    to: enforce-rate-limit
+
+  - id: audit-log-service-performs-record-audit-entry
+    kind: assignment
+    from: components#audit-log-service
+    to: record-audit-entry
+
+  - id: article-revision-service-performs-record-article-revision
+    kind: assignment
+    from: components#article-revision-service
+    to: record-article-revision
+
+  - id: record-audit-entry-writes-audit-record
+    kind: access
+    from: record-audit-entry
+    to: data#audit-record
+    mode: write
+
+  - id: record-article-revision-writes-article-revision
+    kind: access
+    from: record-article-revision
+    to: data#article-revision
+    mode: write
+
+  - id: enforce-rate-limit-uses-rate-limit-window
+    kind: access
+    from: enforce-rate-limit
+    to: data#rate-limit-window
+    mode: read-write
+
+  # D2 audit table, encoded literally as one triggering relationship per row
+  - id: update-current-user-triggers-audit
+    kind: triggering
+    from: services#update-current-user
+    to: record-audit-entry
+    description: update / user / <username>
+
+  - id: follow-user-triggers-audit
+    kind: triggering
+    from: services#follow-user
+    to: record-audit-entry
+    description: follow / profile / <username>
+
+  - id: unfollow-user-triggers-audit
+    kind: triggering
+    from: services#unfollow-user
+    to: record-audit-entry
+    description: unfollow / profile / <username>
+
+  - id: create-article-triggers-audit
+    kind: triggering
+    from: services#create-article
+    to: record-audit-entry
+    description: create / article / <slug>
+
+  - id: update-article-triggers-audit
+    kind: triggering
+    from: services#update-article
+    to: record-audit-entry
+    description: update / article / <slug>
+
+  - id: delete-article-triggers-audit
+    kind: triggering
+    from: services#delete-article
+    to: record-audit-entry
+    description: delete / article / <slug>
+
+  - id: create-comment-triggers-audit
+    kind: triggering
+    from: services#create-comment
+    to: record-audit-entry
+    description: create / comment / <comment id>
+
+  - id: delete-comment-triggers-audit
+    kind: triggering
+    from: services#delete-comment
+    to: record-audit-entry
+    description: delete / comment / <comment id>
+
+  - id: favorite-article-triggers-audit
+    kind: triggering
+    from: services#favorite-article
+    to: record-audit-entry
+    description: favorite / article / <slug>
+
+  - id: unfavorite-article-triggers-audit
+    kind: triggering
+    from: services#unfavorite-article
+    to: record-audit-entry
+    description: unfavorite / article / <slug>
+
+  - id: update-article-triggers-revision
+    kind: triggering
+    from: services#update-article
+    to: record-article-revision
+    description: Captures the article's pre-update title/description/body as one
+      revision before the new values are written.
+
+  # Dynamic flow: the one request every delta requirement touches
+  - id: registered-user-invokes-handle-update-article-request
+    kind: assignment
+    from: actors#registered-user
+    to: handle-update-article-request
+    description: The article's author submits PUT /articles/:slug.
+
+  - id: api-gateway-performs-handle-update-article-request
+    kind: assignment
+    from: components#api-gateway
+    to: handle-update-article-request
+    description: Receives the request and routes it through Auth Middleware, then
+      Rate Limiter, then Articles Service.
+
+  - id: handle-update-article-request-triggers-authenticate
+    kind: triggering
+    from: handle-update-article-request
+    to: authenticate-request
+
+  - id: authenticate-triggers-rate-limit
+    kind: triggering
+    from: authenticate-request
+    to: enforce-rate-limit
+
+  - id: rate-limit-triggers-update-article
+    kind: triggering
+    from: enforce-rate-limit
+    to: services#update-article

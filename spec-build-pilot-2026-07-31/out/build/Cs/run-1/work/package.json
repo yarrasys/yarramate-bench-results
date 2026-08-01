@@ -1,0 +1,13 @@
+{
+  "name": "conduit-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Conduit (RealWorld) API backend implementing the pinned OpenAPI spec plus the SPEC-DELTA requirements (rate limiting, audit log, article revisions).",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
