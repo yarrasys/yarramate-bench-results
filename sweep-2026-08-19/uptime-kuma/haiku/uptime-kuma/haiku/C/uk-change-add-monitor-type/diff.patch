@@ -1,0 +1,164 @@
+diff --git a/server/monitor-types/tcp-banner.js b/server/monitor-types/tcp-banner.js
+new file mode 100644
+index 0000000..a724eb5
+--- /dev/null
++++ b/server/monitor-types/tcp-banner.js
+@@ -0,0 +1,67 @@
++const { MonitorType } = require("./monitor-type");
++const { UP, log } = require("../../src/util");
++const net = require("net");
++const dayjs = require("dayjs");
++
++class TcpBannerMonitorType extends MonitorType {
++	name = "tcp-banner";
++
++	async check(monitor, heartbeat, _server) {
++		const startTime = dayjs().valueOf();
++		const socket = net.createConnection({
++			host: monitor.hostname,
++			port: monitor.port,
++			timeout: (monitor.timeout || 30) * 1000,
++		});
++
++		await new Promise((resolve, reject) => {
++			let bannerReceived = false;
++
++			socket.on("connect", () => {
++				log.debug(this.name, `[${monitor.name}] Connected to ${monitor.hostname}:${monitor.port}`);
++			});
++
++			socket.on("data", (data) => {
++				if (bannerReceived) {
++					return;
++				}
++				bannerReceived = true;
++
++				const banner = data.toString().trim();
++				log.debug(this.name, `[${monitor.name}] Received banner: ${banner}`);
++
++				heartbeat.ping = dayjs().valueOf() - startTime;
++
++				if (monitor.keyword && banner.includes(monitor.keyword)) {
++					heartbeat.msg = `Banner contains keyword: "${monitor.keyword}"`;
++					heartbeat.status = UP;
++					resolve();
++				} else if (!monitor.keyword) {
++					heartbeat.msg = `Banner received: ${banner}`;
++					heartbeat.status = UP;
++					resolve();
++				} else {
++					reject(
++						new Error(
++							`Banner does not contain keyword "${monitor.keyword}". Received: ${banner}`
++						)
++					);
++				}
++
++				socket.end();
++			});
++
++			socket.on("error", (error) => {
++				reject(new Error(`Connection failed: ${error.message}`));
++			});
++
++			socket.on("timeout", () => {
++				reject(new Error("Connection timed out"));
++			});
++		});
++	}
++}
++
++module.exports = {
++	TcpBannerMonitorType,
++};
+diff --git a/server/uptime-kuma-server.js b/server/uptime-kuma-server.js
+index 6393605..441c204 100644
+--- a/server/uptime-kuma-server.js
++++ b/server/uptime-kuma-server.js
+@@ -135,6 +135,7 @@ class UptimeKumaServer {
+         UptimeKumaServer.monitorTypeList["mysql"] = new MysqlMonitorType();
+         UptimeKumaServer.monitorTypeList["oracledb"] = new OracleDbMonitorType();
+         UptimeKumaServer.monitorTypeList["ntp"] = new NTPMonitorType();
++        UptimeKumaServer.monitorTypeList["tcp-banner"] = new TcpBannerMonitorType();
+ 
+         // Allow all CORS origins (polling) in development
+         let cors = undefined;
+@@ -590,4 +591,5 @@ const { MssqlMonitorType } = require("./monitor-types/mssql");
+ const { MysqlMonitorType } = require("./monitor-types/mysql");
+ const { OracleDbMonitorType } = require("./monitor-types/oracledb");
+ const { NTPMonitorType } = require("./monitor-types/ntp");
++const { TcpBannerMonitorType } = require("./monitor-types/tcp-banner");
+ const Monitor = require("./model/monitor");
+diff --git a/src/pages/EditMonitor.vue b/src/pages/EditMonitor.vue
+index 8afd09b..44d5089 100644
+--- a/src/pages/EditMonitor.vue
++++ b/src/pages/EditMonitor.vue
+@@ -90,6 +90,7 @@
+                                             SIP Options Ping
+                                         </option>
+                                         <option value="smtp">SMTP</option>
++                                        <option value="tcp-banner">TCP Banner</option>
+                                         <option value="snmp">SNMP</option>
+                                         <option v-if="!$root.info.isContainer" value="tailscale-ping">
+                                             Tailscale Ping
+@@ -271,18 +272,21 @@
+                             </div>
+ 
+                             <!-- Keyword -->
+-                            <div v-if="monitor.type === 'keyword' || monitor.type === 'grpc-keyword'" class="my-3">
++                            <div v-if="monitor.type === 'keyword' || monitor.type === 'grpc-keyword' || monitor.type === 'tcp-banner'" class="my-3">
+                                 <label for="keyword" class="form-label">{{ $t("Keyword") }}</label>
+                                 <input
+                                     id="keyword"
+                                     v-model="monitor.keyword"
+                                     type="text"
+                                     class="form-control"
+-                                    required
++                                    :required="monitor.type === 'keyword' || monitor.type === 'grpc-keyword'"
+                                 />
+-                                <div class="form-text">
++                                <div v-if="monitor.type !== 'tcp-banner'" class="form-text">
+                                     {{ $t("keywordDescription") }}
+                                 </div>
++                                <div v-if="monitor.type === 'tcp-banner'" class="form-text">
++                                    Search for a keyword in the TCP banner. Leave empty to accept any banner.
++                                </div>
+                             </div>
+ 
+                             <!-- Invert keyword -->
+@@ -476,7 +480,7 @@
+                             </template>
+ 
+                             <!-- Hostname -->
+-                            <!-- TCP Port / Ping / DNS / Steam / MQTT / Radius / Tailscale Ping / SNMP / SMTP / SIP Options / NTP only -->
++                            <!-- TCP Port / Ping / DNS / Steam / MQTT / Radius / Tailscale Ping / SNMP / SMTP / SIP Options / NTP / TCP Banner only -->
+                             <div
+                                 v-if="
+                                     monitor.type === 'port' ||
+@@ -490,7 +494,8 @@
+                                     monitor.type === 'smtp' ||
+                                     monitor.type === 'snmp' ||
+                                     monitor.type === 'sip-options' ||
+-                                    monitor.type === 'ntp'
++                                    monitor.type === 'ntp' ||
++                                    monitor.type === 'tcp-banner'
+                                 "
+                                 class="my-3"
+                             >
+@@ -691,7 +696,7 @@
+                             </template>
+ 
+                             <!-- Port -->
+-                            <!-- For TCP Port / Steam / MQTT / Radius Type / SNMP / SIP Options / NTP -->
++                            <!-- For TCP Port / Steam / MQTT / Radius Type / SNMP / SIP Options / NTP / TCP Banner -->
+                             <div
+                                 v-if="
+                                     monitor.type === 'port' ||
+@@ -703,6 +708,7 @@
+                                     monitor.type === 'snmp' ||
+                                     monitor.type === 'sip-options' ||
+                                     monitor.type === 'ntp' ||
++                                    monitor.type === 'tcp-banner' ||
+                                     (monitor.type === 'globalping' &&
+                                         monitor.subtype === 'ping' &&
+                                         monitor.protocol === 'TCP')

@@ -1,0 +1,94 @@
+diff --git a/httpie/sessions.py b/httpie/sessions.py
+index 99dcdba..e9aec43 100644
+--- a/httpie/sessions.py
++++ b/httpie/sessions.py
+@@ -26,6 +26,19 @@ from .legacy import (
+ )
+ 
+ 
++class UnknownAuthPluginError(Exception):
++    """Raised when trying to use an auth type that is not installed."""
++    def __init__(self, auth_type: str, session_id: str, session_path: Path):
++        self.auth_type = auth_type
++        self.session_id = session_id
++        self.session_path = session_path
++        super().__init__(
++            f'The "{auth_type}" auth plugin used by session {session_id} is not installed.\n'
++            f'Session file: {session_path}\n'
++            f'Please install the corresponding auth plugin to use this session.'
++        )
++
++
+ SESSIONS_DIR_NAME = 'sessions'
+ DEFAULT_SESSIONS_DIR = DEFAULT_CONFIG_DIR / SESSIONS_DIR_NAME
+ VALID_SESSION_NAME_PATTERN = re.compile('^[a-zA-Z0-9_.-]+$')
+@@ -275,7 +288,14 @@ class Session(BaseConfigDict):
+         if not auth or not auth['type']:
+             return
+ 
+-        plugin = plugin_manager.get_auth_plugin(auth['type'])()
++        try:
++            plugin = plugin_manager.get_auth_plugin(auth['type'])()
++        except KeyError:
++            raise UnknownAuthPluginError(
++                auth_type=auth['type'],
++                session_id=self.session_id,
++                session_path=self.path
++            )
+ 
+         credentials = {'username': None, 'password': None}
+         try:
+diff --git a/tests/test_sessions.py b/tests/test_sessions.py
+index aa52434..ebcefd4 100644
+--- a/tests/test_sessions.py
++++ b/tests/test_sessions.py
+@@ -850,3 +850,49 @@ def test_secure_cookies_on_localhost(mock_env, tmp_path, server, expected_cookie
+         server + '/cookies'
+     )
+     assert r.json == {'cookies': expected_cookies}
++
++
++def test_missing_auth_plugin(tmp_path, mock_env, httpbin):
++    """Test that missing auth plugins produce a clear error message."""
++    from httpie.sessions import UnknownAuthPluginError
++
++    session_path = tmp_path / 'session.json'
++    session_data = {
++        'auth': {
++            'type': 'nonexistent-plugin',
++            'raw_auth': 'user:pass'
++        }
++    }
++    session_path.write_text(json.dumps(session_data), encoding=UTF8)
++
++    with pytest.raises(UnknownAuthPluginError) as exc_info:
++        session = Session(session_path, env=mock_env, session_id='test', bound_host=DUMMY_HOST)
++        session.load()
++        _ = session.auth
++
++    assert exc_info.value.auth_type == 'nonexistent-plugin'
++    assert exc_info.value.session_id == 'test'
++    assert str(session_path) in str(exc_info.value)
++    assert 'not installed' in str(exc_info.value)
++    assert 'auth plugin' in str(exc_info.value).lower()
++
++
++def test_missing_auth_plugin_http_request(tmp_path, httpbin):
++    """Test that HTTP requests with missing auth plugins fail with clear error."""
++    session_path = tmp_path / 'session.json'
++    session_data = {
++        'auth': {
++            'type': 'nonexistent-plugin',
++            'raw_auth': 'user:pass'
++        }
++    }
++    session_path.write_text(json.dumps(session_data), encoding=UTF8)
++
++    r = http(
++        '--session', str(session_path),
++        httpbin + '/get',
++        tolerate_error_exit_status=True,
++    )
++
++    assert 'nonexistent-plugin' in r.stderr or 'nonexistent-plugin' in r
++    assert 'not installed' in r.stderr or 'not installed' in r

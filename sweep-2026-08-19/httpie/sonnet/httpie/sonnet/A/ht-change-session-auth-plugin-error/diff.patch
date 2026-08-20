@@ -1,0 +1,76 @@
+diff --git a/httpie/sessions.py b/httpie/sessions.py
+index 99dcdba..5fd55ea 100644
+--- a/httpie/sessions.py
++++ b/httpie/sessions.py
+@@ -39,6 +39,10 @@ KEPT_COOKIE_OPTIONS = ['name', 'expires', 'path', 'value', 'domain', 'secure']
+ DEFAULT_COOKIE_PATH = '/'
+ 
+ 
++class SessionAuthPluginNotFoundError(Exception):
++    pass
++
++
+ def is_anonymous_session(session_name: str) -> bool:
+     return os.path.sep in session_name
+ 
+@@ -275,7 +279,18 @@ class Session(BaseConfigDict):
+         if not auth or not auth['type']:
+             return
+ 
+-        plugin = plugin_manager.get_auth_plugin(auth['type'])()
++        try:
++            auth_plugin = plugin_manager.get_auth_plugin(auth['type'])
++        except KeyError:
++            raise SessionAuthPluginNotFoundError(
++                f'Unknown authentication type "{auth["type"]}" found in session '
++                f'"{self.session_id}" ({self.path}). '
++                f'The auth plugin that provides this authentication type is not '
++                f'installed. Please install the plugin that provides the '
++                f'"{auth["type"]}" authentication type, or remove/update the '
++                f'"auth" entry in the session file.'
++            )
++        plugin = auth_plugin()
+ 
+         credentials = {'username': None, 'password': None}
+         try:
+diff --git a/tests/test_sessions.py b/tests/test_sessions.py
+index aa52434..8918e74 100644
+--- a/tests/test_sessions.py
++++ b/tests/test_sessions.py
+@@ -16,6 +16,7 @@ from httpie.plugins import AuthPlugin
+ from httpie.plugins.builtin import HTTPBasicAuth
+ from httpie.plugins.registry import plugin_manager
+ from httpie.sessions import Session
++from httpie.status import ExitStatus
+ from httpie.utils import get_expired_cookies
+ from .test_auth_plugins import basic_auth
+ from .utils import DUMMY_HOST, HTTP_OK, MockEnvironment, http, mk_config_dir
+@@ -366,6 +367,28 @@ class TestSession(SessionTestBase):
+         assert updated_session['auth']['raw_auth'] == 'user:password'
+         plugin_manager.unregister(Plugin)
+ 
++    def test_session_with_uninstalled_auth_plugin_type(self, httpbin):
++        self.config_dir = mk_config_dir()
++        session_path = self.config_dir / 'test-session.json'
++        session_path.write_text(json.dumps({
++            'auth': {
++                'type': 'plugin-that-is-not-installed',
++                'raw_auth': 'user:password',
++            },
++            'cookies': [],
++            'headers': [],
++        }), encoding=UTF8)
++
++        r = http(
++            '--session', str(session_path),
++            httpbin + '/get',
++            tolerate_error_exit_status=True,
++        )
++        assert r.exit_status == ExitStatus.ERROR
++        assert 'plugin-that-is-not-installed' in r.stderr
++        assert str(session_path) in r.stderr
++        assert 'Traceback' not in r.stderr
++
+ 
+ class TestExpiredCookies(CookieTestBase):
+ 

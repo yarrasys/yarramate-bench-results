@@ -1,0 +1,98 @@
+diff --git a/.yarramate/architecture/kafka.yaml b/.yarramate/architecture/kafka.yaml
+index 92745a4..2019c04 100644
+--- a/.yarramate/architecture/kafka.yaml
++++ b/.yarramate/architecture/kafka.yaml
+@@ -187,6 +187,21 @@ concepts:
+     description: "__consumer_offsets: the compacted internal topic storing committed
+       consumer offsets and group metadata, written by the group coordinator
+       (common/internals/Topic.java; OffsetMetadataManager)."
++  - id: transaction-coordinator
++    kind: applicationComponent
++    name: Transaction coordinator
++    status: current
++    description: TransactionCoordinator running on a broker. It manages producer
++      transactions, assigning producers to coordinators based on transactional ID,
++      coordinating the two-phase commit protocol, and persisting transaction state
++      to the __transaction_state topic (kafka/coordinator/transaction/TransactionCoordinator.scala).
++  - id: transaction-state
++    kind: dataObject
++    name: Transaction state
++    status: current
++    description: "__transaction_state: the compacted internal topic storing producer
++      transaction metadata and state, written by the transaction coordinator
++      (common/internals/Topic.java)."
+ relationships:
+   - id: cluster-composes-controller-quorum
+     kind: composition
+@@ -222,6 +237,12 @@ relationships:
+     to: replica-fetcher
+     description: A broker hosts replica fetcher threads for partitions where it acts
+       as a follower.
++  - id: broker-composes-transaction-coordinator
++    kind: composition
++    from: broker
++    to: transaction-coordinator
++    description: A broker hosts a transaction coordinator that manages producer
++      transactions for assigned transactional IDs.
+   - id: log-manager-composes-partition-log
+     kind: composition
+     from: log-manager
+@@ -318,6 +339,13 @@ relationships:
+     mode: read-write
+     description: The group coordinator commits and reads offsets in the
+       __consumer_offsets topic.
++  - id: transaction-coordinator-manages-state
++    kind: access
++    from: transaction-coordinator
++    to: transaction-state
++    mode: read-write
++    description: The transaction coordinator persists and reads producer transaction
++      state in the __transaction_state topic.
+   - id: broker-reads-metadata-cache
+     kind: access
+     from: broker
+@@ -346,6 +374,14 @@ relationships:
+     content: Produce request (batched producer records)
+     description: The Sender builds a ProduceRequest with the configured acks and
+       sends ready batches to the partition leader.
++  - id: producer-init-transaction
++    kind: flow
++    from: producer-client
++    to: transaction-coordinator
++    content: InitProducerId, AddPartitionsToTxn, EndTxn requests
++    description: A transactional producer sends InitProducerId, AddPartitionsToTxn,
++      and EndTxn requests to the transaction coordinator on a broker to manage
++      transaction lifecycle and atomicity (kafka/coordinator/transaction/TransactionCoordinator.scala).
+   - id: broker-appends-log
+     kind: flow
+     from: broker
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index e411fc8..bdc333d 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -30,6 +30,9 @@ mappings:
+   - native: kafka#broker-composes-replica-fetcher
+     external: brokerComposesReplicaFetcher
+     type: relationship
++  - native: kafka#broker-composes-transaction-coordinator
++    external: brokerComposesTransactionCoordinator
++    type: relationship
+   - native: kafka#broker-composes-replica-manager
+     external: brokerComposesReplicaManager
+     type: relationship
+@@ -207,3 +210,15 @@ mappings:
+   - native: kafka#topic-partition
+     external: topicPartition
+     type: concept
++  - native: kafka#transaction-coordinator
++    external: transactionCoordinator
++    type: concept
++  - native: kafka#transaction-state
++    external: transactionState
++    type: concept
++  - native: kafka#transaction-coordinator-manages-state
++    external: transactionCoordinatorManagesState
++    type: relationship
++  - native: kafka#producer-init-transaction
++    external: producerInitTransaction
++    type: relationship

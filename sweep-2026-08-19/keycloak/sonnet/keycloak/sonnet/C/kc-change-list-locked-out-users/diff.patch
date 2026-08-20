@@ -1,0 +1,175 @@
+diff --git a/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/JpaUserLoginFailureProvider.java b/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/JpaUserLoginFailureProvider.java
+index c528797..f807e7f 100644
+--- a/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/JpaUserLoginFailureProvider.java
++++ b/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/JpaUserLoginFailureProvider.java
+@@ -21,6 +21,7 @@ import java.util.HashMap;
+ import java.util.HashSet;
+ import java.util.Map;
+ import java.util.Set;
++import java.util.stream.Stream;
+ 
+ import jakarta.persistence.EntityManager;
+ import jakarta.persistence.LockModeType;
+@@ -66,6 +67,15 @@ public class JpaUserLoginFailureProvider implements UserLoginFailureProvider {
+         return model;
+     }
+ 
++    @Override
++    public Stream<UserLoginFailureModel> getUserLoginFailuresStream(RealmModel realm) {
++        var em = getEntityManager();
++        return em.createNamedQuery("getLoginFailuresByRealm", LoginFailureEntity.class)
++                .setParameter("realmId", realm.getId())
++                .getResultStream()
++                .map(entity -> new UserLoginFailureAdapter(em, entity));
++    }
++
+     @Override
+     public UserLoginFailureModel addUserLoginFailure(RealmModel realm, String userId) {
+         var em = getEntityManager();
+diff --git a/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/LoginFailureEntity.java b/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/LoginFailureEntity.java
+index 83c6211..eb746c3 100644
+--- a/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/LoginFailureEntity.java
++++ b/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/LoginFailureEntity.java
+@@ -45,6 +45,10 @@ import org.keycloak.connections.jpa.AsynchronousCommitAllowed;
+                 name = "deleteLoginFailureByRealm",
+                 query = "delete from LoginFailureEntity e where e.realmId = :realmId"
+         ),
++        @NamedQuery(
++                name = "getLoginFailuresByRealm",
++                query = "select e from LoginFailureEntity e where e.realmId = :realmId"
++        ),
+         @NamedQuery(
+                 name = "findExpiredLoginFailureUserIdsByRealm",
+                 query = "select e.userId from LoginFailureEntity e where e.realmId = :realmId and e.lastFailure < :expire"
+diff --git a/server-spi-private/src/main/java/org/keycloak/services/managers/BruteForceProtector.java b/server-spi-private/src/main/java/org/keycloak/services/managers/BruteForceProtector.java
+index 42ae7ec..e1fbcbd 100755
+--- a/server-spi-private/src/main/java/org/keycloak/services/managers/BruteForceProtector.java
++++ b/server-spi-private/src/main/java/org/keycloak/services/managers/BruteForceProtector.java
+@@ -24,6 +24,7 @@ import jakarta.ws.rs.core.UriInfo;
+ import org.keycloak.common.ClientConnection;
+ import org.keycloak.models.KeycloakSession;
+ import org.keycloak.models.RealmModel;
++import org.keycloak.models.UserLoginFailureModel;
+ import org.keycloak.models.UserModel;
+ import org.keycloak.provider.Provider;
+ 
+@@ -40,6 +41,13 @@ public interface BruteForceProtector extends Provider {
+ 
+     boolean isTemporarilyDisabled(KeycloakSession session, RealmModel realm, UserModel user);
+ 
++    /**
++     * Checks whether the lockout window recorded in the given login failure record is still active.
++     * @param userLoginFailure {@link UserLoginFailureModel} the login failure record to check.
++     * @return {@code true} if the record's lockout-until time is still in the future.
++     */
++    boolean isTemporarilyDisabled(UserLoginFailureModel userLoginFailure);
++
+     boolean isPermanentlyLockedOut(KeycloakSession session, RealmModel realm, UserModel user);
+ 
+     /**
+diff --git a/server-spi/src/main/java/org/keycloak/models/UserLoginFailureProvider.java b/server-spi/src/main/java/org/keycloak/models/UserLoginFailureProvider.java
+index da05180..72a26da 100644
+--- a/server-spi/src/main/java/org/keycloak/models/UserLoginFailureProvider.java
++++ b/server-spi/src/main/java/org/keycloak/models/UserLoginFailureProvider.java
+@@ -16,6 +16,8 @@
+  */
+ package org.keycloak.models;
+ 
++import java.util.stream.Stream;
++
+ import org.keycloak.provider.Provider;
+ 
+ /**
+@@ -31,6 +33,15 @@ public interface UserLoginFailureProvider extends Provider {
+      */
+     UserLoginFailureModel getUserLoginFailure(RealmModel realm, String userId);
+ 
++    /**
++     * Returns a stream of every {@link UserLoginFailureModel} stored for the given realm.
++     * @param realm {@link RealmModel}
++     * @return Stream of all stored login failure records for the realm.
++     */
++    default Stream<UserLoginFailureModel> getUserLoginFailuresStream(RealmModel realm) {
++        throw new UnsupportedOperationException("getUserLoginFailuresStream is not supported by this storage provider");
++    }
++
+     /**
+      * Adds a {@link UserLoginFailureModel} for the given realm and user id.
+      * @param realm {@link RealmModel}
+diff --git a/services/src/main/java/org/keycloak/services/managers/DefaultBruteForceProtector.java b/services/src/main/java/org/keycloak/services/managers/DefaultBruteForceProtector.java
+index 388a71b..91ec072 100644
+--- a/services/src/main/java/org/keycloak/services/managers/DefaultBruteForceProtector.java
++++ b/services/src/main/java/org/keycloak/services/managers/DefaultBruteForceProtector.java
+@@ -267,15 +267,17 @@ public class DefaultBruteForceProtector implements BruteForceProtector {
+     public boolean isTemporarilyDisabled(KeycloakSession session, RealmModel realm, UserModel user) {
+         UserLoginFailureModel userLoginFailure = getUserFailureModel(session, realm, user.getId());
+ 
+-        if (userLoginFailure != null) {
+-            long currTime = Time.currentTimeMillis() / 1000;
+-            int failedLoginNotBefore = userLoginFailure.getFailedLoginNotBefore();
+-            if (currTime < failedLoginNotBefore) {
+-                logger.debugv("Current: {0} notBefore: {1}", currTime, failedLoginNotBefore);
+-                return true;
+-            }
+-        }
++        return userLoginFailure != null && isTemporarilyDisabled(userLoginFailure);
++    }
+ 
++    @Override
++    public boolean isTemporarilyDisabled(UserLoginFailureModel userLoginFailure) {
++        long currTime = Time.currentTimeMillis() / 1000;
++        int failedLoginNotBefore = userLoginFailure.getFailedLoginNotBefore();
++        if (currTime < failedLoginNotBefore) {
++            logger.debugv("Current: {0} notBefore: {1}", currTime, failedLoginNotBefore);
++            return true;
++        }
+ 
+         return false;
+     }
+diff --git a/services/src/main/java/org/keycloak/services/resources/admin/AttackDetectionResource.java b/services/src/main/java/org/keycloak/services/resources/admin/AttackDetectionResource.java
+index ce498ce..c9510af 100755
+--- a/services/src/main/java/org/keycloak/services/resources/admin/AttackDetectionResource.java
++++ b/services/src/main/java/org/keycloak/services/resources/admin/AttackDetectionResource.java
+@@ -18,6 +18,8 @@ package org.keycloak.services.resources.admin;
+ 
+ import java.util.HashMap;
+ import java.util.Map;
++import java.util.Set;
++import java.util.stream.Collectors;
+ 
+ import jakarta.ws.rs.DELETE;
+ import jakarta.ws.rs.GET;
+@@ -126,6 +128,33 @@ public class AttackDetectionResource {
+         return data;
+     }
+ 
++    /**
++     * Get the ids of users that are presently temporarily locked out due to brute force detection
++     *
++     * @return
++     */
++    @GET
++    @Path("brute-force/users")
++    @NoCache
++    @Produces(MediaType.APPLICATION_JSON)
++    @Tag(name = KeycloakOpenAPI.Admin.Tags.ATTACK_DETECTION)
++    @Operation( summary = "Get the ids of users that are presently temporarily locked out due to brute force detection")
++    public Set<String> getUsersLockedByBruteForce() {
++        auth.users().requireView();
++
++        if (!realm.isBruteForceProtected()) {
++            return Set.of();
++        }
++
++        BruteForceProtector bruteForceProtector = session.getProvider(BruteForceProtector.class);
++        try (var failures = session.loginFailures().getUserLoginFailuresStream(realm)) {
++            return failures
++                    .filter(bruteForceProtector::isTemporarilyDisabled)
++                    .map(UserLoginFailureModel::getUserId)
++                    .collect(Collectors.toSet());
++        }
++    }
++
+     private boolean isUserDisabled(UserLoginFailureModel model, UserModel user) {
+         if(user == null) {
+             return Time.currentTime() < model.getFailedLoginNotBefore();

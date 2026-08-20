@@ -1,0 +1,145 @@
+diff --git a/.yarramate/architecture/kafka.yaml b/.yarramate/architecture/kafka.yaml
+index 92745a4..a28958e 100644
+--- a/.yarramate/architecture/kafka.yaml
++++ b/.yarramate/architecture/kafka.yaml
+@@ -24,6 +24,18 @@ concepts:
+       thread (clients/producer). It batches records per partition and sends
+       Produce requests to partition leaders; the acks setting controls
+       durability.
++  - id: producer-idempotence-tracker
++    kind: applicationComponent
++    name: Producer idempotence tracker
++    status: current
++    description: TransactionManager, the client-side component that tracks the
++      producer id/epoch (ProducerIdAndEpoch) and, per partition, the next base
++      sequence and last-acknowledged sequence for batches bound for that
++      partition (clients/producer/internals/TransactionManager.java, backed by
++      TxnPartitionMap/TxnPartitionEntry). It stamps each batch with this state
++      before the batch is drained for sending, so the broker can detect and
++      drop duplicate retries. Client-side tracking state only; it does not
++      model any broker-side deduplication state.
+   - id: consumer-client
+     kind: applicationComponent
+     name: Consumer client
+@@ -250,6 +262,22 @@ relationships:
+     kind: composition
+     from: consumer-application
+     to: consumer-client
++  - id: producer-client-composes-idempotence-tracker
++    kind: composition
++    from: producer-client
++    to: producer-idempotence-tracker
++    description: KafkaProducer builds a TransactionManager whenever idempotence is
++      enabled (the default) and wires it into the RecordAccumulator and Sender.
++  - id: idempotence-tracker-tracks-partition-sequence
++    kind: access
++    from: producer-idempotence-tracker
++    to: topic-partition
++    mode: read-write
++    description: While draining a partition's queue, RecordAccumulator reads the
++      partition's producer id/epoch and next sequence from the tracker and
++      stamps the batch (ProducerBatch.setProducerState), and the tracker
++      advances that partition's sequence bookkeeping — all before the Sender
++      builds and sends the Produce request for the batch.
+   - id: consumer-app-composes-assignor
+     kind: composition
+     from: consumer-application
+diff --git a/.yarramate/evidence/repository.yaml b/.yarramate/evidence/repository.yaml
+index 8250e6a..43f3272 100644
+--- a/.yarramate/evidence/repository.yaml
++++ b/.yarramate/evidence/repository.yaml
+@@ -22,6 +22,18 @@ observations:
+       uri: repo:clients/src/main/java/org/apache/kafka/clients/producer/KafkaProducer.java
+       message: KafkaProducer holds accumulator (RecordAccumulator) and sender
+         (Sender); send(ProducerRecord) at :959 buffers into the accumulator.
++  - subject: kafka#producer-idempotence-tracker
++    result: confirmed
++    evidence:
++      uri: repo:clients/src/main/java/org/apache/kafka/clients/producer/internals/TransactionManager.java
++      message: "Class javadoc at :92-94: \"A class which maintains state for
++        transactions. Also keeps the state necessary to ensure idempotent
++        production.\" sequenceNumber(TopicPartition) at :700-701 and
++        producerIdAndEpoch(TopicPartition) at :707-708 delegate to
++        txnPartitionMap (TxnPartitionMap/TxnPartitionEntry), which holds
++        nextSequence and lastAckedSequence per partition. The producer
++        id/epoch pairing is the ProducerIdAndEpoch value type
++        (common/utils/ProducerIdAndEpoch.java: producerId, epoch fields)."
+   - subject: kafka#consumer-client
+     result: confirmed
+     evidence:
+@@ -251,6 +263,23 @@ observations:
+       uri: repo:clients/src/main/java/org/apache/kafka/clients/consumer/KafkaConsumer.java
+       message: Consumer applications instantiate the KafkaConsumer client library; the
+         application actor is an interpretation.
++  - claim: kafka#producer-client-composes-idempotence-tracker
++    result: confirmed
++    evidence:
++      uri: repo:clients/src/main/java/org/apache/kafka/clients/producer/KafkaProducer.java
++      message: configureTransactionState (:604-619) builds a TransactionManager
++        when ENABLE_IDEMPOTENCE_CONFIG is set (default true) and passes it into
++        the RecordAccumulator and Sender constructors.
++  - claim: kafka#idempotence-tracker-tracks-partition-sequence
++    result: confirmed
++    evidence:
++      uri: repo:clients/src/main/java/org/apache/kafka/clients/producer/internals/RecordAccumulator.java
++      message: drainBatchesForOneNode (:850-924) reads
++        transactionManager.producerIdAndEpoch() and
++        transactionManager.sequenceNumber(batch.topicPartition), calls
++        batch.setProducerState(...) to stamp the batch, then
++        transactionManager.incrementSequenceNumber(...) — all before the
++        drained batch is handed to Sender.sendProduceRequest.
+   - claim: kafka#consumer-app-composes-assignor
+     result: confirmed
+     evidence:
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index e411fc8..c07fd32 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -117,6 +117,9 @@ mappings:
+   - native: kafka#high-watermark
+     external: highWatermark
+     type: concept
++  - native: kafka#idempotence-tracker-tracks-partition-sequence
++    external: idempotenceTrackerTracksPartitionSequence
++    type: relationship
+   - native: kafka#in-sync-replica-set
+     external: inSyncReplicaSet
+     type: concept
+@@ -162,6 +165,12 @@ mappings:
+   - native: kafka#producer-client
+     external: producerClient
+     type: concept
++  - native: kafka#producer-client-composes-idempotence-tracker
++    external: producerClientComposesIdempotenceTracker
++    type: relationship
++  - native: kafka#producer-idempotence-tracker
++    external: producerIdempotenceTracker
++    type: concept
+   - native: kafka#producer-sends-records
+     external: producerSendsRecords
+     type: relationship
+diff --git a/.yarramate/projections/produce-path.yaml b/.yarramate/projections/produce-path.yaml
+index 5427edb..8f133ee 100644
+--- a/.yarramate/projections/produce-path.yaml
++++ b/.yarramate/projections/produce-path.yaml
+@@ -3,7 +3,9 @@ id: produce-path
+ version: "1.0"
+ query:
+   subjects:
++    - kafka#producer-idempotence-tracker
+     - kafka#producer-client
++    - kafka#topic-partition
+     - kafka#broker
+     - kafka#partition-log
+     - kafka#log-segment
+@@ -15,7 +17,9 @@ query:
+ presentation:
+   title: Produce path
+   description: >-
+-    Ordered flow: the producer sends a Produce request to the partition leader
++    Ordered flow: before a batch is sent, the producer's idempotence tracker
++    stamps it with the partition's producer id/epoch and next sequence
++    number; the producer then sends a Produce request to the partition leader
+     broker, which appends records to the active log segment, replicates to
+     follower replicas within the ISR, advances the high watermark, and
+     acknowledges the producer (acks=all).

@@ -1,0 +1,17 @@
+diff --git a/core/src/main/scala/kafka/cluster/Partition.scala b/core/src/main/scala/kafka/cluster/Partition.scala
+index e7a5b29..5660b33 100755
+--- a/core/src/main/scala/kafka/cluster/Partition.scala
++++ b/core/src/main/scala/kafka/cluster/Partition.scala
+@@ -253,6 +253,12 @@ class Partition(val topicPartition: TopicPartition,
+    */
+   def isAtMinIsr: Boolean = leaderLogIfLocal.exists { partitionState.isr.size == effectiveMinIsr(_) }
+ 
++  /**
++   * Returns whether the partition ISR size is at or below the effective min ISR. For more info about this min ISR,
++   * refer to the effectiveMinIsr().
++   */
++  def isAtOrBelowMinIsr: Boolean = leaderLogIfLocal.exists { partitionState.isr.size <= effectiveMinIsr(_) }
++
+   def isReassigning: Boolean = assignmentState.isInstanceOf[OngoingReassignmentState]
+ 
+   def isAddingLocalReplica: Boolean = assignmentState.isAddingReplica(localBrokerId)

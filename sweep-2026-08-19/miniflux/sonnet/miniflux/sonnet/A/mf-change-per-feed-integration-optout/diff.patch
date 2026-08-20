@@ -1,0 +1,144 @@
+diff --git a/internal/database/migrations.go b/internal/database/migrations.go
+index 2afa2f5..aae5e46 100644
+--- a/internal/database/migrations.go
++++ b/internal/database/migrations.go
+@@ -1557,4 +1557,10 @@ var migrations = [...]func(tx *sql.Tx) error{
+ 		`)
+ 		return err
+ 	},
++	func(tx *sql.Tx) (err error) {
++		_, err = tx.Exec(`
++			ALTER TABLE feeds ADD COLUMN disable_integrations boolean not null default false;
++		`)
++		return err
++	},
+ }
+diff --git a/internal/model/feed.go b/internal/model/feed.go
+index eb74b0f..1771ae4 100644
+--- a/internal/model/feed.go
++++ b/internal/model/feed.go
+@@ -57,6 +57,7 @@ type Feed struct {
+ 	NtfyEnabled                 bool      `json:"ntfy_enabled"`
+ 	Crawler                     bool      `json:"crawler"`
+ 	IgnoreEntryUpdates          bool      `json:"ignore_entry_updates"`
++	DisableIntegrations         bool      `json:"disable_integrations"`
+ 	AppriseServiceURLs          string    `json:"apprise_service_urls"`
+ 	WebhookURL                  string    `json:"webhook_url"`
+ 	NtfyPriority                int       `json:"ntfy_priority"`
+@@ -159,6 +160,7 @@ type FeedCreationRequest struct {
+ 	Password                    string `json:"password"`
+ 	Crawler                     bool   `json:"crawler"`
+ 	IgnoreEntryUpdates          bool   `json:"ignore_entry_updates"`
++	DisableIntegrations         bool   `json:"disable_integrations"`
+ 	Disabled                    bool   `json:"disabled"`
+ 	NoMediaPlayer               bool   `json:"no_media_player"`
+ 	IgnoreHTTPCache             bool   `json:"ignore_http_cache"`
+@@ -199,6 +201,7 @@ type FeedModificationRequest struct {
+ 	KeepFilterEntryRules        *string `json:"keep_filter_entry_rules"`
+ 	Crawler                     *bool   `json:"crawler"`
+ 	IgnoreEntryUpdates          *bool   `json:"ignore_entry_updates"`
++	DisableIntegrations         *bool   `json:"disable_integrations"`
+ 	UserAgent                   *string `json:"user_agent"`
+ 	Cookie                      *string `json:"cookie"`
+ 	Username                    *string `json:"username"`
+@@ -268,6 +271,10 @@ func (f *FeedModificationRequest) Patch(feed *Feed) {
+ 		feed.IgnoreEntryUpdates = *f.IgnoreEntryUpdates
+ 	}
+ 
++	if f.DisableIntegrations != nil {
++		feed.DisableIntegrations = *f.DisableIntegrations
++	}
++
+ 	if f.UserAgent != nil {
+ 		feed.UserAgent = *f.UserAgent
+ 	}
+diff --git a/internal/reader/handler/handler.go b/internal/reader/handler/handler.go
+index 06a73b2..33dafec 100644
+--- a/internal/reader/handler/handler.go
++++ b/internal/reader/handler/handler.go
+@@ -168,6 +168,7 @@ func CreateFeed(store *storage.Storage, userID int64, feedCreationRequest *model
+ 	subscription.KeepFilterEntryRules = feedCreationRequest.KeepFilterEntryRules
+ 	subscription.HideGlobally = feedCreationRequest.HideGlobally
+ 	subscription.NoMediaPlayer = feedCreationRequest.NoMediaPlayer
++	subscription.DisableIntegrations = feedCreationRequest.DisableIntegrations
+ 	subscription.EtagHeader = responseHandler.ETag()
+ 	subscription.LastModifiedHeader = responseHandler.LastModified()
+ 	subscription.FeedURL = responseHandler.EffectiveURL()
+@@ -335,7 +336,7 @@ func RefreshFeed(store *storage.Storage, userID, feedID int64, forceRefresh bool
+ 				slog.Int64("feed_id", feedID),
+ 				slog.Any("error", intErr),
+ 			)
+-		} else if userIntegrations != nil && len(newEntries) > 0 {
++		} else if userIntegrations != nil && len(newEntries) > 0 && !originalFeed.DisableIntegrations {
+ 			go integration.PushEntries(originalFeed, newEntries, userIntegrations)
+ 		}
+ 
+diff --git a/internal/storage/feed.go b/internal/storage/feed.go
+index c26d60f..505f272 100644
+--- a/internal/storage/feed.go
++++ b/internal/storage/feed.go
+@@ -247,10 +247,11 @@ func (s *Storage) CreateFeed(feed *model.Feed) error {
+ 			description,
+ 			proxy_url,
+ 			ignore_entry_updates,
+-			language
++			language,
++			disable_integrations
+ 		)
+ 		VALUES
+-			($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32)
++			($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33)
+ 		RETURNING
+ 			id
+ 	`
+@@ -288,6 +289,7 @@ func (s *Storage) CreateFeed(feed *model.Feed) error {
+ 		feed.ProxyURL,
+ 		feed.IgnoreEntryUpdates,
+ 		feed.Language,
++		feed.DisableIntegrations,
+ 	).Scan(&feed.ID)
+ 	if err != nil {
+ 		return fmt.Errorf(`store: unable to create feed %q: %v`, feed.FeedURL, err)
+@@ -372,9 +374,10 @@ func (s *Storage) UpdateFeed(feed *model.Feed) (err error) {
+ 			pushover_priority=$37,
+ 			proxy_url=$38,
+ 			ignore_entry_updates=$39,
+-			language=$40
++			language=$40,
++			disable_integrations=$41
+ 		WHERE
+-			id=$41 AND user_id=$42
++			id=$42 AND user_id=$43
+ 	`
+ 	_, err = s.db.Exec(query,
+ 		feed.FeedURL,
+@@ -417,6 +420,7 @@ func (s *Storage) UpdateFeed(feed *model.Feed) (err error) {
+ 		feed.ProxyURL,
+ 		feed.IgnoreEntryUpdates,
+ 		feed.Language,
++		feed.DisableIntegrations,
+ 		feed.ID,
+ 		feed.UserID,
+ 	)
+diff --git a/internal/storage/feed_query_builder.go b/internal/storage/feed_query_builder.go
+index 564bbde..24ed8f2 100644
+--- a/internal/storage/feed_query_builder.go
++++ b/internal/storage/feed_query_builder.go
+@@ -185,7 +185,8 @@ func (f *feedQueryBuilder) GetFeeds() (model.Feeds, error) {
+ 			f.pushover_enabled,
+ 			f.pushover_priority,
+ 			f.proxy_url,
+-			f.ignore_entry_updates
++			f.ignore_entry_updates,
++			f.disable_integrations
+ 		FROM
+ 			feeds f
+ 		LEFT JOIN
+@@ -269,6 +270,7 @@ func (f *feedQueryBuilder) GetFeeds() (model.Feeds, error) {
+ 			&feed.PushoverPriority,
+ 			&feed.ProxyURL,
+ 			&feed.IgnoreEntryUpdates,
++			&feed.DisableIntegrations,
+ 		)
+ 		if err != nil {
+ 			return nil, fmt.Errorf(`store: unable to fetch feeds row: %w`, err)

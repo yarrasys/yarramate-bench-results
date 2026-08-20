@@ -1,0 +1,2624 @@
+{
+  "format": "yarramate/graph/v2",
+  "profiles": [
+    "yarramate/core@0.1"
+  ],
+  "documents": [
+    {
+      "id": "miniflux",
+      "source": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "miniflux#client-app",
+      "type": "concept"
+    },
+    {
+      "id": "miniflux#entry",
+      "type": "concept"
+    },
+    {
+      "id": "miniflux#feed",
+      "type": "concept"
+    },
+    {
+      "id": "miniflux#feed-pipeline",
+      "type": "concept"
+    },
+    {
+      "id": "miniflux#feed-publisher",
+      "type": "concept"
+    },
+    {
+      "id": "miniflux#feed-scheduler",
+      "type": "concept"
+    },
+    {
+      "id": "miniflux#fever-api",
+      "type": "concept"
+    },
+    {
+      "id": "miniflux#fever-serves-clients",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#greader-api",
+      "type": "concept"
+    },
+    {
+      "id": "miniflux#greader-serves-clients",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#hub-delivers-entries",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#integration-hub",
+      "type": "concept"
+    },
+    {
+      "id": "miniflux#integration-target",
+      "type": "concept"
+    },
+    {
+      "id": "miniflux#media-proxy",
+      "type": "concept"
+    },
+    {
+      "id": "miniflux#mediaproxy-serves-reader",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#miniflux-server",
+      "type": "concept"
+    },
+    {
+      "id": "miniflux#oidc-provider",
+      "type": "concept"
+    },
+    {
+      "id": "miniflux#oidc-serves-webui",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#pg-serves-storage",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#pipeline-notifies-integrations",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#pipeline-stores-entries",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#pool-runs-refresh",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#postgresql",
+      "type": "concept"
+    },
+    {
+      "id": "miniflux#publisher-supplies-feeds",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#reader",
+      "type": "concept"
+    },
+    {
+      "id": "miniflux#reader-saves-entry",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#reader-uses-clients",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#rest-api",
+      "type": "concept"
+    },
+    {
+      "id": "miniflux#restapi-enqueues-refresh",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#restapi-serves-clients",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#scheduler-dispatches-jobs",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#scheduler-selects-due-feeds",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#server-composes-feed-pipeline",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#server-composes-fever-api",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#server-composes-greader-api",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#server-composes-integration-hub",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#server-composes-media-proxy",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#server-composes-rest-api",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#server-composes-scheduler",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#server-composes-storage",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#server-composes-web-ui",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#server-composes-worker-pool",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#storage",
+      "type": "concept"
+    },
+    {
+      "id": "miniflux#storage-manages-entries",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#storage-manages-feeds",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#storage-manages-users",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#storage-serves-fever",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#storage-serves-greader",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#storage-serves-restapi",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#storage-serves-webui",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#user-account",
+      "type": "concept"
+    },
+    {
+      "id": "miniflux#web-ui",
+      "type": "concept"
+    },
+    {
+      "id": "miniflux#webui-enqueues-refresh",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#webui-sends-saved-entry",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#webui-serves-reader",
+      "type": "relationship"
+    },
+    {
+      "id": "miniflux#worker-pool",
+      "type": "concept"
+    }
+  ],
+  "claims": [
+    {
+      "id": "miniflux#client-app~description",
+      "subject": "miniflux#client-app",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "External feed-reader clients that talk to Miniflux through the REST API, the Fever-compatible API, or the Google Reader-compatible API."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/1/description",
+        "line": 15,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#client-app~kind",
+      "subject": "miniflux#client-app",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/1/kind",
+        "line": 12,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#client-app~name",
+      "subject": "miniflux#client-app",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Third-party client app"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/1/name",
+        "line": 13,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#client-app~status",
+      "subject": "miniflux#client-app",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/1/status",
+        "line": 14,
+        "column": 13
+      }
+    },
+    {
+      "id": "miniflux#entry~description",
+      "subject": "miniflux#entry",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "A single article/item fetched from a feed, with read/starred state, content, and enclosures (internal/model/entry.go)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/18/description",
+        "line": 119,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#entry~kind",
+      "subject": "miniflux#entry",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/18/kind",
+        "line": 116,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#entry~name",
+      "subject": "miniflux#entry",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Entry"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/18/name",
+        "line": 117,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#entry~status",
+      "subject": "miniflux#entry",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/18/status",
+        "line": 118,
+        "column": 13
+      }
+    },
+    {
+      "id": "miniflux#feed-pipeline~description",
+      "subject": "miniflux#feed-pipeline",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Fetches feed documents, parses Atom/RSS/RDF/JSON formats, and sanitizes, rewrites, and filters entries (internal/reader)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/13/description",
+        "line": 89,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#feed-pipeline~kind",
+      "subject": "miniflux#feed-pipeline",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/13/kind",
+        "line": 86,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#feed-pipeline~name",
+      "subject": "miniflux#feed-pipeline",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Feed fetching pipeline"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/13/name",
+        "line": 87,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#feed-pipeline~status",
+      "subject": "miniflux#feed-pipeline",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/13/status",
+        "line": 88,
+        "column": 13
+      }
+    },
+    {
+      "id": "miniflux#feed-publisher~description",
+      "subject": "miniflux#feed-publisher",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "External website that publishes an Atom, RSS, RDF, or JSON Feed document over HTTP."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/2/description",
+        "line": 21,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#feed-publisher~kind",
+      "subject": "miniflux#feed-publisher",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/2/kind",
+        "line": 18,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#feed-publisher~name",
+      "subject": "miniflux#feed-publisher",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Feed publisher"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/2/name",
+        "line": 19,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#feed-publisher~status",
+      "subject": "miniflux#feed-publisher",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/2/status",
+        "line": 20,
+        "column": 13
+      }
+    },
+    {
+      "id": "miniflux#feed-scheduler~description",
+      "subject": "miniflux#feed-scheduler",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Background ticker (internal/cli/scheduler.go) that periodically selects batches of due feeds and dispatches refresh jobs."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/11/description",
+        "line": 77,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#feed-scheduler~kind",
+      "subject": "miniflux#feed-scheduler",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/11/kind",
+        "line": 74,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#feed-scheduler~name",
+      "subject": "miniflux#feed-scheduler",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Feed scheduler"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/11/name",
+        "line": 75,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#feed-scheduler~status",
+      "subject": "miniflux#feed-scheduler",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/11/status",
+        "line": 76,
+        "column": 13
+      }
+    },
+    {
+      "id": "miniflux#feed~description",
+      "subject": "miniflux#feed",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "A user's subscription to a source feed, including polling state, error counters, and scraper/rewrite rules (internal/model/feed.go)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/17/description",
+        "line": 113,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#feed~kind",
+      "subject": "miniflux#feed",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/17/kind",
+        "line": 110,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#feed~name",
+      "subject": "miniflux#feed",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Feed subscription"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/17/name",
+        "line": 111,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#feed~status",
+      "subject": "miniflux#feed",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/17/status",
+        "line": 112,
+        "column": 13
+      }
+    },
+    {
+      "id": "miniflux#fever-api~description",
+      "subject": "miniflux#fever-api",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Fever protocol endpoint under /fever/ (internal/fever) for legacy third-party reader clients."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/8/description",
+        "line": 59,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#fever-api~kind",
+      "subject": "miniflux#fever-api",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/8/kind",
+        "line": 56,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#fever-api~name",
+      "subject": "miniflux#fever-api",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Fever-compatible API"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/8/name",
+        "line": 57,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#fever-api~status",
+      "subject": "miniflux#fever-api",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/8/status",
+        "line": 58,
+        "column": 13
+      }
+    },
+    {
+      "id": "miniflux#fever-serves-clients",
+      "subject": "miniflux#fever-api",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "miniflux#client-app"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/13",
+        "line": 184,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#fever-serves-clients~description",
+      "subject": "miniflux#fever-serves-clients",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Legacy clients speak the Fever protocol under /fever/."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/13/description",
+        "line": 188,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#greader-api~description",
+      "subject": "miniflux#greader-api",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Google Reader protocol endpoints under /reader/api/0/ (internal/googlereader) for third-party reader clients."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/9/description",
+        "line": 65,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#greader-api~kind",
+      "subject": "miniflux#greader-api",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/9/kind",
+        "line": 62,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#greader-api~name",
+      "subject": "miniflux#greader-api",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Google Reader-compatible API"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/9/name",
+        "line": 63,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#greader-api~status",
+      "subject": "miniflux#greader-api",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/9/status",
+        "line": 64,
+        "column": 13
+      }
+    },
+    {
+      "id": "miniflux#greader-serves-clients",
+      "subject": "miniflux#greader-api",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "miniflux#client-app"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/14",
+        "line": 189,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#greader-serves-clients~description",
+      "subject": "miniflux#greader-serves-clients",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Clients speak the Google Reader protocol under /reader/api/0/."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/14/description",
+        "line": 193,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#hub-delivers-entries",
+      "subject": "miniflux#integration-hub",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "miniflux#integration-hub"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/31",
+        "line": 282,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#hub-delivers-entries~content",
+      "subject": "miniflux#hub-delivers-entries",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "New and saved entries"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/31/content",
+        "line": 286,
+        "column": 14
+      }
+    },
+    {
+      "id": "miniflux#hub-delivers-entries~description",
+      "subject": "miniflux#hub-delivers-entries",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Entries are delivered to each enabled third-party service."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/31/description",
+        "line": 287,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#integration-hub~description",
+      "subject": "miniflux#integration-hub",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Fan-out dispatcher (internal/integration) that delivers entries to the third-party services each user has enabled."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/14/description",
+        "line": 95,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#integration-hub~kind",
+      "subject": "miniflux#integration-hub",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/14/kind",
+        "line": 92,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#integration-hub~name",
+      "subject": "miniflux#integration-hub",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Integration hub"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/14/name",
+        "line": 93,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#integration-hub~status",
+      "subject": "miniflux#integration-hub",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/14/status",
+        "line": 94,
+        "column": 13
+      }
+    },
+    {
+      "id": "miniflux#integration-target~description",
+      "subject": "miniflux#integration-target",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "External read-later, bookmarking, and notification services (for example Wallabag, Pinboard, Telegram, ntfy, webhooks) that receive entries from Miniflux."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/3/description",
+        "line": 27,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#integration-target~kind",
+      "subject": "miniflux#integration-target",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/3/kind",
+        "line": 24,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#integration-target~name",
+      "subject": "miniflux#integration-target",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Third-party integration service"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/3/name",
+        "line": 25,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#integration-target~status",
+      "subject": "miniflux#integration-target",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/3/status",
+        "line": 26,
+        "column": 13
+      }
+    },
+    {
+      "id": "miniflux#media-proxy~description",
+      "subject": "miniflux#media-proxy",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Rewrites and proxies external media URLs (internal/mediaproxy) to avoid tracking and mixed-content warnings."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/10/description",
+        "line": 71,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#media-proxy~kind",
+      "subject": "miniflux#media-proxy",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/10/kind",
+        "line": 68,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#media-proxy~name",
+      "subject": "miniflux#media-proxy",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Media proxy"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/10/name",
+        "line": 69,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#media-proxy~status",
+      "subject": "miniflux#media-proxy",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/10/status",
+        "line": 70,
+        "column": 13
+      }
+    },
+    {
+      "id": "miniflux#mediaproxy-serves-reader",
+      "subject": "miniflux#media-proxy",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "miniflux#reader"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/11",
+        "line": 173,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#mediaproxy-serves-reader~description",
+      "subject": "miniflux#mediaproxy-serves-reader",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "External images and media are delivered through the proxy to protect reader privacy."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/11/description",
+        "line": 177,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#miniflux-server~description",
+      "subject": "miniflux#miniflux-server",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Single Go binary (module miniflux.app/v2) that runs the HTTP server, the background scheduler, and the worker pool as one daemon process."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/5/description",
+        "line": 40,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#miniflux-server~kind",
+      "subject": "miniflux#miniflux-server",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/5/kind",
+        "line": 37,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#miniflux-server~name",
+      "subject": "miniflux#miniflux-server",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Miniflux server"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/5/name",
+        "line": 38,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#miniflux-server~status",
+      "subject": "miniflux#miniflux-server",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/5/status",
+        "line": 39,
+        "column": 13
+      }
+    },
+    {
+      "id": "miniflux#oidc-provider~description",
+      "subject": "miniflux#oidc-provider",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Optional external identity provider (Google or any OpenID Connect issuer) used to authenticate readers."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/4/description",
+        "line": 34,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#oidc-provider~kind",
+      "subject": "miniflux#oidc-provider",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/4/kind",
+        "line": 31,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#oidc-provider~name",
+      "subject": "miniflux#oidc-provider",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "OIDC / OAuth2 provider"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/4/name",
+        "line": 32,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#oidc-provider~status",
+      "subject": "miniflux#oidc-provider",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/4/status",
+        "line": 33,
+        "column": 13
+      }
+    },
+    {
+      "id": "miniflux#oidc-serves-webui",
+      "subject": "miniflux#oidc-provider",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "miniflux#web-ui"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/16",
+        "line": 200,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#oidc-serves-webui~description",
+      "subject": "miniflux#oidc-serves-webui",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Optional OAuth2/OIDC login for the web session (internal/oauth2, internal/ui/oauth2_*.go)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/16/description",
+        "line": 204,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#pg-serves-storage",
+      "subject": "miniflux#postgresql",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "miniflux#storage"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/21",
+        "line": 222,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#pg-serves-storage~description",
+      "subject": "miniflux#pg-serves-storage",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "PostgreSQL provides persistence and full-text search; the storage layer issues all SQL."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/21/description",
+        "line": 226,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#pipeline-notifies-integrations",
+      "subject": "miniflux#feed-pipeline",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "miniflux#storage"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/30",
+        "line": 275,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#pipeline-notifies-integrations~content",
+      "subject": "miniflux#pipeline-notifies-integrations",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "New entries from a refresh"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/30/content",
+        "line": 279,
+        "column": 14
+      }
+    },
+    {
+      "id": "miniflux#pipeline-notifies-integrations~description",
+      "subject": "miniflux#pipeline-notifies-integrations",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "After a refresh stores new entries, they are pushed asynchronously to the user's enabled integrations."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/30/description",
+        "line": 280,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#pipeline-stores-entries",
+      "subject": "miniflux#feed-pipeline",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "miniflux#integration-target"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/29",
+        "line": 269,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#pipeline-stores-entries~content",
+      "subject": "miniflux#pipeline-stores-entries",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Sanitized, rewritten, and filtered entries"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/29/content",
+        "line": 273,
+        "column": 14
+      }
+    },
+    {
+      "id": "miniflux#pipeline-stores-entries~description",
+      "subject": "miniflux#pipeline-stores-entries",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "New and updated entries are persisted through RefreshFeedEntries."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/29/description",
+        "line": 274,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#pool-runs-refresh",
+      "subject": "miniflux#worker-pool",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "miniflux#feed-pipeline"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/27",
+        "line": 256,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#pool-runs-refresh~content",
+      "subject": "miniflux#pool-runs-refresh",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Feed refresh jobs"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/27/content",
+        "line": 260,
+        "column": 14
+      }
+    },
+    {
+      "id": "miniflux#pool-runs-refresh~description",
+      "subject": "miniflux#pool-runs-refresh",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Each worker goroutine executes RefreshFeed for one job."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/27/description",
+        "line": 261,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#postgresql~description",
+      "subject": "miniflux#postgresql",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "The only supported database; provides persistence and full-text search. Schema migrations live in internal/database."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/16/description",
+        "line": 107,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#postgresql~kind",
+      "subject": "miniflux#postgresql",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#systemSoftware"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/16/kind",
+        "line": 104,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#postgresql~name",
+      "subject": "miniflux#postgresql",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "PostgreSQL"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/16/name",
+        "line": 105,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#postgresql~status",
+      "subject": "miniflux#postgresql",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/16/status",
+        "line": 106,
+        "column": 13
+      }
+    },
+    {
+      "id": "miniflux#publisher-supplies-feeds",
+      "subject": "miniflux#feed-publisher",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "miniflux#feed-pipeline"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/28",
+        "line": 262,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#publisher-supplies-feeds~content",
+      "subject": "miniflux#publisher-supplies-feeds",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Atom, RSS, RDF, and JSON Feed documents"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/28/content",
+        "line": 266,
+        "column": 14
+      }
+    },
+    {
+      "id": "miniflux#publisher-supplies-feeds~description",
+      "subject": "miniflux#publisher-supplies-feeds",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The pipeline fetches the feed URL over HTTP with conditional requests (ETag/Last-Modified)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/28/description",
+        "line": 267,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#reader-saves-entry",
+      "subject": "miniflux#reader",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "miniflux#web-ui"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/34",
+        "line": 304,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#reader-saves-entry~content",
+      "subject": "miniflux#reader-saves-entry",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Save-entry action"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/34/content",
+        "line": 308,
+        "column": 14
+      }
+    },
+    {
+      "id": "miniflux#reader-saves-entry~description",
+      "subject": "miniflux#reader-saves-entry",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The reader clicks Save on an entry."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/34/description",
+        "line": 309,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#reader-uses-clients",
+      "subject": "miniflux#reader",
+      "predicate": "yarramate/core@0.1#association",
+      "object": {
+        "ref": "miniflux#client-app"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/15",
+        "line": 194,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#reader-uses-clients~description",
+      "subject": "miniflux#reader-uses-clients",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Readers may use third-party mobile or desktop clients instead of the web UI."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/15/description",
+        "line": 198,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#reader~description",
+      "subject": "miniflux#reader",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Person who subscribes to feeds and reads, stars, and saves entries through the Miniflux web interface."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/0/description",
+        "line": 9,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#reader~kind",
+      "subject": "miniflux#reader",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#businessActor"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/0/kind",
+        "line": 6,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#reader~name",
+      "subject": "miniflux#reader",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Reader"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/0/name",
+        "line": 7,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#reader~status",
+      "subject": "miniflux#reader",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/0/status",
+        "line": 8,
+        "column": 13
+      }
+    },
+    {
+      "id": "miniflux#rest-api~description",
+      "subject": "miniflux#rest-api",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "JSON API under /v1/ (internal/api) for programmatic feed, entry, and user management."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/7/description",
+        "line": 53,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#rest-api~kind",
+      "subject": "miniflux#rest-api",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/7/kind",
+        "line": 50,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#rest-api~name",
+      "subject": "miniflux#rest-api",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "REST API"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/7/name",
+        "line": 51,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#rest-api~status",
+      "subject": "miniflux#rest-api",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/7/status",
+        "line": 52,
+        "column": 13
+      }
+    },
+    {
+      "id": "miniflux#restapi-enqueues-refresh",
+      "subject": "miniflux#rest-api",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "miniflux#worker-pool"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/33",
+        "line": 296,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#restapi-enqueues-refresh~content",
+      "subject": "miniflux#restapi-enqueues-refresh",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "API-initiated refresh jobs"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/33/content",
+        "line": 300,
+        "column": 14
+      }
+    },
+    {
+      "id": "miniflux#restapi-enqueues-refresh~description",
+      "subject": "miniflux#restapi-enqueues-refresh",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "API-initiated refresh-all and category refresh push jobs onto the same pool; single-feed refresh instead calls reader/handler.RefreshFeed synchronously and never reaches the pool."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/33/description",
+        "line": 301,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#restapi-serves-clients",
+      "subject": "miniflux#rest-api",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "miniflux#client-app"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/12",
+        "line": 179,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#restapi-serves-clients~description",
+      "subject": "miniflux#restapi-serves-clients",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Third-party clients manage feeds and entries over the JSON API under /v1/."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/12/description",
+        "line": 183,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#scheduler-dispatches-jobs",
+      "subject": "miniflux#feed-scheduler",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "miniflux#worker-pool"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/26",
+        "line": 250,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#scheduler-dispatches-jobs~content",
+      "subject": "miniflux#scheduler-dispatches-jobs",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Batches of feed refresh jobs"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/26/content",
+        "line": 254,
+        "column": 14
+      }
+    },
+    {
+      "id": "miniflux#scheduler-dispatches-jobs~description",
+      "subject": "miniflux#scheduler-dispatches-jobs",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Every polling tick, due-feed jobs are pushed onto the shared worker pool."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/26/description",
+        "line": 255,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#scheduler-selects-due-feeds",
+      "subject": "miniflux#feed-scheduler",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "miniflux#feed"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/25",
+        "line": 243,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#scheduler-selects-due-feeds~description",
+      "subject": "miniflux#scheduler-selects-due-feeds",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The batch builder selects enabled feeds whose next-check time has expired, bounded per host."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/25/description",
+        "line": 248,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#scheduler-selects-due-feeds~mode",
+      "subject": "miniflux#scheduler-selects-due-feeds",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/25/mode",
+        "line": 247,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#server-composes-feed-pipeline",
+      "subject": "miniflux#miniflux-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "miniflux#feed-pipeline"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/7",
+        "line": 156,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#server-composes-fever-api",
+      "subject": "miniflux#miniflux-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "miniflux#fever-api"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/2",
+        "line": 136,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#server-composes-greader-api",
+      "subject": "miniflux#miniflux-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "miniflux#greader-api"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/3",
+        "line": 140,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#server-composes-integration-hub",
+      "subject": "miniflux#miniflux-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "miniflux#integration-hub"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/8",
+        "line": 160,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#server-composes-media-proxy",
+      "subject": "miniflux#miniflux-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "miniflux#media-proxy"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/4",
+        "line": 144,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#server-composes-rest-api",
+      "subject": "miniflux#miniflux-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "miniflux#rest-api"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/1",
+        "line": 132,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#server-composes-scheduler",
+      "subject": "miniflux#miniflux-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "miniflux#feed-scheduler"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/5",
+        "line": 148,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#server-composes-storage",
+      "subject": "miniflux#miniflux-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "miniflux#storage"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/9",
+        "line": 164,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#server-composes-web-ui",
+      "subject": "miniflux#miniflux-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "miniflux#web-ui"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/0",
+        "line": 128,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#server-composes-worker-pool",
+      "subject": "miniflux#miniflux-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "miniflux#worker-pool"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/6",
+        "line": 152,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#storage-manages-entries",
+      "subject": "miniflux#storage",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "miniflux#entry"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/23",
+        "line": 233,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#storage-manages-entries~mode",
+      "subject": "miniflux#storage-manages-entries",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/23/mode",
+        "line": 237,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#storage-manages-feeds",
+      "subject": "miniflux#storage",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "miniflux#feed"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/22",
+        "line": 228,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#storage-manages-feeds~mode",
+      "subject": "miniflux#storage-manages-feeds",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/22/mode",
+        "line": 232,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#storage-manages-users",
+      "subject": "miniflux#storage",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "miniflux#user-account"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/24",
+        "line": 238,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#storage-manages-users~mode",
+      "subject": "miniflux#storage-manages-users",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/24/mode",
+        "line": 242,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#storage-serves-fever",
+      "subject": "miniflux#storage",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "miniflux#fever-api"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/19",
+        "line": 214,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#storage-serves-greader",
+      "subject": "miniflux#storage",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "miniflux#greader-api"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/20",
+        "line": 218,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#storage-serves-restapi",
+      "subject": "miniflux#storage",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "miniflux#rest-api"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/18",
+        "line": 210,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#storage-serves-webui",
+      "subject": "miniflux#storage",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "miniflux#web-ui"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/17",
+        "line": 206,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#storage~description",
+      "subject": "miniflux#storage",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Data-access layer (internal/storage) that owns every SQL query and is shared by all HTTP surfaces and background components."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/15/description",
+        "line": 101,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#storage~kind",
+      "subject": "miniflux#storage",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/15/kind",
+        "line": 98,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#storage~name",
+      "subject": "miniflux#storage",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Storage layer"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/15/name",
+        "line": 99,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#storage~status",
+      "subject": "miniflux#storage",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/15/status",
+        "line": 100,
+        "column": 13
+      }
+    },
+    {
+      "id": "miniflux#user-account~description",
+      "subject": "miniflux#user-account",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "A Miniflux user with preferences, sessions, API keys, and integration settings (internal/model/user.go)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/19/description",
+        "line": 125,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#user-account~kind",
+      "subject": "miniflux#user-account",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/19/kind",
+        "line": 122,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#user-account~name",
+      "subject": "miniflux#user-account",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "User account"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/19/name",
+        "line": 123,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#user-account~status",
+      "subject": "miniflux#user-account",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/19/status",
+        "line": 124,
+        "column": 13
+      }
+    },
+    {
+      "id": "miniflux#web-ui~description",
+      "subject": "miniflux#web-ui",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Server-rendered HTML interface (internal/ui) for reading, organizing, and saving entries; the catch-all route of the HTTP server."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/6/description",
+        "line": 47,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#web-ui~kind",
+      "subject": "miniflux#web-ui",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/6/kind",
+        "line": 44,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#web-ui~name",
+      "subject": "miniflux#web-ui",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Web UI"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/6/name",
+        "line": 45,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#web-ui~status",
+      "subject": "miniflux#web-ui",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/6/status",
+        "line": 46,
+        "column": 13
+      }
+    },
+    {
+      "id": "miniflux#webui-enqueues-refresh",
+      "subject": "miniflux#web-ui",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "miniflux#worker-pool"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/32",
+        "line": 288,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#webui-enqueues-refresh~content",
+      "subject": "miniflux#webui-enqueues-refresh",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Manual refresh jobs"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/32/content",
+        "line": 292,
+        "column": 14
+      }
+    },
+    {
+      "id": "miniflux#webui-enqueues-refresh~description",
+      "subject": "miniflux#webui-enqueues-refresh",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Refresh-all and category refresh from the UI push jobs onto the same pool; single-feed refresh instead calls reader/handler.RefreshFeed synchronously and never reaches the pool."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/32/description",
+        "line": 293,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#webui-sends-saved-entry",
+      "subject": "miniflux#web-ui",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "miniflux#integration-hub"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/35",
+        "line": 310,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#webui-sends-saved-entry~content",
+      "subject": "miniflux#webui-sends-saved-entry",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Saved entry"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/35/content",
+        "line": 314,
+        "column": 14
+      }
+    },
+    {
+      "id": "miniflux#webui-sends-saved-entry~description",
+      "subject": "miniflux#webui-sends-saved-entry",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Saving an entry invokes SendEntry for the user's enabled third-party providers."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/35/description",
+        "line": 315,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#webui-serves-reader",
+      "subject": "miniflux#web-ui",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "miniflux#reader"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/10",
+        "line": 168,
+        "column": 5
+      }
+    },
+    {
+      "id": "miniflux#webui-serves-reader~description",
+      "subject": "miniflux#webui-serves-reader",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The reader browses, reads, stars, and saves entries in the web interface."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/relationships/10/description",
+        "line": 172,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#worker-pool~description",
+      "subject": "miniflux#worker-pool",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Fixed-size pool of goroutine workers (internal/worker) that execute feed refresh jobs from the scheduler, the Web UI, and the REST API."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/12/description",
+        "line": 83,
+        "column": 18
+      }
+    },
+    {
+      "id": "miniflux#worker-pool~kind",
+      "subject": "miniflux#worker-pool",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/12/kind",
+        "line": 80,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#worker-pool~name",
+      "subject": "miniflux#worker-pool",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Worker pool"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/12/name",
+        "line": 81,
+        "column": 11
+      }
+    },
+    {
+      "id": "miniflux#worker-pool~status",
+      "subject": "miniflux#worker-pool",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "miniflux",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/miniflux/haiku/C/mf-change-async-single-feed-refresh/repo/.yarramate/architecture/miniflux.yaml",
+        "pointer": "/concepts/12/status",
+        "line": 82,
+        "column": 13
+      }
+    }
+  ]
+}

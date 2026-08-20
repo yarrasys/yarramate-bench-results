@@ -1,0 +1,3 @@
+Work in the repository at the current directory. Its README and documentation are available.
+
+When fastify.register(plugin) runs a plugin in its own encapsulated context, the framework produces a child instance for that plugin. Answer precisely, citing the relevant source files: (a) which file and function create the child instance, and what is the object relationship between the child and its parent instance; (b) which pieces of per-instance state are freshly rebuilt or copied onto the child at creation time, rather than reached through the parent via the prototype chain; (c) three hook arrays are deliberately reset to empty on the child instead of being copied from the parent — name all three and explain why they must not be copied.

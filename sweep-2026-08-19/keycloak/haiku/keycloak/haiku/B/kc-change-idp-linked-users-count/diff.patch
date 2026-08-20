@@ -1,0 +1,82 @@
+diff --git a/model/jpa/src/main/java/org/keycloak/models/jpa/JpaUserProvider.java b/model/jpa/src/main/java/org/keycloak/models/jpa/JpaUserProvider.java
+index 4493610..66b4fe0 100755
+--- a/model/jpa/src/main/java/org/keycloak/models/jpa/JpaUserProvider.java
++++ b/model/jpa/src/main/java/org/keycloak/models/jpa/JpaUserProvider.java
+@@ -761,6 +761,14 @@ public class JpaUserProvider implements UserProvider, UserCredentialStore, JpaUs
+         }
+     }
+ 
++    @Override
++    public long getCountOfFederatedIdentities(RealmModel realm, String identityProviderAlias) {
++        TypedQuery<Long> query = em.createNamedQuery("countFederatedIdentitiesByProviderAndRealm", Long.class);
++        query.setParameter("realmId", realm.getId());
++        query.setParameter("identityProvider", identityProviderAlias);
++        return query.getSingleResult();
++    }
++
+     @Override
+     public UserModel getServiceAccount(ClientModel client) {
+         TypedQuery<UserEntity> query = em.createNamedQuery("getRealmUserByServiceAccount", UserEntity.class);
+diff --git a/model/jpa/src/main/java/org/keycloak/models/jpa/entities/FederatedIdentityEntity.java b/model/jpa/src/main/java/org/keycloak/models/jpa/entities/FederatedIdentityEntity.java
+index 2c2c956..d516c46 100755
+--- a/model/jpa/src/main/java/org/keycloak/models/jpa/entities/FederatedIdentityEntity.java
++++ b/model/jpa/src/main/java/org/keycloak/models/jpa/entities/FederatedIdentityEntity.java
+@@ -38,6 +38,7 @@ import jakarta.persistence.Table;
+         @NamedQuery(name= "findFederatedIdentityByUser", query="select link from FederatedIdentityEntity link where link.user = :user"),
+         @NamedQuery(name= "findFederatedIdentityByUserAndProvider", query="select link from FederatedIdentityEntity link where link.user = :user and link.identityProvider = :identityProvider"),
+         @NamedQuery(name= "findUserByFederatedIdentityAndRealm", query="select link.user from FederatedIdentityEntity link where link.realmId = :realmId and link.identityProvider = :identityProvider and link.userId = :userId"),
++        @NamedQuery(name= "countFederatedIdentitiesByProviderAndRealm", query="select count(distinct link.user) from FederatedIdentityEntity link where link.realmId = :realmId and link.identityProvider = :identityProvider"),
+         @NamedQuery(name= "deleteFederatedIdentityByRealm", query="delete from FederatedIdentityEntity social where social.user IN (select u from UserEntity u where realmId=:realmId)"),
+         @NamedQuery(name= "deleteFederatedIdentityByProvider", query="delete from FederatedIdentityEntity fdi where fdi.realmId = :realmId and fdi.identityProvider = :providerAlias "),
+         @NamedQuery(name= "deleteFederatedIdentityByRealmAndLink", query="delete from FederatedIdentityEntity social where social.user IN (select u from UserEntity u where realmId=:realmId and u.federationLink=:link)"),
+diff --git a/server-spi/src/main/java/org/keycloak/models/UserProvider.java b/server-spi/src/main/java/org/keycloak/models/UserProvider.java
+index 03fee79..3f40fd0 100755
+--- a/server-spi/src/main/java/org/keycloak/models/UserProvider.java
++++ b/server-spi/src/main/java/org/keycloak/models/UserProvider.java
+@@ -274,6 +274,15 @@ public interface UserProvider extends Provider,
+      */
+     UserModel getUserByFederatedIdentity(RealmModel realm, FederatedIdentityModel socialLink);
+ 
++    /**
++     * Returns the count of distinct users linked to the given identity provider in the realm.
++     *
++     * @param realm a reference to the realm
++     * @param identityProviderAlias the alias of the identity provider
++     * @return the count of users linked to the identity provider
++     */
++    long getCountOfFederatedIdentities(RealmModel realm, String identityProviderAlias);
++
+     /* PRE REMOVE methods - for cleaning user related properties when some other entity is removed */
+ 
+     /**
+diff --git a/services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java b/services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java
+index 60aa79c..12719e9 100644
+--- a/services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java
++++ b/services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java
+@@ -497,4 +497,26 @@ public class IdentityProviderResource {
+         return provider.reloadKeys();
+     }
+ 
++    /**
++     * Get the count of users linked to this identity provider in the current realm
++     *
++     * @return JSON response with the count of linked users
++     */
++    @GET
++    @Path("linked-users-count")
++    @NoCache
++    @Produces(MediaType.APPLICATION_JSON)
++    @Tag(name = KeycloakOpenAPI.Admin.Tags.IDENTITY_PROVIDERS)
++    @Operation(summary = "Get the count of users linked to the identity provider")
++    public Map<String, Long> getLinkedUsersCount() {
++        this.auth.realm().requireViewIdentityProviders();
++
++        if (identityProviderModel == null) {
++            throw new jakarta.ws.rs.NotFoundException();
++        }
++
++        long count = session.users().getCountOfFederatedIdentities(realm, identityProviderModel.getAlias());
++        return Map.of("count", count);
++    }
++
+ }

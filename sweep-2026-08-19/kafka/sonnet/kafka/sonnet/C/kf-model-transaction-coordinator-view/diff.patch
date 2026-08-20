@@ -1,0 +1,231 @@
+diff --git a/.yarramate/architecture/kafka.yaml b/.yarramate/architecture/kafka.yaml
+index 92745a4..f727217 100644
+--- a/.yarramate/architecture/kafka.yaml
++++ b/.yarramate/architecture/kafka.yaml
+@@ -97,6 +97,16 @@ concepts:
+     description: GroupCoordinatorService running on a broker. It manages consumer
+       groups, assignment, and committed offsets, persisting them to the
+       __consumer_offsets topic (group-coordinator module).
++  - id: transaction-coordinator
++    kind: applicationComponent
++    name: Transaction coordinator
++    status: current
++    description: TransactionCoordinator running on a broker, a distinct component
++      from the group coordinator. It manages producer transactions (producer ID
++      allocation, partition registration, commit/abort), sending transaction
++      markers to partition leaders, and persists transaction metadata to the
++      __transaction_state topic
++      (core/coordinator/transaction/TransactionCoordinator.scala).
+   - id: replica-fetcher
+     kind: applicationComponent
+     name: Replica fetcher
+@@ -187,6 +197,14 @@ concepts:
+     description: "__consumer_offsets: the compacted internal topic storing committed
+       consumer offsets and group metadata, written by the group coordinator
+       (common/internals/Topic.java; OffsetMetadataManager)."
++  - id: transaction-state
++    kind: dataObject
++    name: Transaction state
++    status: current
++    description: "__transaction_state: the compacted internal topic storing
++      producer transaction metadata (producer id/epoch, partitions, state),
++      written by the transaction coordinator (common/internals/Topic.java;
++      TransactionStateManager.scala)."
+ relationships:
+   - id: cluster-composes-controller-quorum
+     kind: composition
+@@ -222,6 +240,12 @@ relationships:
+     to: replica-fetcher
+     description: A broker hosts replica fetcher threads for partitions where it acts
+       as a follower.
++  - id: broker-composes-transaction-coordinator
++    kind: composition
++    from: broker
++    to: transaction-coordinator
++    description: Each broker instantiates its own transaction coordinator, separate
++      from its group coordinator.
+   - id: log-manager-composes-partition-log
+     kind: composition
+     from: log-manager
+@@ -318,6 +342,13 @@ relationships:
+     mode: read-write
+     description: The group coordinator commits and reads offsets in the
+       __consumer_offsets topic.
++  - id: transaction-coordinator-manages-state
++    kind: access
++    from: transaction-coordinator
++    to: transaction-state
++    mode: read-write
++    description: The transaction coordinator's TransactionStateManager reads and
++      writes producer transaction metadata in the __transaction_state topic.
+   - id: broker-reads-metadata-cache
+     kind: access
+     from: broker
+@@ -374,6 +405,23 @@ relationships:
+     content: Produce acknowledgement
+     description: With acks=all the leader waits until the record is replicated to
+       the whole ISR before acknowledging the producer.
++  - id: producer-initiates-transaction
++    kind: flow
++    from: producer-client
++    to: transaction-coordinator
++    content: InitProducerId / AddPartitionsToTxn request
++    description: A transactional producer's TransactionManager obtains a producer
++      id/epoch and registers partitions with the transaction coordinator before
++      producing to them transactionally.
++  - id: coordinator-writes-txn-markers
++    kind: flow
++    from: transaction-coordinator
++    to: broker
++    content: WriteTxnMarkers request
++    description: On commit/abort, the transaction coordinator's
++      TransactionMarkerChannelManager sends WriteTxnMarkers requests to the
++      partition leaders so they append the commit/abort marker to the produce
++      log.
+   - id: consumer-joins-group
+     kind: flow
+     from: consumer-client
+diff --git a/.yarramate/evidence/repository.yaml b/.yarramate/evidence/repository.yaml
+index 8250e6a..b7f117b 100644
+--- a/.yarramate/evidence/repository.yaml
++++ b/.yarramate/evidence/repository.yaml
+@@ -168,6 +168,22 @@ observations:
+       uri: repo:clients/src/main/java/org/apache/kafka/common/internals/Topic.java
+       message: GROUP_METADATA_TOPIC_NAME = "__consumer_offsets"; the compacted offsets
+         topic.
++  - subject: kafka#transaction-coordinator
++    result: confirmed
++    evidence:
++      uri: repo:core/src/main/scala/kafka/coordinator/transaction/TransactionCoordinator.scala
++      message: 'class TransactionCoordinator at :92, distinct from
++        GroupCoordinatorService; handleInitProducerId,
++        handleAddPartitionsToTransaction, handleEndTransaction. Instantiated
++        per-broker via TransactionCoordinator.apply(config, replicaManager,
++        ...) at :42.'
++  - subject: kafka#transaction-state
++    result: confirmed
++    evidence:
++      uri: repo:clients/src/main/java/org/apache/kafka/common/internals/Topic.java
++      message: TRANSACTION_STATE_TOPIC_NAME = "__transaction_state"; the compacted
++        internal topic distinct from __consumer_offsets, written by
++        TransactionStateManager (core/coordinator/transaction/TransactionStateManager.scala).
+   - claim: kafka#cluster-composes-controller-quorum
+     result: confirmed
+     evidence:
+@@ -212,6 +228,13 @@ observations:
+       uri: repo:core/src/main/scala/kafka/server/ReplicaFetcherManager.scala
+       message: ReplicaFetcherManager.createFetcherThread builds a ReplicaFetcherThread
+         per source broker on the broker.
++  - claim: kafka#broker-composes-transaction-coordinator
++    result: confirmed
++    evidence:
++      uri: repo:core/src/main/scala/kafka/server/BrokerServer.scala
++      message: 'startup assigns transactionCoordinator = TransactionCoordinator(config,
++        replicaManager, ...) at :394, separate from the group coordinator built
++        in the same method.'
+   - claim: kafka#log-manager-composes-partition-log
+     result: confirmed
+     evidence:
+@@ -316,6 +339,13 @@ observations:
+       uri: repo:group-coordinator/src/main/java/org/apache/kafka/coordinator/group/OffsetMetadataManager.java
+       message: commitOffset appends an OffsetCommitKey/Value record to
+         __consumer_offsets; replays on load.
++  - claim: kafka#transaction-coordinator-manages-state
++    result: confirmed
++    evidence:
++      uri: repo:core/src/main/scala/kafka/coordinator/transaction/TransactionStateManager.scala
++      message: 'TransactionStateManager reads/writes TransactionMetadata keyed by
++        transactionalId to TopicPartition(Topic.TRANSACTION_STATE_TOPIC_NAME,
++        partitionId) at :251/:547/:608/:623/:669.'
+   - claim: kafka#broker-reads-metadata-cache
+     result: confirmed
+     evidence:
+@@ -365,6 +395,21 @@ observations:
+       uri: repo:clients/src/main/java/org/apache/kafka/clients/producer/ProducerConfig.java
+       message: ACKS_CONFIG = "acks", default "all", validator in("all","-1","0","1");
+         with acks=all the leader waits for the ISR (delayedProducePurgatory).
++  - claim: kafka#producer-initiates-transaction
++    result: confirmed
++    evidence:
++      uri: repo:clients/src/main/java/org/apache/kafka/clients/producer/internals/TransactionManager.java
++      message: TransactionManager builds InitProducerIdRequest (:335) and
++        AddPartitionsToTxnRequest (:1231-1232); the broker routes these to
++        txnCoordinator.handleInitProducerId/handleAddPartitionsToTransaction in
++        KafkaApis.scala (:1655, :1949).
++  - claim: kafka#coordinator-writes-txn-markers
++    result: confirmed
++    evidence:
++      uri: repo:core/src/main/scala/kafka/coordinator/transaction/TransactionMarkerChannelManager.scala
++      message: addTxnMarkersToSend (:315) builds a WriteTxnMarkersRequest (:263) sent
++        over a dedicated NetworkClient (:85) to partition-leader brokers, which
++        handle it in KafkaApis.handleWriteTxnMarkersRequest (:1711).
+   - claim: kafka#replica-manager-alterpartition
+     result: confirmed
+     evidence:
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index e411fc8..3a0adcc 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -33,6 +33,9 @@ mappings:
+   - native: kafka#broker-composes-replica-manager
+     external: brokerComposesReplicaManager
+     type: relationship
++  - native: kafka#broker-composes-transaction-coordinator
++    external: brokerComposesTransactionCoordinator
++    type: relationship
+   - native: kafka#broker-manages-partition
+     external: brokerManagesPartition
+     type: relationship
+@@ -108,6 +111,9 @@ mappings:
+   - native: kafka#coordinator-manages-offsets
+     external: coordinatorManagesOffsets
+     type: relationship
++  - native: kafka#coordinator-writes-txn-markers
++    external: coordinatorWritesTxnMarkers
++    type: relationship
+   - native: kafka#group-aggregates-consumer
+     external: groupAggregatesConsumer
+     type: relationship
+@@ -162,6 +168,9 @@ mappings:
+   - native: kafka#producer-client
+     external: producerClient
+     type: concept
++  - native: kafka#producer-initiates-transaction
++    external: producerInitiatesTransaction
++    type: relationship
+   - native: kafka#producer-sends-records
+     external: producerSendsRecords
+     type: relationship
+@@ -207,3 +216,12 @@ mappings:
+   - native: kafka#topic-partition
+     external: topicPartition
+     type: concept
++  - native: kafka#transaction-coordinator
++    external: transactionCoordinator
++    type: concept
++  - native: kafka#transaction-coordinator-manages-state
++    external: transactionCoordinatorManagesState
++    type: relationship
++  - native: kafka#transaction-state
++    external: transactionState
++    type: concept
+diff --git a/.yarramate/projections/produce-path.yaml b/.yarramate/projections/produce-path.yaml
+index 5427edb..b1dc025 100644
+--- a/.yarramate/projections/produce-path.yaml
++++ b/.yarramate/projections/produce-path.yaml
+@@ -5,6 +5,7 @@ query:
+   subjects:
+     - kafka#producer-client
+     - kafka#broker
++    - kafka#transaction-coordinator
+     - kafka#partition-log
+     - kafka#log-segment
+     - kafka#replica-fetcher
+@@ -18,4 +19,6 @@ presentation:
+     Ordered flow: the producer sends a Produce request to the partition leader
+     broker, which appends records to the active log segment, replicates to
+     follower replicas within the ISR, advances the high watermark, and
+-    acknowledges the producer (acks=all).
++    acknowledges the producer (acks=all). A transactional producer first
++    registers with the transaction coordinator, which later writes commit/abort
++    markers to the partition leader.

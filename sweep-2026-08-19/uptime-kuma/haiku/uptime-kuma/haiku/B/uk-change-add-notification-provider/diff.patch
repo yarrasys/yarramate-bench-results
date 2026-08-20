@@ -1,0 +1,131 @@
+diff --git a/server/notification-providers/simplepost.js b/server/notification-providers/simplepost.js
+new file mode 100644
+index 0000000..f0366c3
+--- /dev/null
++++ b/server/notification-providers/simplepost.js
+@@ -0,0 +1,36 @@
++const NotificationProvider = require("./notification-provider");
++const axios = require("axios");
++const { DOWN } = require("../../src/util");
++
++class SimplePost extends NotificationProvider {
++    name = "simplepost";
++
++    async send(notification, msg, monitorJSON = null, heartbeatJSON = null) {
++        const okMsg = "Sent Successfully.";
++
++        try {
++            const data = {
++                title: monitorJSON?.name || "Uptime Kuma",
++                msg,
++                status: heartbeatJSON?.status === DOWN ? "DOWN" : "UP",
++            };
++
++            const config = this.getAxiosConfigWithProxy({
++                headers: {
++                    "Content-Type": "application/json",
++                },
++            });
++
++            if (notification.simplepostToken) {
++                config.headers.Authorization = `Bearer ${notification.simplepostToken}`;
++            }
++
++            await axios.post(notification.simplepostURL, data, config);
++            return okMsg;
++        } catch (error) {
++            this.throwGeneralAxiosError(error);
++        }
++    }
++}
++
++module.exports = SimplePost;
+diff --git a/server/notification.js b/server/notification.js
+index 13e333e..bdfab6e 100644
+--- a/server/notification.js
++++ b/server/notification.js
+@@ -99,6 +99,7 @@ const HaloPSA = require("./notification-providers/HaloPSA");
+ const Max = require("./notification-providers/max");
+ const VK = require("./notification-providers/vk");
+ const VKTeams = require("./notification-providers/vkteams");
++const SimplePost = require("./notification-providers/simplepost");
+ 
+ class Notification {
+     providerList = {};
+@@ -174,6 +175,7 @@ class Notification {
+             new SIGNL4(),
+             new SMSManager(),
+             new SMSPartner(),
++            new SimplePost(),
+             new Slack(),
+             new SMSEagle(),
+             new SMTP(),
+diff --git a/src/components/NotificationDialog.vue b/src/components/NotificationDialog.vue
+index e602e9d..cee3eac 100644
+--- a/src/components/NotificationDialog.vue
++++ b/src/components/NotificationDialog.vue
+@@ -207,6 +207,7 @@ export default {
+             // Universal - Adapters and multi-service wrapper libraries
+             let universal = {
+                 apprise: this.$t("apprise"),
++                simplepost: "SimplePost",
+                 webhook: "Webhook",
+             };
+ 
+diff --git a/src/components/notifications/SimplePost.vue b/src/components/notifications/SimplePost.vue
+new file mode 100644
+index 0000000..94f56a7
+--- /dev/null
++++ b/src/components/notifications/SimplePost.vue
+@@ -0,0 +1,31 @@
++<template>
++    <div class="mb-3">
++        <label for="simplepost-url" class="form-label">{{ $t("Post URL") }}</label>
++        <span style="color: red"><sup>*</sup></span>
++        <input
++            id="simplepost-url"
++            v-model="$parent.notification.simplepostURL"
++            type="url"
++            pattern="https?://.+"
++            class="form-control"
++            required
++        />
++    </div>
++
++    <div class="mb-3">
++        <label for="simplepost-token" class="form-label">{{ $t("Authorization Token") }}</label>
++        <input
++            id="simplepost-token"
++            v-model="$parent.notification.simplepostToken"
++            type="password"
++            class="form-control"
++            :placeholder="$t('Optional')"
++        />
++        <div class="form-text">{{ $t("Leave empty if no authentication is required") }}</div>
++    </div>
++</template>
++
++<script>
++export default {
++};
++</script>
+diff --git a/src/components/notifications/index.js b/src/components/notifications/index.js
+index 5de8b84..5992fff 100644
+--- a/src/components/notifications/index.js
++++ b/src/components/notifications/index.js
+@@ -90,6 +90,7 @@ import Brevo from "./Brevo.vue";
+ import YZJ from "./YZJ.vue";
+ import SMSPlanet from "./SMSPlanet.vue";
+ import SMSIR from "./SMSIR.vue";
++import SimplePost from "./SimplePost.vue";
+ import Webpush from "./Webpush.vue";
+ import HaloPSA from "./HaloPSA.vue";
+ import Resend from "./Resend.vue";
+@@ -163,6 +164,7 @@ const NotificationFormList = {
+     SMSManager: SMSManager,
+     SMSPartner: SMSPartner,
+     slack: Slack,
++    simplepost: SimplePost,
+     squadcast: Squadcast,
+     SMSEagle: SMSEagle,
+     smtp: STMP,

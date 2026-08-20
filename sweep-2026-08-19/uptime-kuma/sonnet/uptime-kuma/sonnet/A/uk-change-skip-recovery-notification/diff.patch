@@ -1,0 +1,122 @@
+diff --git a/db/knex_migrations/2026-08-19-0000-add-skip-recovery-notification.js b/db/knex_migrations/2026-08-19-0000-add-skip-recovery-notification.js
+new file mode 100644
+index 0000000..b86230e
+--- /dev/null
++++ b/db/knex_migrations/2026-08-19-0000-add-skip-recovery-notification.js
+@@ -0,0 +1,12 @@
++exports.up = function (knex) {
++    // Add new column to table monitor to allow suppressing recovery (UP) notifications
++    return knex.schema.alterTable("monitor", function (table) {
++        table.boolean("skip_recovery_notification").defaultTo(false).notNullable();
++    });
++};
++
++exports.down = function (knex) {
++    return knex.schema.alterTable("monitor", function (table) {
++        table.dropColumn("skip_recovery_notification");
++    });
++};
+diff --git a/server/model/monitor.js b/server/model/monitor.js
+index e603d8a..4628562 100644
+--- a/server/model/monitor.js
++++ b/server/model/monitor.js
+@@ -156,6 +156,7 @@ class Monitor extends BeanModel {
+             domainExpiryNotification: Boolean(this.domainExpiryNotification),
+             ignoreTls: this.getIgnoreTls(),
+             upsideDown: this.isUpsideDown(),
++            skipRecoveryNotification: this.isSkipRecoveryNotification(),
+             packetSize: this.packetSize,
+             maxredirects: this.maxredirects,
+             accepted_statuscodes: this.getAcceptedStatuscodes(),
+@@ -334,6 +335,14 @@ class Monitor extends BeanModel {
+         return Boolean(this.upsideDown);
+     }
+ 
++    /**
++     * Parse to boolean
++     * @returns {boolean} Should recovery (UP) notifications be skipped for this monitor?
++     */
++    isSkipRecoveryNotification() {
++        return Boolean(this.skipRecoveryNotification);
++    }
++
+     /**
+      * Parse to boolean
+      * @returns {boolean} Invert keyword match?
+@@ -1450,6 +1459,10 @@ class Monitor extends BeanModel {
+      * @returns {Promise<void>}
+      */
+     static async sendNotification(isFirstBeat, monitor, bean) {
++        if (bean.status === UP && Boolean(monitor.skipRecoveryNotification)) {
++            return;
++        }
++
+         if (!isFirstBeat || bean.status === DOWN) {
+             const notificationList = await Monitor.getNotificationList(monitor);
+ 
+diff --git a/server/server.js b/server/server.js
+index 288d722..3d15ada 100644
+--- a/server/server.js
++++ b/server/server.js
+@@ -889,6 +889,7 @@ let needSetup = false;
+                 bean.expiryNotification = monitor.expiryNotification;
+                 bean.domainExpiryNotification = monitor.domainExpiryNotification;
+                 bean.upsideDown = monitor.upsideDown;
++                bean.skipRecoveryNotification = monitor.skipRecoveryNotification;
+                 bean.packetSize = monitor.packetSize;
+                 bean.maxredirects = monitor.maxredirects;
+                 bean.accepted_statuscodes_json = JSON.stringify(monitor.accepted_statuscodes);
+diff --git a/src/lang/en.json b/src/lang/en.json
+index 722a536..1e33404 100644
+--- a/src/lang/en.json
++++ b/src/lang/en.json
+@@ -104,6 +104,7 @@
+     "ignoreTLSError": "Ignore TLS/SSL errors for HTTPS websites",
+     "ignoreTLSErrorGeneral": "Ignore TLS/SSL error for connection",
+     "upsideDownModeDescription": "Flip the status upside down. If the service is reachable, it is DOWN.",
++    "skipRecoveryNotificationDescription": "Do not send a notification when this monitor recovers from DOWN to UP. DOWN notifications are still sent.",
+     "ignoreSecWebsocketAcceptHeaderDescription": "Allows the server to not reply with Sec-WebSocket-Accept header, if the websocket upgrade succeeds.",
+     "Ignore Sec-WebSocket-Accept header": "Ignore {0} header",
+     "wsSubprotocolDescription": "Enter a comma delimited list of subprotocols. For more information on subprotocols, please consult the {documentation}",
+@@ -111,6 +112,7 @@
+     "Subprotocol(s)": "Subprotocol(s)",
+     "maxRedirectDescription": "Maximum number of redirects to follow. Set to 0 to disable redirects.",
+     "Upside Down Mode": "Upside Down Mode",
++    "Skip Recovery Notifications": "Skip Recovery Notifications",
+     "Max. Redirects": "Max. Redirects",
+     "saveResponseForNotifications": "Save HTTP Success Response for Notifications",
+     "saveErrorResponseForNotifications": "Save HTTP Error Response for Notifications",
+diff --git a/src/pages/EditMonitor.vue b/src/pages/EditMonitor.vue
+index 8afd09b..ac1b3ee 100644
+--- a/src/pages/EditMonitor.vue
++++ b/src/pages/EditMonitor.vue
+@@ -1846,6 +1846,21 @@
+                                 </div>
+                             </div>
+ 
++                            <div class="my-3 form-check">
++                                <input
++                                    id="skip-recovery-notification"
++                                    v-model="monitor.skipRecoveryNotification"
++                                    class="form-check-input"
++                                    type="checkbox"
++                                />
++                                <label class="form-check-label" for="skip-recovery-notification">
++                                    {{ $t("Skip Recovery Notifications") }}
++                                </label>
++                                <div class="form-text">
++                                    {{ $t("skipRecoveryNotificationDescription") }}
++                                </div>
++                            </div>
++
+                             <div v-if="monitor.type === 'gamedig'" class="my-3 form-check">
+                                 <input
+                                     id="gamedig-guess-port"
+@@ -3279,6 +3294,7 @@ const monitorDefaults = {
+     notificationIDList: {},
+     ignoreTls: false,
+     upsideDown: false,
++    skipRecoveryNotification: false,
+     expiryNotification: false,
+     domainExpiryNotification: true,
+     maxredirects: 10,

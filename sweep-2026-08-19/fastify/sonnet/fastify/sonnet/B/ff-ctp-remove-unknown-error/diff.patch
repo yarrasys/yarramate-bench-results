@@ -1,0 +1,164 @@
+diff --git a/docs/Reference/Errors.md b/docs/Reference/Errors.md
+index b099ba0..cd53475 100644
+--- a/docs/Reference/Errors.md
++++ b/docs/Reference/Errors.md
+@@ -31,6 +31,7 @@
+     - [FST_ERR_CTP_EMPTY_JSON_BODY](#fst_err_ctp_empty_json_body)
+     - [FST_ERR_CTP_INVALID_JSON_BODY](#fst_err_ctp_invalid_json_body)
+     - [FST_ERR_CTP_INSTANCE_ALREADY_STARTED](#fst_err_ctp_instance_already_started)
++    - [FST_ERR_CTP_PARSER_NOT_FOUND](#fst_err_ctp_parser_not_found)
+     - [FST_ERR_INSTANCE_ALREADY_LISTENING](#fst_err_instance_already_listening)
+     - [FST_ERR_DEC_ALREADY_PRESENT](#fst_err_dec_already_present)
+     - [FST_ERR_DEC_DEPENDENCY_INVALID_TYPE](#fst_err_dec_dependency_invalid_type)
+@@ -312,6 +313,7 @@ Below is a table with all the error codes used by Fastify.
+ | <a id="fst_err_ctp_empty_json_body">FST_ERR_CTP_EMPTY_JSON_BODY</a> | Body is not valid JSON but content-type is set to <code>application/json</code>. | Check if the request body is valid JSON. | [#5925](https://github.com/fastify/fastify/pull/5925) |
+ | <a id="fst_err_ctp_invalid_json_body">FST_ERR_CTP_INVALID_JSON_BODY</a> | Body cannot be empty when content-type is set to <code>application/json</code>. | Check the request body. | [#1253](https://github.com/fastify/fastify/pull/1253) |
+ | <a id="fst_err_ctp_instance_already_started">FST_ERR_CTP_INSTANCE_ALREADY_STARTED</a> | Fastify is already started. | - | [#4554](https://github.com/fastify/fastify/pull/4554) |
++| <a id="fst_err_ctp_parser_not_found">FST_ERR_CTP_PARSER_NOT_FOUND</a> | The parser for this content type was not registered. | Register a parser for this content type before trying to remove it. | - |
+ | <a id="fst_err_instance_already_listening">FST_ERR_INSTANCE_ALREADY_LISTENING</a> | Fastify instance is already listening. | - | [#4554](https://github.com/fastify/fastify/pull/4554) |
+ | <a id="fst_err_dec_already_present">FST_ERR_DEC_ALREADY_PRESENT</a> | A decorator with the same name is already registered. | Use a different decorator name. | [#1168](https://github.com/fastify/fastify/pull/1168) |
+ | <a id="fst_err_dec_dependency_invalid_type">FST_ERR_DEC_DEPENDENCY_INVALID_TYPE</a> | The dependencies of decorator must be of type `Array`. | Use an array for the dependencies. | [#3090](https://github.com/fastify/fastify/pull/3090) |
+diff --git a/lib/content-type-parser.js b/lib/content-type-parser.js
+index 3910c85..645ca57 100644
+--- a/lib/content-type-parser.js
++++ b/lib/content-type-parser.js
+@@ -26,7 +26,8 @@ const {
+   FST_ERR_CTP_INVALID_CONTENT_LENGTH,
+   FST_ERR_CTP_EMPTY_JSON_BODY,
+   FST_ERR_CTP_INSTANCE_ALREADY_STARTED,
+-  FST_ERR_CTP_INVALID_JSON_BODY
++  FST_ERR_CTP_INVALID_JSON_BODY,
++  FST_ERR_CTP_PARSER_NOT_FOUND
+ } = require('./errors')
+ const { FSTSEC001 } = require('./warnings')
+ 
+@@ -376,10 +377,14 @@ function removeContentTypeParser (contentType) {
+ 
+   if (Array.isArray(contentType)) {
+     for (const type of contentType) {
+-      this[kContentTypeParser].remove(type)
++      if (this[kContentTypeParser].remove(type) === false) {
++        throw new FST_ERR_CTP_PARSER_NOT_FOUND(type)
++      }
+     }
+   } else {
+-    this[kContentTypeParser].remove(contentType)
++    if (this[kContentTypeParser].remove(contentType) === false) {
++      throw new FST_ERR_CTP_PARSER_NOT_FOUND(contentType)
++    }
+   }
+ }
+ 
+diff --git a/lib/errors.js b/lib/errors.js
+index 11214ea..ed43462 100644
+--- a/lib/errors.js
++++ b/lib/errors.js
+@@ -134,6 +134,10 @@ const codes = {
+     'Cannot call "%s" when fastify instance is already started!',
+     400
+   ),
++  FST_ERR_CTP_PARSER_NOT_FOUND: createError(
++    'FST_ERR_CTP_PARSER_NOT_FOUND',
++    "Cannot remove certain content-type parser. '%s' parser not found."
++  ),
+ 
+   /**
+    * decorate
+diff --git a/test/custom-parser.4.test.js b/test/custom-parser.4.test.js
+index 6481a48..335e2bb 100644
+--- a/test/custom-parser.4.test.js
++++ b/test/custom-parser.4.test.js
+@@ -118,6 +118,39 @@ test('removeContentTypeParser should support arrays of content types to remove',
+   t.assert.strictEqual(result3.status, 415)
+ })
+ 
++test('removeContentTypeParser should throw when removing a content type with no registered parser', async (t) => {
++  t.plan(2)
++
++  const fastify = Fastify()
++
++  t.assert.throws(
++    () => fastify.removeContentTypeParser('application/xml'),
++    { code: 'FST_ERR_CTP_PARSER_NOT_FOUND' }
++  )
++  t.assert.throws(
++    () => fastify.removeContentTypeParser(/^image\/.*/),
++    { code: 'FST_ERR_CTP_PARSER_NOT_FOUND' }
++  )
++})
++
++test('removeContentTypeParser should throw when any content type in an array has no registered parser', async (t) => {
++  t.plan(1)
++
++  const fastify = Fastify()
++
++  fastify.addContentTypeParser('application/xml', function (req, payload, done) {
++    payload.on('data', () => {})
++    payload.on('end', () => {
++      done(null, 'xml')
++    })
++  })
++
++  t.assert.throws(
++    () => fastify.removeContentTypeParser(['application/xml', 'application/vnd.custom']),
++    { code: 'FST_ERR_CTP_PARSER_NOT_FOUND' }
++  )
++})
++
+ test('removeContentTypeParser should support encapsulation', async (t) => {
+   t.plan(5)
+ 
+diff --git a/test/internals/errors.test.js b/test/internals/errors.test.js
+index 4df9d69..7a24181 100644
+--- a/test/internals/errors.test.js
++++ b/test/internals/errors.test.js
+@@ -5,7 +5,7 @@ const errors = require('../../lib/errors')
+ const { readFileSync } = require('node:fs')
+ const { resolve } = require('node:path')
+ 
+-const expectedErrors = 94
++const expectedErrors = 95
+ 
+ test(`should expose ${expectedErrors} errors`, t => {
+   t.plan(1)
+@@ -210,6 +210,16 @@ test('FST_ERR_CTP_INSTANCE_ALREADY_STARTED', t => {
+   t.assert.ok(error instanceof Error)
+ })
+ 
++test('FST_ERR_CTP_PARSER_NOT_FOUND', t => {
++  t.plan(5)
++  const error = new errors.FST_ERR_CTP_PARSER_NOT_FOUND('application/xml')
++  t.assert.strictEqual(error.name, 'FastifyError')
++  t.assert.strictEqual(error.code, 'FST_ERR_CTP_PARSER_NOT_FOUND')
++  t.assert.strictEqual(error.message, "Cannot remove certain content-type parser. 'application/xml' parser not found.")
++  t.assert.strictEqual(error.statusCode, 500)
++  t.assert.ok(error instanceof Error)
++})
++
+ test('FST_ERR_DEC_ALREADY_PRESENT', t => {
+   t.plan(5)
+   const error = new errors.FST_ERR_DEC_ALREADY_PRESENT()
+diff --git a/test/types/errors.tst.ts b/test/types/errors.tst.ts
+index 2dd0560..d76bf85 100644
+--- a/test/types/errors.tst.ts
++++ b/test/types/errors.tst.ts
+@@ -24,6 +24,7 @@ expect(errorCodes.FST_ERR_CTP_INVALID_CONTENT_LENGTH).type.toBeAssignableTo<Fast
+ expect(errorCodes.FST_ERR_CTP_EMPTY_JSON_BODY).type.toBeAssignableTo<FastifyErrorConstructor>()
+ expect(errorCodes.FST_ERR_CTP_INVALID_JSON_BODY).type.toBeAssignableTo<FastifyErrorConstructor>()
+ expect(errorCodes.FST_ERR_CTP_INSTANCE_ALREADY_STARTED).type.toBeAssignableTo<FastifyErrorConstructor>()
++expect(errorCodes.FST_ERR_CTP_PARSER_NOT_FOUND).type.toBeAssignableTo<FastifyErrorConstructor>()
+ expect(errorCodes.FST_ERR_DEC_ALREADY_PRESENT).type.toBeAssignableTo<FastifyErrorConstructor>()
+ expect(errorCodes.FST_ERR_DEC_DEPENDENCY_INVALID_TYPE).type.toBeAssignableTo<FastifyErrorConstructor>()
+ expect(errorCodes.FST_ERR_DEC_MISSING_DEPENDENCY).type.toBeAssignableTo<FastifyErrorConstructor>()
+diff --git a/types/errors.d.ts b/types/errors.d.ts
+index acd3931..9f1e96e 100644
+--- a/types/errors.d.ts
++++ b/types/errors.d.ts
+@@ -23,6 +23,7 @@ export type FastifyErrorCodes = Record<
+   'FST_ERR_CTP_EMPTY_JSON_BODY' |
+   'FST_ERR_CTP_INVALID_JSON_BODY' |
+   'FST_ERR_CTP_INSTANCE_ALREADY_STARTED' |
++  'FST_ERR_CTP_PARSER_NOT_FOUND' |
+   'FST_ERR_DEC_ALREADY_PRESENT' |
+   'FST_ERR_DEC_DEPENDENCY_INVALID_TYPE' |
+   'FST_ERR_DEC_MISSING_DEPENDENCY' |

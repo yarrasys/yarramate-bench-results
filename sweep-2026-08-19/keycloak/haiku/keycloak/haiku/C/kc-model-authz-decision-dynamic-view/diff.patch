@@ -1,0 +1,230 @@
+diff --git a/.yarramate/architecture/keycloak.yaml b/.yarramate/architecture/keycloak.yaml
+index d469fb5..9613be7 100644
+--- a/.yarramate/architecture/keycloak.yaml
++++ b/.yarramate/architecture/keycloak.yaml
+@@ -199,6 +199,21 @@ concepts:
+     description: The authorization data objects (ResourceEntity, ScopeEntity,
+       PolicyEntity) that define protected resources, their scopes, and the
+       policies governing access to them.
++  - id: policy-evaluator
++    kind: applicationComponent
++    name: Policy evaluator
++    status: current
++    description: Server-side policy evaluation engine (DefaultPolicyEvaluator,
++      PolicyEvaluator interface in server-spi-private/authorization/policy/evaluation)
++      that walks configured policies for a requested resource/scope, evaluates each
++      policy through its provider, and collects grant/deny decisions.
++  - id: evaluation-context
++    kind: applicationComponent
++    name: Evaluation context
++    status: current
++    description: Runtime context during policy evaluation (EvaluationContext,
++      DefaultEvaluationContext in services/authorization/common) that provides
++      access to the authorization request, identity, and intermediate evaluation state.
+ relationships:
+   - id: server-composes-oidc-endpoint
+     kind: composition
+@@ -484,3 +499,44 @@ relationships:
+     content: Permission and policy decisions
+     description: The enforcer obtains permission and policy decisions from the
+       authorization services.
++  - id: authz-service-delegates-evaluation
++    kind: serving
++    from: authorization-service
++    to: policy-evaluator
++    description: Authorization services delegate policy evaluation to the policy
++      evaluator (DefaultPolicyEvaluator / FGAPPolicyEvaluator).
++  - id: client-requests-authz-decision
++    kind: flow
++    from: client-application
++    to: authorization-service
++    content: Authorization decision request
++    description: Client applications request permission decisions for resources
++      and scopes through the authorization token and protection service endpoints.
++  - id: evaluator-queries-policies
++    kind: flow
++    from: policy-evaluator
++    to: jpa-store
++    content: Policy and resource lookups
++    description: The policy evaluator queries the JPA store for policies
++      associated with the requested resource, resource type, and scopes
++      (PolicyStore.findByResource, findByResourceType, findByScope).
++  - id: store-resolves-policies
++    kind: flow
++    from: jpa-store
++    to: authorization-resource
++    content: Policies for requested resource and scope
++    description: The JPA store resolves the policies, scopes, and resources from
++      authorization entities persisted in the relational database.
++  - id: evaluator-uses-context
++    kind: serving
++    from: policy-evaluator
++    to: evaluation-context
++    description: The policy evaluator uses the evaluation context to access the
++      authorization request, identity, and to collect intermediate decisions
++      during policy evaluation.
++  - id: context-holds-request-state
++    kind: serving
++    from: evaluation-context
++    to: authorization-resource
++    description: The evaluation context holds the request state including the
++      requested resource, scopes, and permissions being evaluated.
+diff --git a/.yarramate/evidence/repository.yaml b/.yarramate/evidence/repository.yaml
+index ad91d0c..ecb9038 100644
+--- a/.yarramate/evidence/repository.yaml
++++ b/.yarramate/evidence/repository.yaml
+@@ -165,6 +165,23 @@ observations:
+       uri: repo:model/jpa/src/main/java/org/keycloak/authorization/jpa/entities/ResourceEntity.java
+       message: Resource, Scope, and Policy entities persisted by the authorization
+         store.
++  - subject: keycloak#policy-evaluator
++    result: confirmed
++    evidence:
++      uri: repo:server-spi-private/src/main/java/org/keycloak/authorization/policy/evaluation/DefaultPolicyEvaluator.java
++      message: DefaultPolicyEvaluator implements PolicyEvaluator interface; evaluates
++        policies by iterating through resource policies, resource-type policies, and
++        scope policies; uses PolicyStore.findByResource, findByResourceType, findByScope
++        to retrieve policies; calls createPolicyEvaluator to invoke each policy provider's
++        evaluate() method through Evaluation interface.
++  - subject: keycloak#evaluation-context
++    result: confirmed
++    evidence:
++      uri: repo:services/src/main/java/org/keycloak/authorization/common/DefaultEvaluationContext.java
++      message: DefaultEvaluationContext implements EvaluationContext interface;
++        provides runtime context during policy evaluation including the authorization
++        request, identity (KeycloakIdentity), resource permissions, and decision
++        collection state.
+   - claim: keycloak#db-serves-store
+     result: confirmed
+     evidence:
+@@ -299,3 +316,44 @@ observations:
+         in this repository, but the enforcer runtime and which client
+         applications actually embed it are not observable from the server
+         repository.
++  - claim: keycloak#authz-service-delegates-evaluation
++    result: confirmed
++    evidence:
++      uri: repo:services/src/main/java/org/keycloak/authorization/authorization/AuthorizationTokenService.java
++      message: AuthorizationTokenService.evaluatePermissions delegates to Permissions.all()
++        which creates ResourcePermission objects; these are evaluated by the policy
++        evaluator obtained from the authorization provider (AuthorizationProvider.getPolicyEvaluator).
++  - claim: keycloak#client-requests-authz-decision
++    result: confirmed
++    evidence:
++      uri: repo:services/src/main/java/org/keycloak/authorization/AuthorizationService.java
++      message: AuthorizationService exposes the Protection API endpoints for requesting
++        authorization decisions; AuthorizationTokenService handles the /authorize endpoint
++        for authorization token requests.
++  - claim: keycloak#evaluator-queries-policies
++    result: confirmed
++    evidence:
++      uri: repo:server-spi-private/src/main/java/org/keycloak/authorization/policy/evaluation/DefaultPolicyEvaluator.java
++      message: DefaultPolicyEvaluator.evaluateResourcePolicies calls policyStore.findByResource;
++        evaluateResourceTypePolicies calls policyStore.findByResourceType; evaluateScopePolicies
++        calls policyStore.findByScope to retrieve policies matching the requested resource/scope.
++  - claim: keycloak#store-resolves-policies
++    result: confirmed
++    evidence:
++      uri: repo:services/src/main/java/org/keycloak/authorization/store/PolicyStore.java
++      message: PolicyStore provides access to policies persisted as PolicyEntity in the
++        relational database; finds policies by resource, resource type, and scope.
++  - claim: keycloak#evaluator-uses-context
++    result: confirmed
++    evidence:
++      uri: repo:server-spi-private/src/main/java/org/keycloak/authorization/policy/evaluation/DefaultPolicyEvaluator.java
++      message: DefaultPolicyEvaluator.createPolicyEvaluator passes the EvaluationContext
++        to the PolicyProvider; the context provides the resource permission, identity,
++        and decision collection mechanism (Decision interface).
++  - claim: keycloak#context-holds-request-state
++    result: confirmed
++    evidence:
++      uri: repo:services/src/main/java/org/keycloak/authorization/common/DefaultEvaluationContext.java
++      message: DefaultEvaluationContext holds the authorization request (Permissions),
++        identity (KeycloakIdentity), and resource permission being evaluated; provides
++        access to all state needed during policy evaluation.
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index d655efb..0265789 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -72,6 +72,30 @@ mappings:
+   - native: keycloak#enforcer-checks-authz
+     external: enforcerChecksAuthz
+     type: relationship
++  - native: keycloak#authz-service-delegates-evaluation
++    external: authzServiceDelegatesEvaluation
++    type: relationship
++  - native: keycloak#client-requests-authz-decision
++    external: clientRequestsAuthzDecision
++    type: relationship
++  - native: keycloak#context-holds-request-state
++    external: contextHoldsRequestState
++    type: relationship
++  - native: keycloak#evaluation-context
++    external: evaluationContext
++    type: concept
++  - native: keycloak#evaluator-queries-policies
++    external: evaluatorQueriesPolicies
++    type: relationship
++  - native: keycloak#evaluator-uses-context
++    external: evaluatorUsesContext
++    type: relationship
++  - native: keycloak#policy-evaluator
++    external: policyEvaluator
++    type: concept
++  - native: keycloak#store-resolves-policies
++    external: storeResolvePolicies
++    type: relationship
+   - native: keycloak#enforcer-protects-client
+     external: enforcerProtectsClient
+     type: relationship
+diff --git a/.yarramate/likec4-project.yaml b/.yarramate/likec4-project.yaml
+index bb4c2f6..71ad8b8 100644
+--- a/.yarramate/likec4-project.yaml
++++ b/.yarramate/likec4-project.yaml
+@@ -30,3 +30,13 @@ views:
+         - relationship: keycloak#broker-returns-to-oidc
+         - relationship: keycloak#oidc-issues-token
+         - relationship: keycloak#token-issued-to-client
++  - id: authz-server-decision-flow
++    projection: projections/authz-server-decision-flow.yaml
++    dynamic:
++      steps:
++        - relationship: keycloak#client-requests-authz-decision
++        - relationship: keycloak#authz-service-delegates-evaluation
++        - relationship: keycloak#evaluator-queries-policies
++        - relationship: keycloak#store-resolves-policies
++        - relationship: keycloak#evaluator-uses-context
++        - relationship: keycloak#context-holds-request-state
+diff --git a/.yarramate/projections/authz-server-decision-flow.yaml b/.yarramate/projections/authz-server-decision-flow.yaml
+new file mode 100644
+index 0000000..08ab182
+--- /dev/null
++++ b/.yarramate/projections/authz-server-decision-flow.yaml
+@@ -0,0 +1,27 @@
++format: yarramate/projection/v1
++id: authz-server-decision-flow
++version: "1.0"
++query:
++  subjects:
++    - keycloak#client-application
++    - keycloak#authorization-service
++    - keycloak#policy-evaluator
++    - keycloak#evaluation-context
++    - keycloak#jpa-store
++    - keycloak#authorization-resource
++  relationships: between
++presentation:
++  title: Server-side authorization decision flow
++  description: >-
++    The server-side authorization decision path for resource permission evaluation:
++    client applications request authorization decisions via AuthorizationTokenService
++    / ProtectionService entry points. The authorization-service delegates policy
++    evaluation to DefaultPolicyEvaluator (PolicyEvaluator implementation in
++    server-spi-private/authorization/policy/evaluation/), which queries the JPA store
++    for policies associated with the requested resource/scope (PolicyStore.findByResource,
++    findByResourceType, findByScope methods). For each policy, the evaluator invokes the
++    policy provider's evaluate() method within an EvaluationContext (DefaultEvaluationContext
++    in services/authorization/common/), which collects grant/deny decisions. The decision
++    collector aggregates results and produces the final authorization response. This
++    projection shows server-side evaluation only and does not include client-side
++    policy-enforcer runtime deployment, which is not observable in this repository.

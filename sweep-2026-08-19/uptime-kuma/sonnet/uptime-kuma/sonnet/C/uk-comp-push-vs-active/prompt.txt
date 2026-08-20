@@ -1,0 +1,3 @@
+Work in the repository at the current directory. It contains a committed .yarramate architecture workspace; the yarramate CLI is installed and can query it (ask, check, reconcile).
+
+Push monitors in this repository are passive: an external system calls an HTTP endpoint to report its own liveness instead of being probed. Identify, with repo-relative file paths: (a) the exact route and the file that implements it, (b) how the handler decides whether the resulting heartbeat is UP, PENDING, or DOWN when retries are configured, and (c) whether the handler reuses the periodic check loop that active monitors run through or implements its own path — and, in the latter case, what state it updates before responding (persistence, live dashboard updates, statistics, alerting).

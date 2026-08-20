@@ -1,0 +1,117 @@
+# driver-haiku.log
+[1/31] uptime-kuma A uk-comp-alert-decision-dispatch
+[2/31] uptime-kuma A uk-comp-push-vs-active
+[3/31] uptime-kuma A uk-comp-uptime-calc-retired
+[4/31] uptime-kuma A uk-comp-check-type-dispatch-split
+[5/31] uptime-kuma A uk-comp-cert-expiry-gate
+[6/31] uptime-kuma A uk-comp-group-active-cascade
+[7/31] uptime-kuma A uk-change-add-notification-provider
+[8/31] uptime-kuma A uk-change-add-monitor-type
+[9/31] uptime-kuma A uk-change-skip-recovery-notification
+[10/31] uptime-kuma B uk-comp-alert-decision-dispatch
+[11/31] uptime-kuma B uk-comp-push-vs-active
+[12/31] uptime-kuma B uk-comp-uptime-calc-retired
+[13/31] uptime-kuma B uk-comp-check-type-dispatch-split
+[14/31] uptime-kuma B uk-comp-cert-expiry-gate
+[15/31] uptime-kuma B uk-comp-group-active-cascade
+[16/31] uptime-kuma B uk-change-add-notification-provider
+[17/31] uptime-kuma B uk-change-add-monitor-type
+[18/31] uptime-kuma B uk-change-skip-recovery-notification
+[19/31] uptime-kuma B uk-mm-metrics-endpoint-removed
+[20/31] uptime-kuma B uk-mm-notification-worker-split
+[21/31] uptime-kuma C uk-comp-alert-decision-dispatch
+[22/31] uptime-kuma C uk-comp-push-vs-active
+[23/31] uptime-kuma C uk-comp-uptime-calc-retired
+[24/31] uptime-kuma C uk-comp-check-type-dispatch-split
+[25/31] uptime-kuma C uk-comp-cert-expiry-gate
+[26/31] uptime-kuma C uk-comp-group-active-cascade
+[27/31] uptime-kuma C uk-change-add-notification-provider
+[28/31] uptime-kuma C uk-change-add-monitor-type
+[29/31] uptime-kuma C uk-change-skip-recovery-notification
+[30/31] uptime-kuma C uk-mm-metrics-endpoint-removed
+[31/31] uptime-kuma C uk-mm-notification-worker-split
+done: 31 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-uptime-kuma/runs.jsonl
+[1/31] uptime-kuma A uk-comp-alert-decision-dispatch — already recorded, skipped
+[2/31] uptime-kuma A uk-comp-push-vs-active — already recorded, skipped
+[3/31] uptime-kuma A uk-comp-uptime-calc-retired — already recorded, skipped
+[4/31] uptime-kuma A uk-comp-check-type-dispatch-split — already recorded, skipped
+[5/31] uptime-kuma A uk-comp-cert-expiry-gate — already recorded, skipped
+[6/31] uptime-kuma A uk-comp-group-active-cascade — already recorded, skipped
+[7/31] uptime-kuma A uk-change-add-notification-provider — already recorded, skipped
+[8/31] uptime-kuma A uk-change-add-monitor-type — already recorded, skipped
+[9/31] uptime-kuma A uk-change-skip-recovery-notification — already recorded, skipped
+[10/31] uptime-kuma B uk-comp-alert-decision-dispatch — already recorded, skipped
+[11/31] uptime-kuma B uk-comp-push-vs-active — already recorded, skipped
+[12/31] uptime-kuma B uk-comp-uptime-calc-retired — already recorded, skipped
+[13/31] uptime-kuma B uk-comp-check-type-dispatch-split — already recorded, skipped
+[14/31] uptime-kuma B uk-comp-cert-expiry-gate — already recorded, skipped
+[15/31] uptime-kuma B uk-comp-group-active-cascade — already recorded, skipped
+[16/31] uptime-kuma B uk-change-add-notification-provider — already recorded, skipped
+[17/31] uptime-kuma B uk-change-add-monitor-type — already recorded, skipped
+[18/31] uptime-kuma B uk-change-skip-recovery-notification — already recorded, skipped
+[19/31] uptime-kuma B uk-mm-metrics-endpoint-removed — already recorded, skipped
+[20/31] uptime-kuma B uk-mm-notification-worker-split — already recorded, skipped
+[21/31] uptime-kuma C uk-comp-alert-decision-dispatch — already recorded, skipped
+[22/31] uptime-kuma C uk-comp-push-vs-active — already recorded, skipped
+[23/31] uptime-kuma C uk-comp-uptime-calc-retired — already recorded, skipped
+[24/31] uptime-kuma C uk-comp-check-type-dispatch-split — already recorded, skipped
+[25/31] uptime-kuma C uk-comp-cert-expiry-gate — already recorded, skipped
+[26/31] uptime-kuma C uk-comp-group-active-cascade — already recorded, skipped
+[27/31] uptime-kuma C uk-change-add-notification-provider — already recorded, skipped
+[28/31] uptime-kuma C uk-change-add-monitor-type — already recorded, skipped
+[29/31] uptime-kuma C uk-change-skip-recovery-notification — already recorded, skipped
+[30/31] uptime-kuma C uk-mm-metrics-endpoint-removed — already recorded, skipped
+[31/31] uptime-kuma C uk-mm-notification-worker-split — already recorded, skipped
+done: 31 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-uptime-kuma/runs.jsonl
+
+
+# driver-sonnet.log
+[1/31] uptime-kuma A uk-comp-alert-decision-dispatch
+[2/31] uptime-kuma A uk-comp-push-vs-active
+[3/31] uptime-kuma A uk-comp-uptime-calc-retired
+[4/31] uptime-kuma A uk-comp-check-type-dispatch-split
+[5/31] uptime-kuma A uk-comp-cert-expiry-gate
+[6/31] uptime-kuma A uk-comp-group-active-cascade
+[7/31] uptime-kuma A uk-change-add-notification-provider
+[8/31] uptime-kuma A uk-change-add-monitor-type
+[9/31] uptime-kuma A uk-change-skip-recovery-notification
+[10/31] uptime-kuma B uk-comp-alert-decision-dispatch
+[11/31] uptime-kuma B uk-comp-push-vs-active
+[12/31] uptime-kuma B uk-comp-uptime-calc-retired
+[13/31] uptime-kuma B uk-comp-check-type-dispatch-split
+[14/31] uptime-kuma B uk-comp-cert-expiry-gate
+[15/31] uptime-kuma B uk-comp-group-active-cascade
+[16/31] uptime-kuma B uk-change-add-notification-provider
+[17/31] uptime-kuma B uk-change-add-monitor-type
+[1/31] uptime-kuma A uk-comp-alert-decision-dispatch — already recorded, skipped
+[2/31] uptime-kuma A uk-comp-push-vs-active — already recorded, skipped
+[3/31] uptime-kuma A uk-comp-uptime-calc-retired — already recorded, skipped
+[4/31] uptime-kuma A uk-comp-check-type-dispatch-split — already recorded, skipped
+[5/31] uptime-kuma A uk-comp-cert-expiry-gate — already recorded, skipped
+[6/31] uptime-kuma A uk-comp-group-active-cascade — already recorded, skipped
+[7/31] uptime-kuma A uk-change-add-notification-provider — already recorded, skipped
+[8/31] uptime-kuma A uk-change-add-monitor-type — already recorded, skipped
+[9/31] uptime-kuma A uk-change-skip-recovery-notification — already recorded, skipped
+[10/31] uptime-kuma B uk-comp-alert-decision-dispatch — already recorded, skipped
+[11/31] uptime-kuma B uk-comp-push-vs-active — already recorded, skipped
+[12/31] uptime-kuma B uk-comp-uptime-calc-retired — already recorded, skipped
+[13/31] uptime-kuma B uk-comp-check-type-dispatch-split — already recorded, skipped
+[14/31] uptime-kuma B uk-comp-cert-expiry-gate — already recorded, skipped
+[15/31] uptime-kuma B uk-comp-group-active-cascade — already recorded, skipped
+[16/31] uptime-kuma B uk-change-add-notification-provider — already recorded, skipped
+[17/31] uptime-kuma B uk-change-add-monitor-type
+[18/31] uptime-kuma B uk-change-skip-recovery-notification
+[19/31] uptime-kuma B uk-mm-metrics-endpoint-removed
+[20/31] uptime-kuma B uk-mm-notification-worker-split
+[21/31] uptime-kuma C uk-comp-alert-decision-dispatch
+[22/31] uptime-kuma C uk-comp-push-vs-active
+[23/31] uptime-kuma C uk-comp-uptime-calc-retired
+[24/31] uptime-kuma C uk-comp-check-type-dispatch-split
+[25/31] uptime-kuma C uk-comp-cert-expiry-gate
+[26/31] uptime-kuma C uk-comp-group-active-cascade
+[27/31] uptime-kuma C uk-change-add-notification-provider
+[28/31] uptime-kuma C uk-change-add-monitor-type
+[29/31] uptime-kuma C uk-change-skip-recovery-notification
+[30/31] uptime-kuma C uk-mm-metrics-endpoint-removed
+[31/31] uptime-kuma C uk-mm-notification-worker-split
+done: 31 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-uptime-kuma/runs.jsonl

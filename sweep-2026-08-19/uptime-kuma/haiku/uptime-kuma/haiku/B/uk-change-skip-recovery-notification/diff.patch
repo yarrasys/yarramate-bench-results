@@ -1,0 +1,178 @@
+diff --git a/db/knex_init_db.js b/db/knex_init_db.js
+index 9d83414..7e85a61 100644
+--- a/db/knex_init_db.js
++++ b/db/knex_init_db.js
+@@ -119,6 +119,7 @@ async function createTables() {
+         table.integer("resend_interval").notNullable().defaultTo(0);
+         table.integer("packet_size").notNullable().defaultTo(56);
+         table.string("game", 255);
++        table.boolean("skip_recovery_notification").notNullable().defaultTo(false);
+     });
+ 
+     // heartbeat
+diff --git a/db/knex_migrations/2026-08-19-0000-add-skip-recovery-notification.js b/db/knex_migrations/2026-08-19-0000-add-skip-recovery-notification.js
+new file mode 100644
+index 0000000..343b561
+--- /dev/null
++++ b/db/knex_migrations/2026-08-19-0000-add-skip-recovery-notification.js
+@@ -0,0 +1,11 @@
++exports.up = function (knex) {
++    return knex.schema.alterTable("monitor", function (table) {
++        table.boolean("skip_recovery_notification").notNullable().defaultTo(false);
++    });
++};
++
++exports.down = function (knex) {
++    return knex.schema.alterTable("monitor", function (table) {
++        table.dropColumn("skip_recovery_notification");
++    });
++};
+diff --git a/server/model/monitor.js b/server/model/monitor.js
+index e603d8a..7191a6a 100644
+--- a/server/model/monitor.js
++++ b/server/model/monitor.js
+@@ -154,6 +154,7 @@ class Monitor extends BeanModel {
+             invertKeyword: this.isInvertKeyword(),
+             expiryNotification: this.isEnabledExpiryNotification(),
+             domainExpiryNotification: Boolean(this.domainExpiryNotification),
++            skipRecoveryNotification: Boolean(this.skip_recovery_notification),
+             ignoreTls: this.getIgnoreTls(),
+             upsideDown: this.isUpsideDown(),
+             packetSize: this.packetSize,
+@@ -1451,6 +1452,11 @@ class Monitor extends BeanModel {
+      */
+     static async sendNotification(isFirstBeat, monitor, bean) {
+         if (!isFirstBeat || bean.status === DOWN) {
++            // Skip recovery notifications if enabled and status is UP
++            if (monitor.skipRecoveryNotification && bean.status === UP) {
++                return;
++            }
++
+             const notificationList = await Monitor.getNotificationList(monitor);
+ 
+             let text;
+diff --git a/server/server.js b/server/server.js
+index 288d722..42ab57a 100644
+--- a/server/server.js
++++ b/server/server.js
+@@ -782,6 +782,9 @@ let needSetup = false;
+                 if (monitor.retryOnlyOnStatusCodeFailure !== undefined) {
+                     bean.retry_only_on_status_code_failure = monitor.retryOnlyOnStatusCodeFailure;
+                 }
++                if (monitor.skipRecoveryNotification !== undefined) {
++                    bean.skip_recovery_notification = monitor.skipRecoveryNotification;
++                }
+                 bean.user_id = socket.userID;
+ 
+                 bean.validate();
+@@ -888,6 +891,7 @@ let needSetup = false;
+                 bean.ignoreTls = monitor.ignoreTls;
+                 bean.expiryNotification = monitor.expiryNotification;
+                 bean.domainExpiryNotification = monitor.domainExpiryNotification;
++                bean.skipRecoveryNotification = monitor.skipRecoveryNotification;
+                 bean.upsideDown = monitor.upsideDown;
+                 bean.packetSize = monitor.packetSize;
+                 bean.maxredirects = monitor.maxredirects;
+diff --git a/src/pages/EditMonitor.vue b/src/pages/EditMonitor.vue
+index 8afd09b..886fcdb 100644
+--- a/src/pages/EditMonitor.vue
++++ b/src/pages/EditMonitor.vue
+@@ -2198,6 +2198,22 @@
+ 
+                             <!-- Notifications -->
+                             <h2 class="mb-2">{{ $t("Notifications") }}</h2>
++
++                            <div class="my-3 form-check">
++                                <input
++                                    id="skip-recovery-notification"
++                                    v-model="monitor.skipRecoveryNotification"
++                                    class="form-check-input"
++                                    type="checkbox"
++                                />
++                                <label class="form-check-label" for="skip-recovery-notification">
++                                    {{ $t("Skip recovery notifications") }}
++                                </label>
++                                <div class="form-text">
++                                    {{ $t("skipRecoveryNotificationsHelp") }}
++                                </div>
++                            </div>
++
+                             <p v-if="$root.notificationList.length === 0">
+                                 {{ $t("Not available, please setup.") }}
+                             </p>
+@@ -3280,6 +3296,7 @@ const monitorDefaults = {
+     ignoreTls: false,
+     upsideDown: false,
+     expiryNotification: false,
++    skipRecoveryNotification: false,
+     domainExpiryNotification: true,
+     maxredirects: 10,
+     accepted_statuscodes: defaultValueList.http.accepted_statuscodes,
+diff --git a/test/backend-test/test-skip-recovery-notification.js b/test/backend-test/test-skip-recovery-notification.js
+new file mode 100644
+index 0000000..9dad952
+--- /dev/null
++++ b/test/backend-test/test-skip-recovery-notification.js
+@@ -0,0 +1,62 @@
++const { describe, test, mock } = require("node:test");
++const assert = require("node:assert");
++const Monitor = require("../../server/model/monitor");
++
++describe("Skip recovery notifications", () => {
++    test("sendNotification skips UP notification when skipRecoveryNotification is true", async () => {
++        const monitor = Object.create(Monitor.prototype);
++        monitor.id = 1;
++        monitor.name = "Test Monitor";
++        monitor.skipRecoveryNotification = true;
++
++        const bean = {
++            status: 1, // UP
++            msg: "Test message",
++        };
++
++        const getNotificationListMock = mock.fn(async () => []);
++        Monitor.getNotificationList = getNotificationListMock;
++
++        await Monitor.sendNotification(false, monitor, bean);
++
++        assert.strictEqual(getNotificationListMock.mock.callCount(), 0, "getNotificationList should not be called for UP status when skipRecoveryNotification is true");
++    });
++
++    test("sendNotification sends DOWN notification even when skipRecoveryNotification is true", async () => {
++        const monitor = Object.create(Monitor.prototype);
++        monitor.id = 1;
++        monitor.name = "Test Monitor";
++        monitor.skipRecoveryNotification = true;
++
++        const bean = {
++            status: 0, // DOWN
++            msg: "Test message",
++        };
++
++        const getNotificationListMock = mock.fn(async () => []);
++        Monitor.getNotificationList = getNotificationListMock;
++
++        await Monitor.sendNotification(false, monitor, bean);
++
++        assert.strictEqual(getNotificationListMock.mock.callCount(), 1, "getNotificationList should be called for DOWN status regardless of skipRecoveryNotification");
++    });
++
++    test("sendNotification sends UP notification when skipRecoveryNotification is false", async () => {
++        const monitor = Object.create(Monitor.prototype);
++        monitor.id = 1;
++        monitor.name = "Test Monitor";
++        monitor.skipRecoveryNotification = false;
++
++        const bean = {
++            status: 1, // UP
++            msg: "Test message",
++        };
++
++        const getNotificationListMock = mock.fn(async () => []);
++        Monitor.getNotificationList = getNotificationListMock;
++
++        await Monitor.sendNotification(false, monitor, bean);
++
++        assert.strictEqual(getNotificationListMock.mock.callCount(), 1, "getNotificationList should be called for UP status when skipRecoveryNotification is false");
++    });
++});

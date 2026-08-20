@@ -1,0 +1,196 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 0497ac3..5a5a987 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -3,6 +3,10 @@
+ This document records all notable changes to [HTTPie](https://httpie.io).
+ This project adheres to [Semantic Versioning](https://semver.org/).
+ 
++## [Unreleased](https://github.com/httpie/cli/compare/3.2.4...master)
++
++- Added `--redact-auth` to replace the `Authorization` header value with a placeholder in printed/rendered request output, without affecting the actual request sent or the response output.
++
+ ## [3.2.4](https://github.com/httpie/cli/compare/3.2.3...3.2.4) (2024-11-01)
+ 
+ - Fix default certs loading and unpin `requests`. ([#1596](https://github.com/httpie/cli/issues/1596))
+diff --git a/docs/README.md b/docs/README.md
+index 51dff51..b24d7a6 100644
+--- a/docs/README.md
++++ b/docs/README.md
+@@ -1621,6 +1621,26 @@ Please note that it also includes time spent on formatting the output, which add
+ If you [use `--style` with one of the Pie themes](#colors-and-formatting), you’ll see the time information color-coded (green/yellow/orange/red) based on how long the exchange took.
+ 
+ 
++#### Redacting the `Authorization` header
++
++When printing request headers (e.g., via `--print=H` or `--verbose`), the
++`Authorization` header is shown with its real, secret value by default. If
++you’re sharing terminal output or a transcript, pass `--redact-auth` to
++replace it with a `<redacted>` placeholder in the printed output. The actual
++request sent over the network is unaffected — your real credentials are
++still used and transmitted normally. Response output is not affected either.
++
++```bash
++$ http --print=H --redact-auth --auth=user:password pie.dev/get
++```
++
++```http
++GET /get HTTP/1.1
++Authorization: <redacted>
++Host: pie.dev
++```
++
++
+ ### Verbose output
+ 
+ `--verbose` can often be useful for debugging the request and generating documentation examples:
+diff --git a/httpie/cli/definition.py b/httpie/cli/definition.py
+index 843b29c..7fa9e5d 100644
+--- a/httpie/cli/definition.py
++++ b/httpie/cli/definition.py
+@@ -575,6 +575,20 @@ output_options.add_argument(
+ 
+     """,
+ )
++output_options.add_argument(
++    '--redact-auth',
++    dest='redact_auth',
++    action='store_true',
++    default=False,
++    short_help='Replace the value of the Authorization header in the output with a placeholder.',
++    help="""
++    Replace the value of the Authorization header with a placeholder in the
++    printed/rendered request headers (e.g., with --print or --verbose). The
++    actual request sent over the network is unaffected — the real credentials
++    are still used and transmitted normally. Response output is unaffected.
++
++    """,
++)
+ 
+ #######################################################################
+ # Sessions
+diff --git a/httpie/models.py b/httpie/models.py
+index a0a68c8..282ec77 100644
+--- a/httpie/models.py
++++ b/httpie/models.py
+@@ -127,9 +127,16 @@ class HTTPResponse(HTTPMessage):
+         return mapping[version or fallback]
+ 
+ 
++REDACTED_AUTH_VALUE = '<redacted>'
++
++
+ class HTTPRequest(HTTPMessage):
+     """A :class:`requests.models.Request` wrapper."""
+ 
++    def __init__(self, orig, redact_auth: bool = False):
++        super().__init__(orig)
++        self._redact_auth = redact_auth
++
+     def iter_body(self, chunk_size):
+         yield self.body
+ 
+@@ -150,11 +157,16 @@ class HTTPRequest(HTTPMessage):
+         if 'Host' not in self._orig.headers:
+             headers['Host'] = url.netloc.split('@')[-1]
+ 
+-        headers = [
+-            f'{name}: {value if isinstance(value, str) else value.decode()}'
+-            for name, value in headers.items()
+-            if not (name.lower() in SKIPPABLE_HEADERS and value == SKIP_HEADER)
+-        ]
++        rendered_headers = []
++        for name, value in headers.items():
++            if name.lower() in SKIPPABLE_HEADERS and value == SKIP_HEADER:
++                continue
++            if self._redact_auth and name.lower() == 'authorization':
++                value = REDACTED_AUTH_VALUE
++            elif not isinstance(value, str):
++                value = value.decode()
++            rendered_headers.append(f'{name}: {value}')
++        headers = rendered_headers
+ 
+         headers.insert(0, request_line)
+         headers = '\r\n'.join(headers).strip()
+diff --git a/httpie/output/models.py b/httpie/output/models.py
+index e65199b..0a9f36e 100644
+--- a/httpie/output/models.py
++++ b/httpie/output/models.py
+@@ -25,6 +25,8 @@ class ProcessingOptions(NamedTuple):
+     json: bool = False
+     format_options: Dict[str, Any] = PARSED_DEFAULT_FORMAT_OPTIONS
+ 
++    redact_auth: bool = False
++
+     def get_prettify(self, env: Environment) -> List[str]:
+         if self.prettify is PRETTY_STDOUT_TTY_ONLY:
+             return PRETTY_MAP['all' if env.stdout_isatty else 'none']
+diff --git a/httpie/output/writer.py b/httpie/output/writer.py
+index 4a2949b..55418e9 100644
+--- a/httpie/output/writer.py
++++ b/httpie/output/writer.py
+@@ -138,8 +138,11 @@ def build_output_stream_for_message(
+     )
+     if extra_stream_kwargs:
+         stream_kwargs.update(extra_stream_kwargs)
++    message_kwargs = {}
++    if message_type is HTTPRequest:
++        message_kwargs['redact_auth'] = processing_options.redact_auth
+     yield from stream_class(
+-        msg=message_type(requests_message),
++        msg=message_type(requests_message, **message_kwargs),
+         output_options=output_options,
+         **stream_kwargs,
+     )
+diff --git a/tests/test_auth.py b/tests/test_auth.py
+index 83423ef..ab95995 100644
+--- a/tests/test_auth.py
++++ b/tests/test_auth.py
+@@ -17,6 +17,15 @@ def test_basic_auth(httpbin_both):
+     assert r.json == {'authenticated': True, 'user': 'user'}
+ 
+ 
++def test_redact_auth_does_not_affect_wire_request(httpbin_both):
++    r = http('--verbose', '--redact-auth', '--auth=user:password',
++             'GET', httpbin_both + '/basic-auth/user/password')
++    assert HTTP_OK in r
++    assert r.json == {'authenticated': True, 'user': 'user'}
++    assert 'Authorization: <redacted>' in r
++    assert 'dXNlcjpwYXNzd29yZA==' not in r
++
++
+ @pytest.mark.parametrize('argument_name', ['--auth-type', '-A'])
+ def test_digest_auth(httpbin_both, argument_name):
+     r = http(argument_name + '=digest', '--auth=user:password',
+diff --git a/tests/test_tokens.py b/tests/test_tokens.py
+index 655445c..33d594c 100644
+--- a/tests/test_tokens.py
++++ b/tests/test_tokens.py
+@@ -23,6 +23,27 @@ def test_redirected_headers():
+     assert_output_matches(r, [Expect.REQUEST_HEADERS])
+ 
+ 
++def test_redact_auth_default_off():
++    r = http('--print=H', '--offline', '--auth=user:password', 'pie.dev')
++    assert 'Authorization: Basic dXNlcjpwYXNzd29yZA==' in r
++    assert '<redacted>' not in r
++
++
++def test_redact_auth_terminal():
++    r = http('--print=H', '--offline', '--auth=user:password', '--redact-auth', 'pie.dev')
++    assert 'Authorization: <redacted>' in r
++    assert 'dXNlcjpwYXNzd29yZA==' not in r
++
++
++def test_redact_auth_raw():
++    r = http(
++        '--print=H', '--offline', '--auth=user:password', '--redact-auth', 'pie.dev',
++        env=MockEnvironment(stdout_isatty=False),
++    )
++    assert 'Authorization: <redacted>' in r
++    assert 'dXNlcjpwYXNzd29yZA==' not in r
++
++
+ def test_terminal_headers_and_body():
+     r = http('--print=HB', '--offline', 'pie.dev', 'AAA=BBB')
+     assert_output_matches(r, ExpectSequence.TERMINAL_REQUEST)

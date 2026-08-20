@@ -1,0 +1,114 @@
+diff --git a/httpie/cli/definition.py b/httpie/cli/definition.py
+index 843b29c..465d077 100644
+--- a/httpie/cli/definition.py
++++ b/httpie/cli/definition.py
+@@ -575,6 +575,19 @@ output_options.add_argument(
+ 
+     """,
+ )
++output_options.add_argument(
++    '--redact-auth',
++    dest='redact_auth',
++    action='store_true',
++    default=False,
++    short_help='Redact the value of the Authorization header in output.',
++    help="""
++    Redact the value of the Authorization header when printing request output.
++    The actual request sent on the wire will contain the real credentials.
++    Only applies to rendered request headers, not response headers or body.
++
++    """,
++)
+ 
+ #######################################################################
+ # Sessions
+diff --git a/httpie/output/models.py b/httpie/output/models.py
+index e65199b..a9d5cac 100644
+--- a/httpie/output/models.py
++++ b/httpie/output/models.py
+@@ -24,6 +24,7 @@ class ProcessingOptions(NamedTuple):
+ 
+     json: bool = False
+     format_options: Dict[str, Any] = PARSED_DEFAULT_FORMAT_OPTIONS
++    redact_auth: bool = False
+ 
+     def get_prettify(self, env: Environment) -> List[str]:
+         if self.prettify is PRETTY_STDOUT_TTY_ONLY:
+diff --git a/httpie/output/streams.py b/httpie/output/streams.py
+index 8110938..e3ddee4 100644
+--- a/httpie/output/streams.py
++++ b/httpie/output/streams.py
+@@ -1,11 +1,12 @@
+ from abc import ABCMeta, abstractmethod
+ from itertools import chain
+ from typing import Callable, Iterable, Optional, Union
++import re
+ 
+ from .processing import Conversion, Formatting
+ from ..context import Environment
+ from ..encoding import smart_decode, smart_encode, UTF8
+-from ..models import HTTPMessage, OutputOptions
++from ..models import HTTPMessage, HTTPRequest, OutputOptions
+ from ..utils import parse_content_type_header
+ 
+ 
+@@ -50,7 +51,22 @@ class BaseStream(metaclass=ABCMeta):
+ 
+     def get_headers(self) -> bytes:
+         """Return the headers' bytes."""
+-        return self.msg.headers.encode()
++        headers = self.msg.headers
++        redact_auth = self.extra_options.get('redact_auth', False)
++
++        if redact_auth and isinstance(self.msg, HTTPRequest):
++            headers = self._redact_authorization_header(headers)
++
++        return headers.encode()
++
++    def _redact_authorization_header(self, headers: str) -> str:
++        """Redact the Authorization header value in the headers string."""
++        return re.sub(
++            r'^(Authorization\s*:\s*)(.*)$',
++            r'\1<redacted>',
++            headers,
++            flags=re.MULTILINE | re.IGNORECASE
++        )
+ 
+     def get_metadata(self) -> bytes:
+         """Return the message metadata."""
+@@ -188,8 +204,14 @@ class PrettyStream(EncodedStream):
+         self.conversion = conversion
+ 
+     def get_headers(self) -> bytes:
++        headers = self.msg.headers
++        redact_auth = self.extra_options.get('redact_auth', False)
++
++        if redact_auth and isinstance(self.msg, HTTPRequest):
++            headers = self._redact_authorization_header(headers)
++
+         return self.formatting.format_headers(
+-            self.msg.headers).encode(self.output_encoding)
++            headers).encode(self.output_encoding)
+ 
+     def get_metadata(self) -> bytes:
+         return self.formatting.format_metadata(
+diff --git a/httpie/output/writer.py b/httpie/output/writer.py
+index 4a2949b..6bdf5ec 100644
+--- a/httpie/output/writer.py
++++ b/httpie/output/writer.py
+@@ -176,12 +176,14 @@ def get_stream_type_and_kwargs(
+                 RawStream.CHUNK_SIZE_BY_LINE
+                 if is_stream
+                 else RawStream.CHUNK_SIZE
+-            )
++            ),
++            'redact_auth': processing_options.redact_auth,
+         }
+     else:
+         stream_class = EncodedStream
+         stream_kwargs = {
+             'env': env,
++            'redact_auth': processing_options.redact_auth,
+         }
+         if message_type is HTTPResponse:
+             stream_kwargs.update({

@@ -1,0 +1,56 @@
+diff --git a/raft/src/main/java/org/apache/kafka/raft/LeaderState.java b/raft/src/main/java/org/apache/kafka/raft/LeaderState.java
+index 39dcdb2..2c42ef4 100644
+--- a/raft/src/main/java/org/apache/kafka/raft/LeaderState.java
++++ b/raft/src/main/java/org/apache/kafka/raft/LeaderState.java
+@@ -929,6 +929,42 @@ public class LeaderState<T> implements EpochState {
+         return Optional.ofNullable(state);
+     }
+ 
++    /**
++     * Calculate how far behind the high watermark a given follower replica currently is.
++     *
++     * @param replicaKey the replica key to check
++     * @return a non-negative count of offsets the follower is behind the high watermark,
++     *         or 0 if the follower has caught up to or passed the high watermark.
++     *         Returns 0 if the high watermark is not yet established.
++     */
++    public long getFollowerLagFromHighWatermark(ReplicaKey replicaKey) {
++        if (!highWatermark.isPresent()) {
++            return 0;
++        }
++
++        long highWatermarkOffset = highWatermark.get().offset();
++        Optional<ReplicaState> state = getReplicaState(replicaKey);
++
++        if (!state.isPresent() || !state.get().endOffset().isPresent()) {
++            return highWatermarkOffset;
++        }
++
++        long followerEndOffset = state.get().endOffset().get().offset();
++        return Math.max(0, highWatermarkOffset - followerEndOffset);
++    }
++
++    /**
++     * Calculate how far behind the leader's end offset a given follower offset currently is.
++     *
++     * @param followerEndOffset the follower's end offset
++     * @param leaderEndOffset the leader's current end offset
++     * @return a non-negative count of offsets the follower is behind the leader's end offset,
++     *         or 0 if the follower has caught up to or passed the leader's end offset.
++     */
++    private long getFollowerOffsetLag(long followerEndOffset, long leaderEndOffset) {
++        return Math.max(0, leaderEndOffset - followerEndOffset);
++    }
++
+     /**
+      * Clear observer states that have not been active for a while and are not the leader.
+      */
+@@ -1074,7 +1110,7 @@ public class LeaderState<T> implements EpochState {
+             // This allows us to use the previous value for `lastFetchTimestamp` if the
+             // follower was able to catch up to `lastFetchLeaderLogEndOffset` on this fetch.
+             leaderEndOffsetOpt.ifPresent(leaderEndOffset -> {
+-                if (fetchOffsetMetadata.offset() >= leaderEndOffset.offset()) {
++                if (getFollowerOffsetLag(fetchOffsetMetadata.offset(), leaderEndOffset.offset()) == 0) {
+                     lastCaughtUpTimestamp = Math.max(lastCaughtUpTimestamp, currentTimeMs);
+                 } else if (lastFetchLeaderLogEndOffset > 0
+                     && fetchOffsetMetadata.offset() >= lastFetchLeaderLogEndOffset) {

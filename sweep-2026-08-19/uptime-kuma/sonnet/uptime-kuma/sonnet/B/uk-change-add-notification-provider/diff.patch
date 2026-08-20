@@ -1,0 +1,161 @@
+diff --git a/server/notification-providers/simplepost.js b/server/notification-providers/simplepost.js
+new file mode 100644
+index 0000000..7089b9a
+--- /dev/null
++++ b/server/notification-providers/simplepost.js
+@@ -0,0 +1,57 @@
++const NotificationProvider = require("./notification-provider");
++const axios = require("axios");
++const { UP, DOWN } = require("../../src/util");
++
++class SimplePost extends NotificationProvider {
++    name = "SimplePost";
++
++    /**
++     * @inheritdoc
++     */
++    async send(notification, msg, monitorJSON = null, heartbeatJSON = null) {
++        const okMsg = "Sent Successfully.";
++
++        try {
++            let title = "Uptime Kuma Alert";
++            let status = "";
++
++            if (heartbeatJSON != null) {
++                if (heartbeatJSON.status === DOWN) {
++                    title = "Uptime Kuma Monitor Down";
++                    status = "down";
++                } else if (heartbeatJSON.status === UP) {
++                    title = "Uptime Kuma Monitor Up";
++                    status = "up";
++                }
++            }
++
++            let config = {
++                headers: {
++                    "Content-Type": "application/json",
++                },
++            };
++
++            if (notification.simplepostToken) {
++                config.headers.Authorization = "Bearer " + notification.simplepostToken;
++            }
++
++            config = this.getAxiosConfigWithProxy(config);
++
++            await axios.post(
++                notification.simplepostURL,
++                {
++                    title,
++                    msg,
++                    status,
++                },
++                config
++            );
++
++            return okMsg;
++        } catch (error) {
++            this.throwGeneralAxiosError(error);
++        }
++    }
++}
++
++module.exports = SimplePost;
+diff --git a/server/notification.js b/server/notification.js
+index 13e333e..2f216ee 100644
+--- a/server/notification.js
++++ b/server/notification.js
+@@ -70,6 +70,7 @@ const Telnyx = require("./notification-providers/telnyx");
+ const Threema = require("./notification-providers/threema");
+ const Twilio = require("./notification-providers/twilio");
+ const Splunk = require("./notification-providers/splunk");
++const SimplePost = require("./notification-providers/simplepost");
+ const Webhook = require("./notification-providers/webhook");
+ const WeCom = require("./notification-providers/wecom");
+ const GoAlert = require("./notification-providers/goalert");
+@@ -187,6 +188,7 @@ class Notification {
+             new Threema(),
+             new Twilio(),
+             new Splunk(),
++            new SimplePost(),
+             new Webhook(),
+             new WeCom(),
+             new GoAlert(),
+diff --git a/src/components/NotificationDialog.vue b/src/components/NotificationDialog.vue
+index e602e9d..5907eeb 100644
+--- a/src/components/NotificationDialog.vue
++++ b/src/components/NotificationDialog.vue
+@@ -207,6 +207,7 @@ export default {
+             // Universal - Adapters and multi-service wrapper libraries
+             let universal = {
+                 apprise: this.$t("apprise"),
++                SimplePost: "SimplePost",
+                 webhook: "Webhook",
+             };
+ 
+diff --git a/src/components/notifications/SimplePost.vue b/src/components/notifications/SimplePost.vue
+new file mode 100644
+index 0000000..7d150e2
+--- /dev/null
++++ b/src/components/notifications/SimplePost.vue
+@@ -0,0 +1,28 @@
++<template>
++    <div class="mb-3">
++        <label for="simplepost-url" class="form-label">{{ $t("Post URL") }}</label>
++        <input
++            id="simplepost-url"
++            v-model="$parent.notification.simplepostURL"
++            type="url"
++            pattern="https?://.+"
++            class="form-control"
++            required
++        />
++    </div>
++
++    <div class="mb-3">
++        <label for="simplepost-token" class="form-label">{{ $t("Bearer Token") }}</label>
++        <HiddenInput id="simplepost-token" v-model="$parent.notification.simplepostToken" autocomplete="new-password"></HiddenInput>
++    </div>
++</template>
++
++<script>
++import HiddenInput from "../HiddenInput.vue";
++
++export default {
++    components: {
++        HiddenInput,
++    },
++};
++</script>
+diff --git a/src/components/notifications/index.js b/src/components/notifications/index.js
+index 5de8b84..0a39ad9 100644
+--- a/src/components/notifications/index.js
++++ b/src/components/notifications/index.js
+@@ -76,6 +76,7 @@ import GoAlert from "./GoAlert.vue";
+ import ZohoCliq from "./ZohoCliq.vue";
+ import Splunk from "./Splunk.vue";
+ import SpugPush from "./SpugPush.vue";
++import SimplePost from "./SimplePost.vue";
+ import SevenIO from "./SevenIO.vue";
+ import Whapi from "./Whapi.vue";
+ import WAHA from "./WAHA.vue";
+@@ -175,6 +176,7 @@ const NotificationFormList = {
+     twilio: Twilio,
+     Splunk: Splunk,
+     SpugPush: SpugPush,
++    SimplePost: SimplePost,
+     webhook: Webhook,
+     WeCom: WeCom,
+     GoAlert: GoAlert,
+diff --git a/src/lang/en.json b/src/lang/en.json
+index 722a536..386f7da 100644
+--- a/src/lang/en.json
++++ b/src/lang/en.json
+@@ -284,6 +284,7 @@
+     "Application Token": "Application Token",
+     "Server URL": "Server URL",
+     "Priority": "Priority",
++    "Bearer Token": "Bearer Token",
+     "emojiCheatSheet": "Emoji cheat sheet: {0}",
+     "Read more": "Read more",
+     "appriseInstalled": "Apprise is installed.",

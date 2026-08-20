@@ -1,0 +1,115 @@
+diff --git a/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserCacheSession.java b/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserCacheSession.java
+index b44c796..57cbf15 100755
+--- a/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserCacheSession.java
++++ b/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserCacheSession.java
+@@ -1068,6 +1068,11 @@ public class UserCacheSession implements UserCache, OnCreateComponent, OnUpdateC
+         getDelegate().preRemove(realm, provider);
+     }
+ 
++    @Override
++    public long countFederatedIdentities(RealmModel realm, IdentityProviderModel provider) {
++        return getDelegate().countFederatedIdentities(realm, provider);
++    }
++
+     @Override
+     public void grantToAllUsers(RealmModel realm, RoleModel role) {
+         addRealmInvalidation(realm.getId()); // easier to just invalidate whole realm
+diff --git a/model/jpa/src/main/java/org/keycloak/models/jpa/JpaUserProvider.java b/model/jpa/src/main/java/org/keycloak/models/jpa/JpaUserProvider.java
+index 4493610..f28b73e 100755
+--- a/model/jpa/src/main/java/org/keycloak/models/jpa/JpaUserProvider.java
++++ b/model/jpa/src/main/java/org/keycloak/models/jpa/JpaUserProvider.java
+@@ -228,6 +228,14 @@ public class JpaUserProvider implements UserProvider, UserCredentialStore, JpaUs
+                 .setParameter("providerAlias", provider.getAlias()).executeUpdate();
+     }
+ 
++    @Override
++    public long countFederatedIdentities(RealmModel realm, IdentityProviderModel provider) {
++        return em.createNamedQuery("countFederatedIdentityByProvider", Long.class)
++                .setParameter("realmId", realm.getId())
++                .setParameter("providerAlias", provider.getAlias())
++                .getSingleResult();
++    }
++
+     @Override
+     public void addConsent(RealmModel realm, String userId, UserConsentModel consent) {
+         String clientId = consent.getClient().getId();
+diff --git a/model/jpa/src/main/java/org/keycloak/models/jpa/entities/FederatedIdentityEntity.java b/model/jpa/src/main/java/org/keycloak/models/jpa/entities/FederatedIdentityEntity.java
+index 2c2c956..ba14b5b 100755
+--- a/model/jpa/src/main/java/org/keycloak/models/jpa/entities/FederatedIdentityEntity.java
++++ b/model/jpa/src/main/java/org/keycloak/models/jpa/entities/FederatedIdentityEntity.java
+@@ -40,6 +40,7 @@ import jakarta.persistence.Table;
+         @NamedQuery(name= "findUserByFederatedIdentityAndRealm", query="select link.user from FederatedIdentityEntity link where link.realmId = :realmId and link.identityProvider = :identityProvider and link.userId = :userId"),
+         @NamedQuery(name= "deleteFederatedIdentityByRealm", query="delete from FederatedIdentityEntity social where social.user IN (select u from UserEntity u where realmId=:realmId)"),
+         @NamedQuery(name= "deleteFederatedIdentityByProvider", query="delete from FederatedIdentityEntity fdi where fdi.realmId = :realmId and fdi.identityProvider = :providerAlias "),
++        @NamedQuery(name= "countFederatedIdentityByProvider", query="select count(fdi) from FederatedIdentityEntity fdi where fdi.realmId = :realmId and fdi.identityProvider = :providerAlias "),
+         @NamedQuery(name= "deleteFederatedIdentityByRealmAndLink", query="delete from FederatedIdentityEntity social where social.user IN (select u from UserEntity u where realmId=:realmId and u.federationLink=:link)"),
+         @NamedQuery(name= "deleteFederatedIdentityByUser", query="delete from FederatedIdentityEntity social where social.user = :user")
+ })
+diff --git a/model/storage-private/src/main/java/org/keycloak/storage/UserStorageManager.java b/model/storage-private/src/main/java/org/keycloak/storage/UserStorageManager.java
+index 725f769..6cc81ae 100755
+--- a/model/storage-private/src/main/java/org/keycloak/storage/UserStorageManager.java
++++ b/model/storage-private/src/main/java/org/keycloak/storage/UserStorageManager.java
+@@ -885,6 +885,11 @@ public class UserStorageManager extends AbstractStorageManager<UserStorageProvid
+         getFederatedStorage().preRemove(realm, provider);
+     }
+ 
++    @Override
++    public long countFederatedIdentities(RealmModel realm, IdentityProviderModel provider) {
++        return localStorage().countFederatedIdentities(realm, provider);
++    }
++
+ 
+     @Override
+     public void addConsent(RealmModel realm, String userId, UserConsentModel consent) {
+diff --git a/server-spi/src/main/java/org/keycloak/models/UserProvider.java b/server-spi/src/main/java/org/keycloak/models/UserProvider.java
+index 03fee79..7de8809 100755
+--- a/server-spi/src/main/java/org/keycloak/models/UserProvider.java
++++ b/server-spi/src/main/java/org/keycloak/models/UserProvider.java
+@@ -274,6 +274,15 @@ public interface UserProvider extends Provider,
+      */
+     UserModel getUserByFederatedIdentity(RealmModel realm, FederatedIdentityModel socialLink);
+ 
++    /**
++     * Returns the number of users in the realm that have a federated identity link to the given identity provider.
++     *
++     * @param realm a reference to the realm
++     * @param provider provider model
++     * @return the number of users linked to the identity provider
++     */
++    long countFederatedIdentities(RealmModel realm, IdentityProviderModel provider);
++
+     /* PRE REMOVE methods - for cleaning user related properties when some other entity is removed */
+ 
+     /**
+diff --git a/services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java b/services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java
+index 60aa79c..f0f94a8 100644
+--- a/services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java
++++ b/services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java
+@@ -118,6 +118,27 @@ public class IdentityProviderResource {
+         return StripSecretsUtils.stripSecrets(session, ModelToRepresentation.toRepresentation(session, realm, this.identityProviderModel));
+     }
+ 
++    /**
++     * Get the number of users linked to the identity provider
++     *
++     * @return
++     */
++    @GET
++    @Path("linked-users-count")
++    @NoCache
++    @Produces(MediaType.APPLICATION_JSON)
++    @Tag(name = KeycloakOpenAPI.Admin.Tags.IDENTITY_PROVIDERS)
++    @Operation( summary = "Get the number of users linked to the identity provider")
++    public Map<String, Long> getLinkedUsersCount() {
++        this.auth.realm().requireViewIdentityProviders();
++
++        if (identityProviderModel == null) {
++            throw new jakarta.ws.rs.NotFoundException();
++        }
++
++        return Map.of("count", session.users().countFederatedIdentities(realm, identityProviderModel));
++    }
++
+     /**
+      * Delete the identity provider
+      *

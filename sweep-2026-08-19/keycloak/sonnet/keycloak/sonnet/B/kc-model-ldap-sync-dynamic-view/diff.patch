@@ -1,0 +1,305 @@
+diff --git a/.yarramate/architecture/keycloak.yaml b/.yarramate/architecture/keycloak.yaml
+index bb1f860..51ed057 100644
+--- a/.yarramate/architecture/keycloak.yaml
++++ b/.yarramate/architecture/keycloak.yaml
+@@ -162,6 +162,26 @@ concepts:
+     description: >-
+       The Infinispan-backed cache (model/infinispan) that fronts the store for
+       realm, user, and session lookups on the hot path.
++  - id: credential-authenticator
++    kind: applicationComponent
++    name: Username/password authenticator
++    status: current
++    description: >-
++      The browser authenticator (UsernamePasswordForm and
++      AbstractUsernameFormAuthenticator in
++      authentication/authenticators/browser) that receives the submitted
++      username and password from the login form and dispatches the password
++      for credential validation.
++  - id: credential-manager
++    kind: applicationComponent
++    name: User credential manager
++    status: current
++    description: >-
++      Per-user credential dispatch (UserCredentialManager in model/storage,
++      implementing the SubjectCredentialManager SPI exposed by
++      UserModel.credentialManager()) that validates a submitted credential
++      against local credential providers and, for federated users, the
++      federation-linked storage provider's CredentialInputValidator.
+ 
+   # --- Principal information ---
+   - id: realm
+@@ -282,6 +302,14 @@ relationships:
+     kind: composition
+     from: keycloak-server
+     to: protocol-mapper
++  - id: server-composes-credential-authenticator
++    kind: composition
++    from: keycloak-server
++    to: credential-authenticator
++  - id: server-composes-credential-manager
++    kind: composition
++    from: keycloak-server
++    to: credential-manager
+ 
+   # --- Serving: protocol and admin surfaces serve their clients ---
+   - id: oidc-endpoint-serves-clients
+@@ -500,6 +528,56 @@ relationships:
+     content: Imported and synced federated users
+     description: When import synchronization is enabled, federated users are written back into the local store.
+ 
++  # --- Federated credential validation (LDAP bind) ---
++  - id: auth-engine-invokes-authenticator
++    kind: flow
++    from: authentication-flow-engine
++    to: credential-authenticator
++    content: Submitted username and password
++    description: >-
++      The flow invokes the configured browser authenticator
++      (AbstractUsernameFormAuthenticator.validateUserAndPassword) with the
++      submitted login form data.
++  - id: authenticator-dispatches-credential
++    kind: flow
++    from: credential-authenticator
++    to: credential-manager
++    content: Password credential input
++    description: >-
++      AbstractUsernameFormAuthenticator.validatePassword calls
++      user.credentialManager().isValid(UserCredentialModel.password(...)),
++      dispatching the submitted password to the credential manager.
++  - id: credential-manager-resolves-federation-provider
++    kind: flow
++    from: credential-manager
++    to: user-federation
++    content: Federation-linked storage provider resolution
++    description: >-
++      For a federated user (UserModel.isFederated(), backed by the JPA
++      federation link) UserCredentialManager.isValid resolves the configured
++      storage-provider component and obtains its CredentialInputValidator
++      instance — the LDAP storage provider.
++  - id: federation-binds-ldap
++    kind: flow
++    from: user-federation
++    to: ldap-directory
++    content: LDAP simple bind (credential check)
++    description: >-
++      LDAPStorageProvider.isValid/validPassword calls
++      LDAPIdentityStore.validatePassword, which performs the LDAP simple bind
++      via LDAPOperationManager.authenticate (InitialLdapContext) to check the
++      submitted password against the directory.
++  - id: federation-resolves-local-user
++    kind: flow
++    from: user-federation
++    to: user
++    content: Federated identity resolved to local user record
++    description: >-
++      On a successful bind, LDAPStorageProvider.getUserById resolves the
++      federated identity back to its local UserModel via the StorageId
++      ("f:"+providerId+":"+externalId); for imported users this local record
++      persists the link through UserEntity.FEDERATION_LINK in the JPA store.
++
+   # --- Authorization services and policy enforcement ---
+   - id: enforcer-protects-client
+     kind: serving
+diff --git a/.yarramate/evidence/repository.yaml b/.yarramate/evidence/repository.yaml
+index 69df036..29fd5a9 100644
+--- a/.yarramate/evidence/repository.yaml
++++ b/.yarramate/evidence/repository.yaml
+@@ -146,6 +146,24 @@ observations:
+     evidence:
+       uri: repo:model/jpa/src/main/java/org/keycloak/authorization/jpa/entities/ResourceEntity.java
+       message: Resource, Scope, and Policy entities persisted by the authorization store.
++  - subject: keycloak#credential-authenticator
++    result: confirmed
++    evidence:
++      uri: repo:services/src/main/java/org/keycloak/authentication/authenticators/browser/UsernamePasswordForm.java
++      message: >-
++        Browser authenticator receiving the submitted username/password; the
++        credential handling itself is in
++        AbstractUsernameFormAuthenticator.validateUserAndPassword (line 140)
++        and validatePassword (line 211).
++  - subject: keycloak#credential-manager
++    result: confirmed
++    evidence:
++      uri: repo:model/storage/src/main/java/org/keycloak/credential/UserCredentialManager.java
++      message: >-
++        isValid(List<CredentialInput>) (lines 71-92) dispatches to local
++        credential providers and, for federated users, the federation-linked
++        storage provider's CredentialInputValidator; exposed to callers via
++        UserModel.credentialManager() (server-spi UserModel.java line 248).
+ 
+   # --- Key claims ---
+   - claim: keycloak#db-serves-store
+@@ -240,6 +258,59 @@ observations:
+     evidence:
+       uri: repo:federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProviderFactory.java
+       message: Implements ImportSynchronization with IMPORT_ENABLED for writing federated users back.
++  - claim: keycloak#server-composes-credential-authenticator
++    result: confirmed
++    evidence:
++      uri: repo:services/src/main/java/org/keycloak/authentication/authenticators/browser/UsernamePasswordFormFactory.java
++      message: Authenticator SPI factory registers the authenticator with the server.
++  - claim: keycloak#server-composes-credential-manager
++    result: confirmed
++    evidence:
++      uri: repo:server-spi/src/main/java/org/keycloak/models/UserModel.java
++      message: "UserModel.credentialManager() (line 248) returns the SubjectCredentialManager implemented by UserCredentialManager."
++  - claim: keycloak#auth-engine-invokes-authenticator
++    result: confirmed
++    evidence:
++      uri: repo:services/src/main/java/org/keycloak/authentication/authenticators/browser/AbstractUsernameFormAuthenticator.java
++      message: >-
++        validateUserAndPassword (line 140) calls validatePassword(context,
++        user, inputData, ...) (line 211) with the submitted login form data.
++  - claim: keycloak#authenticator-dispatches-credential
++    result: confirmed
++    evidence:
++      uri: repo:services/src/main/java/org/keycloak/authentication/authenticators/browser/AbstractUsernameFormAuthenticator.java
++      message: "Line 219: user.credentialManager().isValid(UserCredentialModel.password(password))."
++  - claim: keycloak#credential-manager-resolves-federation-provider
++    result: confirmed
++    evidence:
++      uri: repo:model/storage/src/main/java/org/keycloak/credential/UserCredentialManager.java
++      message: >-
++        isValid (lines 71-92): checks user.isFederated() (server-spi
++        UserModel.java lines 241-242), resolves the UserStorageProviderModel
++        via getStorageProviderModel(realm, user.getFederationLink()) (line
++        79), then getStorageProviderInstance(model,
++        CredentialInputValidator.class) (line 82).
++  - claim: keycloak#federation-binds-ldap
++    result: confirmed
++    evidence:
++      uri: repo:federation/ldap/src/main/java/org/keycloak/storage/ldap/idm/store/ldap/LDAPOperationManager.java
++      message: >-
++        authenticate(LdapName dn, String password) (line 486) performs the
++        LDAP simple bind via a new InitialLdapContext; called from
++        LDAPIdentityStore.validatePassword (line 350), which
++        LDAPStorageProvider.validPassword (lines 813-831) and isValid (line
++        942) invoke.
++  - claim: keycloak#federation-resolves-local-user
++    result: confirmed
++    evidence:
++      uri: repo:server-spi/src/main/java/org/keycloak/storage/StorageId.java
++      message: >-
++        getId() (line 58) encodes federated user ids as
++        "f:"+providerId+":"+externalId; LDAPStorageProvider.getUserById (line
++        377) parses this to resolve the bound LDAP identity to its local
++        UserModel. Imported users persist the link via
++        UserEntity.FEDERATION_LINK (model/jpa/.../entities/UserEntity.java,
++        lines 121, 263-268).
+   - claim: keycloak#enforcer-checks-authz
+     result: confirmed
+     evidence:
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index d655efb..599d255 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -18,6 +18,9 @@ mappings:
+   - native: keycloak#administrator
+     external: administrator
+     type: concept
++  - native: keycloak#auth-engine-invokes-authenticator
++    external: authEngineInvokesAuthenticator
++    type: relationship
+   - native: keycloak#auth-engine-looks-up-user
+     external: authEngineLooksUpUser
+     type: relationship
+@@ -30,6 +33,9 @@ mappings:
+   - native: keycloak#authentication-flow-engine
+     external: authenticationFlowEngine
+     type: concept
++  - native: keycloak#authenticator-dispatches-credential
++    external: authenticatorDispatchesCredential
++    type: relationship
+   - native: keycloak#authorization-resource
+     external: authorizationResource
+     type: concept
+@@ -63,6 +69,15 @@ mappings:
+   - native: keycloak#credential
+     external: credential
+     type: concept
++  - native: keycloak#credential-authenticator
++    external: credentialAuthenticator
++    type: concept
++  - native: keycloak#credential-manager
++    external: credentialManager
++    type: concept
++  - native: keycloak#credential-manager-resolves-federation-provider
++    external: credentialManagerResolvesFederationProvider
++    type: relationship
+   - native: keycloak#db-serves-store
+     external: dbServesStore
+     type: relationship
+@@ -78,9 +93,15 @@ mappings:
+   - native: keycloak#external-idp
+     external: externalIdp
+     type: concept
++  - native: keycloak#federation-binds-ldap
++    external: federationBindsLdap
++    type: relationship
+   - native: keycloak#federation-looks-up-ldap
+     external: federationLooksUpLdap
+     type: relationship
++  - native: keycloak#federation-resolves-local-user
++    external: federationResolvesLocalUser
++    type: relationship
+   - native: keycloak#federation-syncs-store
+     external: federationSyncsStore
+     type: relationship
+@@ -159,6 +180,12 @@ mappings:
+   - native: keycloak#server-composes-cache
+     external: serverComposesCache
+     type: relationship
++  - native: keycloak#server-composes-credential-authenticator
++    external: serverComposesCredentialAuthenticator
++    type: relationship
++  - native: keycloak#server-composes-credential-manager
++    external: serverComposesCredentialManager
++    type: relationship
+   - native: keycloak#server-composes-identity-broker
+     external: serverComposesIdentityBroker
+     type: relationship
+diff --git a/.yarramate/likec4-project.yaml b/.yarramate/likec4-project.yaml
+index bb4c2f6..1fbfa94 100644
+--- a/.yarramate/likec4-project.yaml
++++ b/.yarramate/likec4-project.yaml
+@@ -30,3 +30,12 @@ views:
+         - relationship: keycloak#broker-returns-to-oidc
+         - relationship: keycloak#oidc-issues-token
+         - relationship: keycloak#token-issued-to-client
++  - id: ldap-credential-bind-flow
++    projection: projections/ldap-credential-bind-flow.yaml
++    dynamic:
++      steps:
++        - relationship: keycloak#auth-engine-invokes-authenticator
++        - relationship: keycloak#authenticator-dispatches-credential
++        - relationship: keycloak#credential-manager-resolves-federation-provider
++        - relationship: keycloak#federation-binds-ldap
++        - relationship: keycloak#federation-resolves-local-user
+diff --git a/.yarramate/projections/ldap-credential-bind-flow.yaml b/.yarramate/projections/ldap-credential-bind-flow.yaml
+new file mode 100644
+index 0000000..6c80f71
+--- /dev/null
++++ b/.yarramate/projections/ldap-credential-bind-flow.yaml
+@@ -0,0 +1,21 @@
++format: yarramate/projection/v1
++id: ldap-credential-bind-flow
++version: "1.0"
++query:
++  subjects:
++    - keycloak#authentication-flow-engine
++    - keycloak#credential-authenticator
++    - keycloak#credential-manager
++    - keycloak#user-federation
++    - keycloak#ldap-directory
++    - keycloak#user
++  relationships: between
++presentation:
++  title: Federated credential validation (LDAP bind)
++  description: >-
++    Ordered flow: the browser authenticator receives the submitted username
++    and password, dispatches it to the credential manager, which resolves the
++    federation-linked LDAP storage provider; the provider's
++    CredentialInputValidator performs the LDAP simple bind against the
++    directory, and on success the federated identity is resolved back to its
++    local JPA-backed user record.

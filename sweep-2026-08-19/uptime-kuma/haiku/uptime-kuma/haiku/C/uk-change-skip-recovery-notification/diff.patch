@@ -1,0 +1,111 @@
+diff --git a/db/knex_migrations/2026-08-19-0000-skip-recovery-notification.js b/db/knex_migrations/2026-08-19-0000-skip-recovery-notification.js
+new file mode 100644
+index 0000000..343b561
+--- /dev/null
++++ b/db/knex_migrations/2026-08-19-0000-skip-recovery-notification.js
+@@ -0,0 +1,11 @@
++exports.up = function (knex) {
++    return knex.schema.alterTable("monitor", function (table) {
++        table.boolean("skip_recovery_notification").notNullable().defaultTo(false);
++    });
++};
++
++exports.down = function (knex) {
++    return knex.schema.alterTable("monitor", function (table) {
++        table.dropColumn("skip_recovery_notification");
++    });
++};
+diff --git a/server/model/monitor.js b/server/model/monitor.js
+index e603d8a..465af75 100644
+--- a/server/model/monitor.js
++++ b/server/model/monitor.js
+@@ -150,6 +150,7 @@ class Monitor extends BeanModel {
+             retryInterval: this.retryInterval,
+             retryOnlyOnStatusCodeFailure: Boolean(this.retry_only_on_status_code_failure),
+             resendInterval: this.resendInterval,
++            skipRecoveryNotification: Boolean(this.skip_recovery_notification),
+             keyword: this.keyword,
+             invertKeyword: this.isInvertKeyword(),
+             expiryNotification: this.isEnabledExpiryNotification(),
+@@ -1450,6 +1451,11 @@ class Monitor extends BeanModel {
+      * @returns {Promise<void>}
+      */
+     static async sendNotification(isFirstBeat, monitor, bean) {
++        if (bean.status === UP && monitor.skip_recovery_notification) {
++            log.debug("monitor", `[${monitor.name}] Recovery notification skipped`);
++            return;
++        }
++
+         if (!isFirstBeat || bean.status === DOWN) {
+             const notificationList = await Monitor.getNotificationList(monitor);
+ 
+diff --git a/server/server.js b/server/server.js
+index 288d722..3c9302f 100644
+--- a/server/server.js
++++ b/server/server.js
+@@ -782,6 +782,9 @@ let needSetup = false;
+                 if (monitor.retryOnlyOnStatusCodeFailure !== undefined) {
+                     bean.retry_only_on_status_code_failure = monitor.retryOnlyOnStatusCodeFailure;
+                 }
++                if (monitor.skipRecoveryNotification !== undefined) {
++                    bean.skip_recovery_notification = Boolean(monitor.skipRecoveryNotification);
++                }
+                 bean.user_id = socket.userID;
+ 
+                 bean.validate();
+@@ -961,6 +964,8 @@ let needSetup = false;
+                 bean.ping_count = monitor.ping_count;
+                 bean.ping_per_request_timeout = monitor.ping_per_request_timeout;
+ 
++                bean.skip_recovery_notification = Boolean(monitor.skipRecoveryNotification);
++
+                 bean.validate();
+ 
+                 await R.store(bean);
+diff --git a/src/lang/en.json b/src/lang/en.json
+index 722a536..9246aa5 100644
+--- a/src/lang/en.json
++++ b/src/lang/en.json
+@@ -97,6 +97,8 @@
+     "retryCheckEverySecond": "Retry every {0} seconds",
+     "resendEveryXTimes": "Resend every {0} times",
+     "resendDisabled": "Resend disabled",
++    "Skip Recovery Notifications": "Skip Recovery Notifications",
++    "skipRecoveryNotificationsHelp": "When enabled, recovery notifications (DOWN to UP transitions) are suppressed for this monitor. DOWN alerts and resend notifications will still be sent.",
+     "retriesDescription": "Maximum retries before the service is marked as down and a notification is sent",
+     "Only retry if status code check fails": "Only retry if status code check fails",
+     "retryOnlyOnStatusCodeFailureDescription": "If enabled, retries will only occur when the HTTP status code check fails (e.g., server is down). If the status code check passes but the JSON query fails, the monitor will be marked as down immediately without retries.",
+diff --git a/src/pages/EditMonitor.vue b/src/pages/EditMonitor.vue
+index 8afd09b..9dbc45c 100644
+--- a/src/pages/EditMonitor.vue
++++ b/src/pages/EditMonitor.vue
+@@ -1679,6 +1679,21 @@
+                                 />
+                             </div>
+ 
++                            <div class="my-3 form-check">
++                                <input
++                                    id="skip-recovery-notification"
++                                    v-model="monitor.skipRecoveryNotification"
++                                    class="form-check-input"
++                                    type="checkbox"
++                                />
++                                <label class="form-check-label" for="skip-recovery-notification">
++                                    {{ $t("Skip Recovery Notifications") }}
++                                </label>
++                                <div class="form-text">
++                                    {{ $t("skipRecoveryNotificationsHelp") }}
++                                </div>
++                            </div>
++
+                             <h2 v-if="monitor.type !== 'push'" class="mt-5 mb-2">{{ $t("Advanced") }}</h2>
+ 
+                             <div
+@@ -3276,6 +3291,7 @@ const monitorDefaults = {
+     resendInterval: 0,
+     maxretries: 0,
+     retryOnlyOnStatusCodeFailure: false,
++    skipRecoveryNotification: false,
+     notificationIDList: {},
+     ignoreTls: false,
+     upsideDown: false,

@@ -1,0 +1,136 @@
+diff --git a/server/notification-providers/simple-post.js b/server/notification-providers/simple-post.js
+new file mode 100644
+index 0000000..04f6197
+--- /dev/null
++++ b/server/notification-providers/simple-post.js
+@@ -0,0 +1,49 @@
++const NotificationProvider = require("./notification-provider");
++const { DOWN, UP } = require("../../src/util");
++const axios = require("axios");
++
++class SimplePost extends NotificationProvider {
++    name = "SimplePost";
++
++    /**
++     * @inheritdoc
++     */
++    async send(notification, msg, monitorJSON = null, heartbeatJSON = null) {
++        const okMsg = "Sent Successfully.";
++
++        try {
++            let config = this.getAxiosConfigWithProxy({
++                headers: {
++                    "Content-Type": "application/json",
++                },
++            });
++
++            if (notification.simplePostToken) {
++                config.headers.Authorization = `Bearer ${notification.simplePostToken}`;
++            }
++
++            let status = "unknown";
++            if (heartbeatJSON && heartbeatJSON.status === DOWN) {
++                status = "down";
++            } else if (heartbeatJSON && heartbeatJSON.status === UP) {
++                status = "up";
++            }
++
++            await axios.post(
++                notification.simplePostUrl,
++                {
++                    title: "Uptime Kuma",
++                    msg: msg,
++                    status: status,
++                },
++                config
++            );
++
++            return okMsg;
++        } catch (error) {
++            this.throwGeneralAxiosError(error);
++        }
++    }
++}
++
++module.exports = SimplePost;
+diff --git a/server/notification.js b/server/notification.js
+index 13e333e..11cd55c 100644
+--- a/server/notification.js
++++ b/server/notification.js
+@@ -99,6 +99,7 @@ const HaloPSA = require("./notification-providers/HaloPSA");
+ const Max = require("./notification-providers/max");
+ const VK = require("./notification-providers/vk");
+ const VKTeams = require("./notification-providers/vkteams");
++const SimplePost = require("./notification-providers/simple-post");
+ 
+ class Notification {
+     providerList = {};
+@@ -170,6 +171,7 @@ class Notification {
+             new RocketChat(),
+             new ServerChan(),
+             new SerwerSMS(),
++            new SimplePost(),
+             new Signal(),
+             new SIGNL4(),
+             new SMSManager(),
+diff --git a/src/components/notifications/SimplePost.vue b/src/components/notifications/SimplePost.vue
+new file mode 100644
+index 0000000..6c6aa45
+--- /dev/null
++++ b/src/components/notifications/SimplePost.vue
+@@ -0,0 +1,35 @@
++<template>
++    <div class="mb-3">
++        <label for="simple-post-url" class="form-label">{{ $t("Post URL") }}</label>
++        <input
++            id="simple-post-url"
++            v-model="$parent.notification.simplePostUrl"
++            type="url"
++            pattern="https?://.+"
++            class="form-control"
++            required
++        />
++    </div>
++
++    <div class="mb-3">
++        <label for="simple-post-token" class="form-label">{{ $t("Authorization") }}</label>
++        <input
++            id="simple-post-token"
++            v-model="$parent.notification.simplePostToken"
++            type="password"
++            class="form-control"
++            :placeholder="$t('Optional')"
++        />
++        <div class="form-text">
++            {{ $t("simplPostTokenDesc") }}
++        </div>
++    </div>
++</template>
++
++<script>
++export default {
++    data() {
++        return {};
++    },
++};
++</script>
+diff --git a/src/components/notifications/index.js b/src/components/notifications/index.js
+index 5de8b84..cecf39f 100644
+--- a/src/components/notifications/index.js
++++ b/src/components/notifications/index.js
+@@ -96,6 +96,7 @@ import Resend from "./Resend.vue";
+ import Max from "./Max.vue";
+ import VK from "./VK.vue";
+ import VKTeams from "./VKTeams.vue";
++import SimplePost from "./SimplePost.vue";
+ 
+ /**
+  * Manage all notification form.
+@@ -159,6 +160,7 @@ const NotificationFormList = {
+     "rocket.chat": RocketChat,
+     serwersms: SerwerSMS,
+     signal: Signal,
++    simplepost: SimplePost,
+     SIGNL4: SIGNL4,
+     SMSManager: SMSManager,
+     SMSPartner: SMSPartner,

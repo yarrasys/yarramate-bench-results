@@ -1,0 +1,67 @@
+diff --git a/.yarramate/architecture/main.yaml b/.yarramate/architecture/main.yaml
+index a4efbb8..b4c67d3 100644
+--- a/.yarramate/architecture/main.yaml
++++ b/.yarramate/architecture/main.yaml
+@@ -78,6 +78,20 @@ concepts:
+       lib/validation.js: stores shared JSON schemas, builds validator and
+       serializer compilers (Ajv and fast-json-stringify by default, replaceable
+       via compilersFactory), and validates params/body/querystring/headers.
++      In the target state, this will be split to retain only request validation
++      and schema storage; response serialization will move to a dedicated
++      serialization-engine component.
++  - id: serialization-engine
++    kind: applicationComponent
++    name: Serialization engine
++    status: planned
++    description: >-
++      Planned in the target state: a dedicated component to manage response
++      serialization, decoupled from request validation. Will own serializer
++      compiler selection and compilation (fast-json-stringify by default,
++      replaceable via compilersFactory), as well as resolution of compiled
++      serializers through the route context for response serialization in the
++      reply lifecycle.
+   - id: request-reply
+     kind: applicationComponent
+     name: Request/Reply layer
+@@ -269,6 +283,11 @@ relationships:
+     kind: composition
+     from: framework
+     to: schema-engine
++  - id: framework-has-serialization-engine
++    kind: composition
++    from: framework
++    to: serialization-engine
++    status: planned
+   - id: framework-has-request-reply
+     kind: composition
+     from: framework
+@@ -328,7 +347,13 @@ relationships:
+     kind: serving
+     from: dep-fjs
+     to: schema-engine
+-    description: Default serializer compiler, lazily loaded (lib/schema-controller.js:26).
++    description: Default serializer compiler, lazily loaded (lib/schema-controller.js:26). In the target state, this serving relationship will move to serialization-engine.
++  - id: fjs-serves-serialization
++    kind: serving
++    from: dep-fjs
++    to: serialization-engine
++    status: planned
++    description: Default serializer compiler in the target state, lazily loaded by the dedicated serialization-engine component.
+   - id: lmr-serves-factory
+     kind: serving
+     from: dep-light-my-request
+@@ -343,7 +368,13 @@ relationships:
+     kind: serving
+     from: schema-engine
+     to: request-reply
+-    description: Provides compiled response serializers resolved through the route context (lib/reply.js:372-378).
++    description: Provides compiled response serializers resolved through the route context (lib/reply.js:372-378). In the target state, response serialization serving will move to serialization-engine.
++  - id: serialization-serves-reply
++    kind: serving
++    from: serialization-engine
++    to: request-reply
++    status: planned
++    description: In the target state, provides compiled response serializers resolved through the route context for the reply lifecycle.
+   - id: errors-serve-reply
+     kind: serving
+     from: error-handling

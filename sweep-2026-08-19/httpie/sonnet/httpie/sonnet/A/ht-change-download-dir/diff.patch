@@ -1,0 +1,235 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 0497ac3..272fc7d 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -3,6 +3,10 @@
+ This document records all notable changes to [HTTPie](https://httpie.io).
+ This project adheres to [Semantic Versioning](https://semver.org/).
+ 
++## [Unreleased](https://github.com/httpie/cli/compare/3.2.4...master)
++
++- Added `--download-dir` to save automatically-named `--download` output into a given directory.
++
+ ## [3.2.4](https://github.com/httpie/cli/compare/3.2.3...3.2.4) (2024-11-01)
+ 
+ - Fix default certs loading and unpin `requests`. ([#1596](https://github.com/httpie/cli/issues/1596))
+diff --git a/docs/README.md b/docs/README.md
+index 51dff51..966e0d7 100644
+--- a/docs/README.md
++++ b/docs/README.md
+@@ -2026,6 +2026,14 @@ the output filename (with decreasing priority):
+ 
+ To prevent data loss by overwriting, HTTPie adds a unique numerical suffix to the filename when necessary (unless specified with `--output, -o`).
+ 
++### Download directory
++
++By default, automatically named downloads (i.e. cases 2 and 3 above) are saved in the current directory. Use `--download-dir DIR` to save them into `DIR` instead. `DIR` must already exist. `--download-dir` only applies together with `--download` and when the filename is chosen automatically — combining it with `--output, -o` is an error:
++
++```bash
++$ http --download --download-dir ~/Downloads https://github.com/httpie/cli/archive/master.tar.gz
++```
++
+ ### Piping while downloading
+ 
+ You can also redirect the response body to another program while the response headers and progress are still shown in the terminal:
+diff --git a/httpie/cli/argparser.py b/httpie/cli/argparser.py
+index 9bf09b3..e78fd3a 100644
+--- a/httpie/cli/argparser.py
++++ b/httpie/cli/argparser.py
+@@ -547,9 +547,20 @@ class HTTPieArgumentParser(BaseHTTPieArgumentParser):
+         if not self.args.download:
+             if self.args.download_resume:
+                 self.error('--continue only works with --download')
++            if self.args.download_dir:
++                self.error('--download-dir only works with --download')
+         if self.args.download_resume and not (
+                 self.args.download and self.args.output_file):
+             self.error('--continue requires --output to be specified')
++        if self.args.download_dir:
++            if self.args.output_file:
++                self.error(
++                    '--download-dir cannot be used together with --output'
++                )
++            if not os.path.isdir(self.args.download_dir):
++                self.error(
++                    f'download directory {self.args.download_dir!r} does not exist'
++                )
+ 
+     def _process_format_options(self):
+         format_options = self.args.format_options or []
+diff --git a/httpie/cli/definition.py b/httpie/cli/definition.py
+index 843b29c..008d148 100644
+--- a/httpie/cli/definition.py
++++ b/httpie/cli/definition.py
+@@ -561,6 +561,20 @@ output_options.add_argument(
+ 
+     """,
+ )
++output_options.add_argument(
++    '--download-dir',
++    dest='download_dir',
++    default=None,
++    metavar='DIR',
++    short_help='Download to DIR instead of the current directory (needs --download).',
++    help="""
++    Save automatically-named downloads into DIR instead of the current
++    directory. DIR must already exist. Only takes effect together with
++    --download, and only when the filename is chosen automatically (i.e.
++    not combined with an explicit --output FILE).
++
++    """,
++)
+ output_options.add_argument(
+     '--quiet',
+     '-q',
+diff --git a/httpie/core.py b/httpie/core.py
+index d0c26dc..1fece0d 100644
+--- a/httpie/core.py
++++ b/httpie/core.py
+@@ -202,7 +202,12 @@ def program(args: argparse.Namespace, env: Environment) -> ExitStatus:
+     try:
+         if args.download:
+             args.follow = True  # --download implies --follow.
+-            downloader = Downloader(env, output_file=args.output_file, resume=args.download_resume)
++            downloader = Downloader(
++                env,
++                output_file=args.output_file,
++                download_dir=args.download_dir,
++                resume=args.download_resume,
++            )
+             downloader.pre_request(args.headers)
+         messages = collect_messages(env, args=args,
+                                     request_body_read_callback=request_body_read_callback)
+diff --git a/httpie/downloads.py b/httpie/downloads.py
+index 9c4b895..d2b6325 100644
+--- a/httpie/downloads.py
++++ b/httpie/downloads.py
+@@ -148,13 +148,13 @@ def trim_filename_if_needed(filename: str, directory='.', extra=0) -> str:
+     return filename
+ 
+ 
+-def get_unique_filename(filename: str, exists=os.path.exists) -> str:
++def get_unique_filename(filename: str, exists=os.path.exists, directory='.') -> str:
+     attempt = 0
+     while True:
+         suffix = f'-{attempt}' if attempt > 0 else ''
+-        try_filename = trim_filename_if_needed(filename, extra=len(suffix))
++        try_filename = trim_filename_if_needed(filename, directory=directory, extra=len(suffix))
+         try_filename += suffix
+-        if not exists(try_filename):
++        if not exists(os.path.join(directory, try_filename)):
+             return try_filename
+         attempt += 1
+ 
+@@ -165,6 +165,7 @@ class Downloader:
+         self,
+         env: Environment,
+         output_file: IO = None,
++        download_dir: Optional[str] = None,
+         resume: bool = False
+     ):
+         """
+@@ -174,12 +175,17 @@ class Downloader:
+         :param output_file: The file to store response body in. If not
+                             provided, it will be guessed from the response.
+ 
++        :param download_dir: The directory to store an automatically named
++                             output file in. Ignored if `output_file` is
++                             provided.
++
+         :param progress_file: Where to report download progress.
+ 
+         """
+         self.finished = False
+         self.status = DownloadStatus(env=env)
+         self._output_file = output_file
++        self._download_dir = download_dir
+         self._resume = resume
+         self._resumed_from = 0
+ 
+@@ -285,8 +291,8 @@ class Downloader:
+         """
+         self.status.chunk_downloaded(len(chunk))
+ 
+-    @staticmethod
+     def _get_output_file_from_response(
++        self,
+         initial_url: str,
+         final_response: requests.Response,
+     ) -> IO:
+@@ -300,8 +306,9 @@ class Downloader:
+                 url=initial_url,
+                 content_type=final_response.headers.get('Content-Type'),
+             )
+-        unique_filename = get_unique_filename(filename)
+-        return open(unique_filename, buffering=0, mode='a+b')
++        directory = self._download_dir or '.'
++        unique_filename = get_unique_filename(filename, directory=directory)
++        return open(os.path.join(directory, unique_filename), buffering=0, mode='a+b')
+ 
+ 
+ class DownloadStatus:
+diff --git a/tests/test_downloads.py b/tests/test_downloads.py
+index b646a0e..5f298d7 100644
+--- a/tests/test_downloads.py
++++ b/tests/test_downloads.py
+@@ -12,6 +12,7 @@ from httpie.downloads import (
+     parse_content_range, filename_from_content_disposition, filename_from_url,
+     get_unique_filename, ContentRangeError, Downloader, PARTIAL_CONTENT
+ )
++from httpie.status import ExitStatus
+ from .utils import http, MockEnvironment
+ 
+ 
+@@ -259,3 +260,51 @@ class TestDownloads:
+                 assert os.listdir('.') == [expected_filename]
+             finally:
+                 os.chdir(orig_cwd)
++
++    def test_download_dir(self, httpbin):
++        with tempfile.TemporaryDirectory() as tmp_dirname:
++            download_dir = os.path.join(tmp_dirname, 'downloads')
++            os.mkdir(download_dir)
++            orig_cwd = os.getcwd()
++            os.chdir(tmp_dirname)
++            try:
++                env = MockEnvironment(stdin_isatty=True, stdout_isatty=True)
++                http('--download', '--download-dir', download_dir,
++                     httpbin + '/robots.txt', env=env)
++                assert os.listdir(download_dir) == ['robots.txt']
++                # The current directory must remain untouched.
++                assert os.listdir('.') == ['downloads']
++
++                # Unique-suffix collision avoidance is checked against `download_dir`.
++                env = MockEnvironment(stdin_isatty=True, stdout_isatty=True)
++                http('--download', '--download-dir', download_dir,
++                     httpbin + '/robots.txt', env=env)
++                assert sorted(os.listdir(download_dir)) == [
++                    'robots.txt', 'robots.txt-1',
++                ]
++            finally:
++                os.chdir(orig_cwd)
++
++    def test_download_dir_without_download_is_an_error(self, httpbin):
++        env = MockEnvironment(stdin_isatty=True, stdout_isatty=True)
++        r = http('--download-dir', '.', httpbin + '/robots.txt',
++                  env=env, tolerate_error_exit_status=True)
++        assert r.exit_status == ExitStatus.ERROR
++        assert '--download-dir only works with --download' in r.stderr
++
++    def test_download_dir_with_explicit_output_is_an_error(self, httpbin, tmp_path):
++        env = MockEnvironment(stdin_isatty=True, stdout_isatty=True)
++        r = http('--download', '--download-dir', str(tmp_path),
++                  '--output', str(tmp_path / 'out.bin'), httpbin + '/robots.txt',
++                  env=env, tolerate_error_exit_status=True)
++        assert r.exit_status == ExitStatus.ERROR
++        assert 'cannot be used together with --output' in r.stderr
++
++    def test_download_dir_must_already_exist(self, httpbin, tmp_path):
++        missing_dir = str(tmp_path / 'does-not-exist')
++        env = MockEnvironment(stdin_isatty=True, stdout_isatty=True)
++        r = http('--download', '--download-dir', missing_dir,
++                  httpbin + '/robots.txt', env=env, tolerate_error_exit_status=True)
++        assert r.exit_status == ExitStatus.ERROR
++        assert 'does not exist' in r.stderr
++        assert not os.path.exists(missing_dir)
