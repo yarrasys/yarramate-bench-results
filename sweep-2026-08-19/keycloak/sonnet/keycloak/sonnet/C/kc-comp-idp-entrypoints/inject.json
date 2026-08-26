@@ -1,0 +1,1 @@
+{"mutated":["keycloak#auth-engine-looks-up-user","keycloak#auth-engine-returns-to-oidc","keycloak#auth-engine-uses-federation"],"contradicted":3}

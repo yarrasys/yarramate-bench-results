@@ -1,0 +1,109 @@
+# driver-haiku.log
+[1/28] fastify A ff-encapsulation-child-state
+[2/28] fastify A ff-body-parser-selection
+[3/28] fastify A ff-retire-avvio
+[4/28] fastify A ff-comp-schema-scope-compilation
+[5/28] fastify A ff-comp-error-handler-escalation
+[6/28] fastify A ff-comp-auto-head-route
+[7/28] fastify A ff-add-has-hook
+[8/28] fastify A ff-ctp-remove-unknown-error
+[9/28] fastify B ff-encapsulation-child-state
+[10/28] fastify B ff-body-parser-selection
+[11/28] fastify B ff-retire-avvio
+[12/28] fastify B ff-comp-schema-scope-compilation
+[13/28] fastify B ff-comp-error-handler-escalation
+[14/28] fastify B ff-comp-auto-head-route
+[15/28] fastify B ff-add-has-hook
+[16/28] fastify B ff-ctp-remove-unknown-error
+[17/28] fastify B ff-model-log-controller
+[18/28] fastify B ff-model-schema-split-target
+[19/28] fastify C ff-encapsulation-child-state
+[20/28] fastify C ff-body-parser-selection
+[21/28] fastify C ff-retire-avvio
+[22/28] fastify C ff-comp-schema-scope-compilation
+[23/28] fastify C ff-comp-error-handler-escalation
+[24/28] fastify C ff-comp-auto-head-route
+[25/28] fastify C ff-add-has-hook
+[26/28] fastify C ff-ctp-remove-unknown-error
+[27/28] fastify C ff-model-log-controller
+[28/28] fastify C ff-model-schema-split-target
+done: 28 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/runs.jsonl
+[1/28] fastify A ff-encapsulation-child-state — already recorded, skipped
+[2/28] fastify A ff-body-parser-selection — already recorded, skipped
+[3/28] fastify A ff-retire-avvio — already recorded, skipped
+[4/28] fastify A ff-comp-schema-scope-compilation — already recorded, skipped
+[5/28] fastify A ff-comp-error-handler-escalation — already recorded, skipped
+[6/28] fastify A ff-comp-auto-head-route — already recorded, skipped
+[7/28] fastify A ff-add-has-hook — already recorded, skipped
+[8/28] fastify A ff-ctp-remove-unknown-error — already recorded, skipped
+[9/28] fastify B ff-encapsulation-child-state — already recorded, skipped
+[10/28] fastify B ff-body-parser-selection — already recorded, skipped
+[11/28] fastify B ff-retire-avvio — already recorded, skipped
+[12/28] fastify B ff-comp-schema-scope-compilation — already recorded, skipped
+[13/28] fastify B ff-comp-error-handler-escalation — already recorded, skipped
+[14/28] fastify B ff-comp-auto-head-route — already recorded, skipped
+[15/28] fastify B ff-add-has-hook — already recorded, skipped
+[16/28] fastify B ff-ctp-remove-unknown-error — already recorded, skipped
+[17/28] fastify B ff-model-log-controller — already recorded, skipped
+[18/28] fastify B ff-model-schema-split-target — already recorded, skipped
+[19/28] fastify C ff-encapsulation-child-state — already recorded, skipped
+[20/28] fastify C ff-body-parser-selection — already recorded, skipped
+[21/28] fastify C ff-retire-avvio — already recorded, skipped
+[22/28] fastify C ff-comp-schema-scope-compilation — already recorded, skipped
+[23/28] fastify C ff-comp-error-handler-escalation — already recorded, skipped
+[24/28] fastify C ff-comp-auto-head-route — already recorded, skipped
+[25/28] fastify C ff-add-has-hook — already recorded, skipped
+[26/28] fastify C ff-ctp-remove-unknown-error — already recorded, skipped
+[27/28] fastify C ff-model-log-controller — already recorded, skipped
+[28/28] fastify C ff-model-schema-split-target — already recorded, skipped
+done: 28 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/runs.jsonl
+
+
+# driver-sonnet.log
+[1/28] fastify A ff-encapsulation-child-state
+[2/28] fastify A ff-body-parser-selection
+[3/28] fastify A ff-retire-avvio
+[4/28] fastify A ff-comp-schema-scope-compilation
+[5/28] fastify A ff-comp-error-handler-escalation
+[6/28] fastify A ff-comp-auto-head-route
+[7/28] fastify A ff-add-has-hook
+[8/28] fastify A ff-ctp-remove-unknown-error
+[9/28] fastify B ff-encapsulation-child-state
+[10/28] fastify B ff-body-parser-selection
+[11/28] fastify B ff-retire-avvio
+[12/28] fastify B ff-comp-schema-scope-compilation
+[13/28] fastify B ff-comp-error-handler-escalation
+[14/28] fastify B ff-comp-auto-head-route
+[15/28] fastify B ff-add-has-hook
+[16/28] fastify B ff-ctp-remove-unknown-error
+[17/28] fastify B ff-model-log-controller
+[18/28] fastify B ff-model-schema-split-target
+[1/28] fastify A ff-encapsulation-child-state — already recorded, skipped
+[2/28] fastify A ff-body-parser-selection — already recorded, skipped
+[3/28] fastify A ff-retire-avvio — already recorded, skipped
+[4/28] fastify A ff-comp-schema-scope-compilation — already recorded, skipped
+[5/28] fastify A ff-comp-error-handler-escalation — already recorded, skipped
+[6/28] fastify A ff-comp-auto-head-route — already recorded, skipped
+[7/28] fastify A ff-add-has-hook — already recorded, skipped
+[8/28] fastify A ff-ctp-remove-unknown-error — already recorded, skipped
+[9/28] fastify B ff-encapsulation-child-state — already recorded, skipped
+[10/28] fastify B ff-body-parser-selection — already recorded, skipped
+[11/28] fastify B ff-retire-avvio — already recorded, skipped
+[12/28] fastify B ff-comp-schema-scope-compilation — already recorded, skipped
+[13/28] fastify B ff-comp-error-handler-escalation — already recorded, skipped
+[14/28] fastify B ff-comp-auto-head-route — already recorded, skipped
+[15/28] fastify B ff-add-has-hook — already recorded, skipped
+[16/28] fastify B ff-ctp-remove-unknown-error — already recorded, skipped
+[17/28] fastify B ff-model-log-controller — already recorded, skipped
+[18/28] fastify B ff-model-schema-split-target
+[19/28] fastify C ff-encapsulation-child-state
+[20/28] fastify C ff-body-parser-selection
+[21/28] fastify C ff-retire-avvio
+[22/28] fastify C ff-comp-schema-scope-compilation
+[23/28] fastify C ff-comp-error-handler-escalation
+[24/28] fastify C ff-comp-auto-head-route
+[25/28] fastify C ff-add-has-hook
+[26/28] fastify C ff-ctp-remove-unknown-error
+[27/28] fastify C ff-model-log-controller
+[28/28] fastify C ff-model-schema-split-target
+done: 28 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/runs.jsonl

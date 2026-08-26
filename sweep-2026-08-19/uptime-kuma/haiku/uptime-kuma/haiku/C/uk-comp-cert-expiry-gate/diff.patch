@@ -1,0 +1,320 @@
+diff --git a/TLS_CERTIFICATE_EXPIRY_WARNING_TRACE.md b/TLS_CERTIFICATE_EXPIRY_WARNING_TRACE.md
+new file mode 100644
+index 0000000..5f14993
+--- /dev/null
++++ b/TLS_CERTIFICATE_EXPIRY_WARNING_TRACE.md
+@@ -0,0 +1,314 @@
++# TLS Certificate Expiry Warning Path — Complete Trace
++
++This document traces all paths through which the TLS certificate expiry warning system can produce and deliver warnings, including all conditions and gates that must be met.
++
++## (a) Check Paths That Produce Certificate Information
++
++### Path 1: HTTP/Keyword/JSON-Query Monitors
++
++**File:** `server/model/monitor.js:473-675`
++
++Applies to monitors with `type === "http"` or `type === "keyword"` or `type === "json-query"`.
++
++**Entry point:** The main check flow in `Monitor.prototype.check()` (inherits from MonitorType)
++
++**Certificate information produced:**
++- Line 634: `checkCertificate(tlsSocket)` called on the HTTPS agent's keylog event
++- Line 665: Fallback call to `checkCertificate()` on the response socket if the keylog event didn't fire (e.g., proxy connections)
++
++**Requirements before calling checkCertificate:**
++1. Monitor must be HTTPS (`this.getUrl()?.protocol === "https:"`), checked at line 661
++2. Certificate info from either:
++   - Keylog event (line 632-642): requires HTTPS connection to succeed and emit keylog event
++   - Fallback path (line 661-673): requires HTTPS connection and a valid response socket
++
++**Additional enrichment:**
++- Line 636-639: Adds hostname validation result via `checkCertificateHostname()`
++
++### Path 2: TCP Monitors (Port/SMTP/IMAP/XMPP/etc.)
++
++**File:** `server/monitor-types/tcp.js:125-279`
++
++**Entry point:** `TCPMonitorType.prototype.checkTcp()` (lines 125-147) or `checkTlsAlert()` (lines 288-337)
++
++**Certificate information produced:**
++- Line 251: `checkCertificate(socket)` called after successful TLS handshake in `checkTlsCertificate()`
++- Line 363: `checkCertificate(socket)` called in `attemptTlsConnection()` if TLS connection succeeds
++
++**Requirements before calling checkCertificate:**
++1. Monitor must have SMTP/IMAP security enabled: `monitor.smtpSecurity` is `"secure"` or `"starttls"` (line 138)
++2. Expiry notification must be enabled: `monitor.isEnabledExpiryNotification()` returns true (line 138, 314, 361)
++3. TLS handshake must succeed (line 249-255, 356)
++4. For STARTTLS: must complete protocol-specific negotiation (SMTP EHLO, IMAP CAPABILITY, XMPP stream)
++
++### Path 3: GlobalPing Monitor
++
++**File:** `server/monitor-types/globalping.js:448-504`
++
++**Entry point:** `GlobalpingMonitorType.prototype.handleTLSInfo()` (not `handleTlsInfo`)
++
++**Certificate information produced:**
++- Constructed from GlobalPing API response object (lines 480-492)
++- Takes `tlsInfo` object from the probe result and transforms it into the standard `certResult` structure
++
++**Requirements before calling:**
++1. Monitor protocol must be HTTPS
++2. GlobalPing API must return TLS information in the probe result
++3. Expiry notification must be enabled: `monitor.expiryNotification` is truthy (line 501)
++4. TLS must not be ignored: `!monitor.ignoreTls` (line 501)
++
++---
++
++## (b) The Gate in the Shared Helper
++
++### Gate 1: In Monitor.handleTlsInfo() — HTTP/Keyword/TCP via Monitor model
++
++**File:** `server/model/monitor.js:2072-2080`
++
++```javascript
++async handleTlsInfo(tlsInfo) {
++    await this.updateTlsInfo(tlsInfo);
++    this.prometheus?.update(null, tlsInfo, null);
++
++    if (!this.getIgnoreTls() && this.isEnabledExpiryNotification()) {
++        log.debug("monitor", `[${this.name}] call checkCertExpiryNotifications`);
++        await checkCertExpiryNotifications(this, tlsInfo);
++    }
++}
++```
++
++**Gate conditions (must ALL be true):**
++1. `!this.getIgnoreTls()`: TLS certificate validation must not be ignored (line 317-319 returns boolean of `this.ignoreTls`)
++2. `this.isEnabledExpiryNotification()`: Expiry notification must be enabled (line 301-303 returns boolean of `this.expiryNotification`)
++
++**Called by:**
++- `TCPMonitorType.prototype.checkTlsCertificate()` at line 267
++- `TCPMonitorType.prototype.attemptTlsConnection()` implicitly passed to `monitor.handleTlsInfo()` at line 315
++- HTTP/Keyword/JSON-Query monitors at lines 641 and 672
++
++### Gate 2: In GlobalPing's handleTLSInfo() — Direct call, different name
++
++**File:** `server/monitor-types/globalping.js:501-503`
++
++```javascript
++if (!monitor.ignoreTls && monitor.expiryNotification) {
++    await checkCertExpiryNotifications(monitor, certResult);
++}
++```
++
++**Gate conditions (must ALL be true):**
++1. `!monitor.ignoreTls`: TLS certificate validation must not be ignored
++2. `monitor.expiryNotification`: Expiry notification must be enabled (stored directly as field, not via boolean method)
++
++---
++
++## (c) Inside the Expiry Check Function
++
++**File:** `server/util-server.js:924-979` — `checkCertExpiryNotifications()`
++
++### Early Returns (conditions to NOT proceed):
++
++1. **Line 925-927:** Returns if `tlsInfoObject` is falsy OR `tlsInfoObject.certInfo` is falsy OR `tlsInfoObject.certInfo.daysRemaining` is falsy
++   - This prevents warnings for invalid/malformed certificate data
++
++2. **Line 929-938:** Fetches notification list from database
++   - Returns early (line 936) if no notifications are configured for this monitor
++   - Database query: `notification` table joined with `monitor_notification` junction table
++   - Critical gate: **If there are zero configured notification providers, certificate expiry is silently ignored**
++
++### Day Thresholds and Default Values
++
++**Line 940-945:**
++```javascript
++let notifyDays = await Settings.get("tlsExpiryNotifyDays");
++if (notifyDays == null || !Array.isArray(notifyDays)) {
++    // Reset Default
++    await Settings.set("tlsExpiryNotifyDays", [7, 14, 21], "general");
++    notifyDays = [7, 14, 21];
++}
++```
++
++- **Default thresholds:** `[7, 14, 21]` days
++- **Source:** Global setting `tlsExpiryNotifyDays` (can be customized)
++- **Type:** Array of integers representing days before expiry to trigger warnings
++
++### Certificate Chain Walking and Filtering
++
++**Lines 947-976:** Main loop over notification deadlines:
++```javascript
++for (const targetDays of notifyDays) {
++    let certInfo = tlsInfoObject.certInfo;
++    while (certInfo) {
++        let subjectCN = certInfo.subject["CN"];
++        if (monitor.rootCertificates.has(certInfo.fingerprint256)) {
++            log.debug(...);
++            break;  // Skip root certificates
++        } else if (certInfo.daysRemaining > targetDays) {
++            log.debug(...);  // No warning needed, cert valid beyond threshold
++        } else {
++            // Send notification
++            await monitor.sendCertNotificationByTargetDays(...);
++        }
++        certInfo = certInfo.issuerCertificate;  // Walk the chain upward
++    }
++}
++```
++
++**Certificate chain traversal:**
++- Starts with the leaf certificate (`tlsInfoObject.certInfo`)
++- Walks upward via `certInfo.issuerCertificate` property
++- Terminates when:
++  - `issuerCertificate` is null (end of chain)
++  - A root CA is detected (via `monitor.rootCertificates.has()` check)
++  - A self-signed cert is detected (line 479-484 in `parseCertificateInfo` marks these as "root CA" and nullifies `issuerCertificate`)
++
++**Certificates that are SKIPPED:**
++- Root CA certificates: Checked via `monitor.rootCertificates.has(certInfo.fingerprint256)`
++  - `rootCertificates` is a Set built from Node.js `tls.rootCertificates` plus ISRG cross-signatures (util-server.js:805-830)
++  - Prevents warnings for system root certificates that won't expire in practice
++
++**Certificates that trigger warnings:**
++- Server certificates (index 0)
++- Intermediate CA certificates (index > 0, but not root)
++- Self-signed certs (if not in the root set)
++
++**When warnings are NOT sent for a certificate in the chain:**
++1. If it's a known root certificate (line 951-956)
++2. If remaining days exceed the target threshold (line 957-961): `certInfo.daysRemaining > targetDays`
++
++---
++
++## (d) Repeated Warning Suppression and Re-arming
++
++### Suppression Mechanism: notification_sent_history Table
++
++**File:** `server/model/monitor.js:1544-1580` — `Monitor.prototype.sendCertNotificationByTargetDays()`
++
++**Check to prevent duplicate sends (line 1545-1548):**
++```javascript
++let row = await R.getRow(
++    "SELECT * FROM notification_sent_history WHERE type = ? AND monitor_id = ? AND days <= ?",
++    ["certificate", this.id, targetDays]
++);
++
++if (row) {
++    log.debug("monitor", "Sent already, no need to send again");
++    return;  // Do not send notification again
++}
++```
++
++**Logic:**
++- Queries for ANY record with:
++  - `type = "certificate"`
++  - `monitor_id = this.id`
++  - `days <= targetDays` (not exact match; any days at or below the threshold)
++- If found: **notification is NOT sent again**
++- If not found: **notification is sent** and a new row is inserted (line 1574-1578)
++
++**This means:**
++- Once a warning is sent for a specific deadline (e.g., 7 days), it won't be sent again
++- Even if the notification system is checked multiple times before reaching that deadline
++- For example, if a cert expires in 15 days, the 21-day threshold fires; then when it's 14 days away, only 14 and 7 would fire
++
++### Re-arming Mechanism: Certificate Fingerprint Change Detection
++
++**File:** `server/monitor-types/globalping.js:463-476`
++
++```javascript
++if (tlsInfoBean == null) {
++    tlsInfoBean = R.dispense("monitor_tls_info");
++    tlsInfoBean.monitor_id = monitor.id;
++} else {
++    try {
++        let oldCertInfo = JSON.parse(tlsInfoBean.info_json);
++
++        if (
++            oldCertInfo &&
++            oldCertInfo.certInfo &&
++            oldCertInfo.certInfo.fingerprint256 !== tlsInfo.fingerprint256
++        ) {
++            log.debug("monitor", "Resetting sent_history");
++            await R.exec(
++                "DELETE FROM notification_sent_history WHERE type = 'certificate' AND monitor_id = ?",
++                [monitor.id]
++            );
++        }
++    } catch (e) {}
++}
++```
++
++**Re-arm event:**
++- Triggered when the **certificate fingerprint changes** (line 469)
++- This happens when:
++  - Certificate is renewed/replaced on the server
++  - Different certificate is served (e.g., different issuer, different key)
++  - Server certificates rotate to a new cert
++
++**Effect:**
++- **All** notification_sent_history rows for this monitor's certificates are **deleted** (line 472-475)
++- This "resets the clock" — the warning system will send notifications again for the new certificate at all configured thresholds (7, 14, 21 days, etc.)
++
++**Note:** The HTTP/Keyword/TCP paths **do NOT implement this re-arming logic**. Certificate fingerprint changes are only detected and acted upon in the GlobalPing monitor path. Other paths may not re-send warnings even if the certificate is replaced.
++
++---
++
++## (e) UP/DOWN Alert Dispatch Relationship
++
++### Two Independent Dispatch Systems
++
++**Certificate Expiry Notifications:**
++- **Entry path:** `checkCertExpiryNotifications()` (util-server.js:924)
++- **Dispatch method:** Direct call to `monitor.sendCertNotificationByTargetDays()` (util-server.js:967)
++- **Message format:** `"[${this.name}][${this.url}] ${certType} certificate ${certCN} will expire in ${daysRemaining} days"` (monitor.js:1564)
++- **Notification providers:** Same `notificationList` as UP/DOWN alerts (fetched via `Monitor.getNotificationList()`)
++
++**UP/DOWN Status Alerts:**
++- **Entry path:** Based on heartbeat status transitions (monitor.js:961-1003)
++- **Dispatch method:** `Monitor.sendNotification()` (monitor.js:1452)
++- **Message format:** `"[${monitor.name}] [✅ Up/🔴 Down] ${bean.msg}"` (monitor.js:1458-1463)
++- **Triggered by:** Status changes (important beats) or repeated DOWN status (resendInterval)
++
++### Key Implication: Independence From UP/DOWN State
++
++**Certificate expiry warnings are completely independent of the monitor's current UP/DOWN status:**
++
++1. **A certificate can expire while the monitor is UP:**
++   - If the server has a valid cert expiring soon, the certificate check will succeed (socket connects)
++   - heartbeat status will be UP
++   - Certificate expiry notification will still fire (line 2076 gate only checks `isEnabledExpiryNotification()` and `!getIgnoreTls()`)
++
++2. **Certificate expiry warnings use the same notification channels but are NOT tied to UP/DOWN transitions:**
++   - Both use `Monitor.getNotificationList()` to find configured providers (monitor.js:1528)
++   - But certificate warnings don't depend on `isImportantBeat()` or `isImportantForNotification()`
++   - Certificate checks happen during normal operation, independently of status changes
++
++3. **If a certificate expires WHILE the monitor is DOWN:**
++   - The certificate check might not even run (because the connection fails)
++   - Even if it does run, the certificate warning and the DOWN alert are sent separately
++   - No special coordination between the two alert types
++
++**Timeline example:**
++- T=12:00: Certificate valid, 15 days remaining, monitor is UP
++- T=12:30: Certificate still valid, 15 days remaining → no expiry warning (> 14 days)
++- T=14:00: Certificate now has 7 days remaining → expiry notification sent (hits 7-day threshold)
++- T=15:00: Monitor develops connection problem → DOWN alert sent
++  - These are **different** notifications from different systems
++  - The DOWN alert is about connectivity, not about the certificate expiry
++  - The certificate expiry notification already fired 1 hour ago
++
++---
++
++## Summary of Critical Gates and Conditions
++
++| Component | Location | Condition | Type |
++|-----------|----------|-----------|------|
++| **Monitor Type** | tcp.js:138 | `["secure", "starttls"].includes(monitor.smtpSecurity)` | Narrowing |
++| **Expiry Enabled** | monitor.js:2076 or globalping.js:501 | `isEnabledExpiryNotification()` or `monitor.expiryNotification` | Gate |
++| **TLS Not Ignored** | monitor.js:2076 or globalping.js:501 | `!this.getIgnoreTls()` or `!monitor.ignoreTls` | Gate |
++| **Notifications Configured** | util-server.js:934-937 | At least one notification provider exists | Gate |
++| **Certificate Info Valid** | util-server.js:925-927 | `tlsInfoObject.certInfo.daysRemaining` is not falsy | Gate |
++| **Day Threshold Exceeded** | util-server.js:957 | `certInfo.daysRemaining <= targetDays` (7/14/21) | Logic |
++| **Not Already Sent** | monitor.js:1545-1548 | No entry in `notification_sent_history` for this deadline | Gate |
++| **Re-arm on Cert Change** | globalping.js:466-476 | Certificate fingerprint differs from previously stored | Event |
++
++All conditions must be met for a warning to be sent. A single "false" gate blocks the entire path, and the failure is **silent** (logged at debug level only, not as a user-facing error).

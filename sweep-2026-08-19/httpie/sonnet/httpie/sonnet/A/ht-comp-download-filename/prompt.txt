@@ -1,0 +1,3 @@
+Work in the repository at the current directory. Its README and documentation are available.
+
+When a response body is saved with --download and no explicit --output file is given, HTTPie picks the target filename automatically. Identify: (1) the module that owns this filename-resolution logic; (2) the function that extracts a filename from the Content-Disposition response header; (3) the function that derives a fallback filename from the URL and the response Content-Type; (4) how collisions with files that already exist on disk are avoided (name the function and describe the scheme); and (5) the method that ties these steps together to open the output file.

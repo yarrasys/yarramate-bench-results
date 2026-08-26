@@ -1,0 +1,3184 @@
+{
+  "format": "yarramate/graph/v2",
+  "profiles": [
+    "yarramate/core@0.1"
+  ],
+  "documents": [
+    {
+      "id": "fastify",
+      "source": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "fastify#accept-triggers-routing",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#ajv-serves-schema",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#api-serves-developer",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#api-triggers-register",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#app-developer",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#avvio-serves-plugin-engine",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#content-type-parser",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#ctp-performs-parsing",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#dep-ajv",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#dep-avvio",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#dep-find-my-way",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#dep-fjs",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#dep-light-my-request",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#dep-pino",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#developer-supplies-handlers",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#encapsulation-context",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#error-handling",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#errors-perform-not-found",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#errors-serve-reply",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#factory-realizes-api",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#fjs-serves-schema",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#fmw-serves-router",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#fn-accept",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#fn-app-hooks",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#fn-not-found",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#fn-parsing",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#fn-register",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#fn-request-hooks",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#fn-respond",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#fn-routing",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#fn-serialization",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#fn-validation",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#framework",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#framework-has-ctp",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#framework-has-error-handling",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#framework-has-factory",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#framework-has-hooks",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#framework-has-logging",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#framework-has-plugin-engine",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#framework-has-request-reply",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#framework-has-router",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#framework-has-schema-engine",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#framework-has-server-adapter",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#handler-triggers-serialization",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#hook-system",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#hooks-perform-app-hooks",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#hooks-perform-request-hooks",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#instance-factory",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#json-schemas",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#lifecycle-reads-routes",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#lmr-serves-factory",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#logging",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#node-http",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#nodehttp-serves-server",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#parsing-triggers-validation",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#pino-serves-logging",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#plugin-engine",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#plugin-engine-performs-register",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#public-api",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#register-creates-context",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#register-fires-app-hooks",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#reply-performs-respond",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#reply-performs-serialization",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#request-hooks-trigger-parsing",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#request-reply",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#route-definition",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#route-handler",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#router",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#router-performs-routing",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#router-stores-routes",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#routing-triggers-not-found",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#routing-triggers-request-hooks",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#schema-engine",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#schema-performs-validation",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#schema-serves-reply",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#schema-stores-schemas",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#serialization-triggers-respond",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#server-adapter",
+      "type": "concept"
+    },
+    {
+      "id": "fastify#server-performs-accept",
+      "type": "relationship"
+    },
+    {
+      "id": "fastify#validation-triggers-handler",
+      "type": "relationship"
+    }
+  ],
+  "claims": [
+    {
+      "id": "fastify#accept-triggers-routing",
+      "subject": "fastify#fn-accept",
+      "predicate": "yarramate/core@0.1#triggering",
+      "object": {
+        "ref": "fastify#fn-routing"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/32",
+        "line": 396,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#accept-triggers-routing~description",
+      "subject": "fastify#accept-triggers-routing",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The server passes each accepted request to router lookup via the wrapped routing handler (fastify.js:106, lib/route.js:114)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/32/description",
+        "line": 400,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#ajv-serves-schema",
+      "subject": "fastify#dep-ajv",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "fastify#schema-engine"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/16",
+        "line": 322,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#ajv-serves-schema~description",
+      "subject": "fastify#ajv-serves-schema",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Default validator compiler, lazily loaded (lib/schema-controller.js:22)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/16/description",
+        "line": 326,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#api-serves-developer",
+      "subject": "fastify#public-api",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "fastify#app-developer"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/11",
+        "line": 295,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#api-serves-developer~description",
+      "subject": "fastify#api-serves-developer",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Developers build applications and plugins exclusively through the instance API (README.md quick start, docs/Reference)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/11/description",
+        "line": 299,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#api-triggers-register",
+      "subject": "fastify#public-api",
+      "predicate": "yarramate/core@0.1#triggering",
+      "object": {
+        "ref": "fastify#fn-register"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/40",
+        "line": 438,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#api-triggers-register~description",
+      "subject": "fastify#api-triggers-register",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "register(plugin, opts) queues the plugin on the avvio boot queue (fastify.js:360-378)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/40/description",
+        "line": 442,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#app-developer~description",
+      "subject": "fastify#app-developer",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Consumer of the framework. Interpretation: fastify is a library, so its only architecturally significant actor is the developer who builds HTTP applications and plugins against the public API (documented in README.md and docs/Guides)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/0/description",
+        "line": 9,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#app-developer~kind",
+      "subject": "fastify#app-developer",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#businessActor"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/0/kind",
+        "line": 7,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#app-developer~name",
+      "subject": "fastify#app-developer",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Application developer"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/0/name",
+        "line": 8,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#avvio-serves-plugin-engine",
+      "subject": "fastify#dep-avvio",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "fastify#plugin-engine"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/14",
+        "line": 312,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#avvio-serves-plugin-engine~description",
+      "subject": "fastify#avvio-serves-plugin-engine",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Boot queue, plugin timeouts and override hook (fastify.js:360-378)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/14/description",
+        "line": 316,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#content-type-parser~description",
+      "subject": "fastify#content-type-parser",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed in lib/content-type-parser.js: per-content-type body parsers, selected and run during the parsing phase of the request lifecycle; customizable via addContentTypeParser."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/7/description",
+        "line": 69,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#content-type-parser~kind",
+      "subject": "fastify#content-type-parser",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/7/kind",
+        "line": 67,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#content-type-parser~name",
+      "subject": "fastify#content-type-parser",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Content-type parser"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/7/name",
+        "line": 68,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#ctp-performs-parsing",
+      "subject": "fastify#content-type-parser",
+      "predicate": "yarramate/core@0.1#assignment",
+      "object": {
+        "ref": "fastify#fn-parsing"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/25",
+        "line": 366,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#dep-ajv~description",
+      "subject": "fastify#dep-ajv",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Default validator compiler factory (Ajv); lazily required in lib/schema-controller.js."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/27/description",
+        "line": 207,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#dep-ajv~kind",
+      "subject": "fastify#dep-ajv",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/27/kind",
+        "line": 205,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#dep-ajv~name",
+      "subject": "fastify#dep-ajv",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "@fastify/ajv-compiler (external)"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/27/name",
+        "line": 206,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#dep-avvio~description",
+      "subject": "fastify#dep-avvio",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Boot and plugin-loading orchestrator; declared in package.json, installed in fastify.js with a custom override that performs encapsulation."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/25/description",
+        "line": 199,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#dep-avvio~kind",
+      "subject": "fastify#dep-avvio",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/25/kind",
+        "line": 197,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#dep-avvio~name",
+      "subject": "fastify#dep-avvio",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "avvio (external)"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/25/name",
+        "line": 198,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#dep-find-my-way~description",
+      "subject": "fastify#dep-find-my-way",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Radix-tree HTTP router; declared in package.json, required by lib/route.js and lib/four-oh-four.js."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/24/description",
+        "line": 195,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#dep-find-my-way~kind",
+      "subject": "fastify#dep-find-my-way",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/24/kind",
+        "line": 193,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#dep-find-my-way~name",
+      "subject": "fastify#dep-find-my-way",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "find-my-way (external)"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/24/name",
+        "line": 194,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#dep-fjs~description",
+      "subject": "fastify#dep-fjs",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Default response serializer compiler factory (fast-json-stringify); lazily required in lib/schema-controller.js."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/28/description",
+        "line": 211,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#dep-fjs~kind",
+      "subject": "fastify#dep-fjs",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/28/kind",
+        "line": 209,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#dep-fjs~name",
+      "subject": "fastify#dep-fjs",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "@fastify/fast-json-stringify-compiler (external)"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/28/name",
+        "line": 210,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#dep-light-my-request~description",
+      "subject": "fastify#dep-light-my-request",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "HTTP injection used by fastify.inject() for server-less testing; lazily required in fastify.js."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/29/description",
+        "line": 215,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#dep-light-my-request~kind",
+      "subject": "fastify#dep-light-my-request",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/29/kind",
+        "line": 213,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#dep-light-my-request~name",
+      "subject": "fastify#dep-light-my-request",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "light-my-request (external)"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/29/name",
+        "line": 214,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#dep-pino~description",
+      "subject": "fastify#dep-pino",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Structured logger; declared in package.json, wrapped by lib/logger-pino.js."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/26/description",
+        "line": 203,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#dep-pino~kind",
+      "subject": "fastify#dep-pino",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/26/kind",
+        "line": 201,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#dep-pino~name",
+      "subject": "fastify#dep-pino",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "pino (external)"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/26/name",
+        "line": 202,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#developer-supplies-handlers",
+      "subject": "fastify#app-developer",
+      "predicate": "yarramate/core@0.1#assignment",
+      "object": {
+        "ref": "fastify#route-handler"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/12",
+        "line": 300,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#developer-supplies-handlers~description",
+      "subject": "fastify#developer-supplies-handlers",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Handlers are user code attached per route via the route registration API (docs/Reference/Routes.md)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/12/description",
+        "line": 304,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#encapsulation-context~description",
+      "subject": "fastify#encapsulation-context",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed: the per-plugin child-instance state created by lib/plugin-override.js — copied hook chains, schema controller bucket, content-type parsers, Request/Reply prototypes, route prefix, plugin name chain and log level — giving each plugin an isolated context."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/33/description",
+        "line": 240,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#encapsulation-context~kind",
+      "subject": "fastify#encapsulation-context",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/33/kind",
+        "line": 238,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#encapsulation-context~name",
+      "subject": "fastify#encapsulation-context",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Encapsulation context state"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/33/name",
+        "line": 239,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#error-handling~description",
+      "subject": "fastify#error-handling",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed in lib/error-handler.js, lib/errors.js, lib/error-serializer.js and lib/four-oh-four.js: coded FST_ERR errors, encapsulated setErrorHandler chains, and a dedicated 404 router supporting encapsulated not-found handlers."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/12/description",
+        "line": 106,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#error-handling~kind",
+      "subject": "fastify#error-handling",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/12/kind",
+        "line": 104,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#error-handling~name",
+      "subject": "fastify#error-handling",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Error handling and 404"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/12/name",
+        "line": 105,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#errors-perform-not-found",
+      "subject": "fastify#error-handling",
+      "predicate": "yarramate/core@0.1#assignment",
+      "object": {
+        "ref": "fastify#fn-not-found"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/29",
+        "line": 382,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#errors-serve-reply",
+      "subject": "fastify#error-handling",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "fastify#request-reply"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/21",
+        "line": 347,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#errors-serve-reply~description",
+      "subject": "fastify#errors-serve-reply",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Thrown or passed errors are routed through the encapsulated error handler chain and error serializer before sending (lib/error-handler.js, lib/error-serializer.js)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/21/description",
+        "line": 351,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#factory-realizes-api",
+      "subject": "fastify#instance-factory",
+      "predicate": "yarramate/core@0.1#realization",
+      "object": {
+        "ref": "fastify#public-api"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/10",
+        "line": 290,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#factory-realizes-api~description",
+      "subject": "fastify#factory-realizes-api",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "fastify.js assembles the instance object that constitutes the public API (fastify.js:120-300)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/10/description",
+        "line": 294,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#fjs-serves-schema",
+      "subject": "fastify#dep-fjs",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "fastify#schema-engine"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/17",
+        "line": 327,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#fjs-serves-schema~description",
+      "subject": "fastify#fjs-serves-schema",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Default serializer compiler, lazily loaded (lib/schema-controller.js:26)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/17/description",
+        "line": 331,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#fmw-serves-router",
+      "subject": "fastify#dep-find-my-way",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "fastify#router"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/13",
+        "line": 307,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#fmw-serves-router~description",
+      "subject": "fastify#fmw-serves-router",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Radix-tree matching, constraints and lookup (lib/route.js:3,78)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/13/description",
+        "line": 311,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#fn-accept~description",
+      "subject": "fastify#fn-accept",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed: socket-level acceptance of the HTTP request by the Node server created in lib/server.js, which passes it to the bound routing handler (fastify.js:106,115)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/13/description",
+        "line": 116,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#fn-accept~kind",
+      "subject": "fastify#fn-accept",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationFunction"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/13/kind",
+        "line": 114,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#fn-accept~name",
+      "subject": "fastify#fn-accept",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Request acceptance"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/13/name",
+        "line": 115,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#fn-app-hooks~description",
+      "subject": "fastify#fn-app-hooks",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed: onRegister fires per encapsulated instance (lib/plugin-override.js:71); onReady/onListen/preClose/onClose run around boot and shutdown (lib/hooks.js applicationHooks)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/23/description",
+        "line": 186,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#fn-app-hooks~kind",
+      "subject": "fastify#fn-app-hooks",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationFunction"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/23/kind",
+        "line": 184,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#fn-app-hooks~name",
+      "subject": "fastify#fn-app-hooks",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Application hook execution"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/23/name",
+        "line": 185,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#fn-not-found~description",
+      "subject": "fastify#fn-not-found",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed: unmatched requests fall through to the dedicated 404 router with encapsulated not-found handlers (fastify.js:102-103, lib/four-oh-four.js)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/21/description",
+        "line": 170,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#fn-not-found~kind",
+      "subject": "fastify#fn-not-found",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationFunction"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/21/kind",
+        "line": 168,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#fn-not-found~name",
+      "subject": "fastify#fn-not-found",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Not-found handling"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/21/name",
+        "line": 169,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#fn-parsing~description",
+      "subject": "fastify#fn-parsing",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed: the parser registered for the request content type consumes the body (lib/handle-request.js:74, lib/content-type-parser.js)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/16/description",
+        "line": 135,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#fn-parsing~kind",
+      "subject": "fastify#fn-parsing",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationFunction"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/16/kind",
+        "line": 133,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#fn-parsing~name",
+      "subject": "fastify#fn-parsing",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Body parsing"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/16/name",
+        "line": 134,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#fn-register~description",
+      "subject": "fastify#fn-register",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed: register(plugin, opts) queues the plugin on the avvio boot queue; avvio's override callback performs encapsulation (fastify.js:360-378, lib/plugin-override.js)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/22/description",
+        "line": 179,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#fn-register~kind",
+      "subject": "fastify#fn-register",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationFunction"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/22/kind",
+        "line": 177,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#fn-register~name",
+      "subject": "fastify#fn-register",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Plugin registration"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/22/name",
+        "line": 178,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#fn-request-hooks~description",
+      "subject": "fastify#fn-request-hooks",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed: the onRequest hook chain runs after route match, followed by preParsing (lib/route.js:560-566,654)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/15/description",
+        "line": 129,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#fn-request-hooks~kind",
+      "subject": "fastify#fn-request-hooks",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationFunction"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/15/kind",
+        "line": 127,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#fn-request-hooks~name",
+      "subject": "fastify#fn-request-hooks",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Request hook execution"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/15/name",
+        "line": 128,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#fn-respond~description",
+      "subject": "fastify#fn-respond",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed: onSend hooks run, the payload is written to the raw Node response owned by the server (lib/reply.js:167,340), then onResponse hooks fire."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/20/description",
+        "line": 163,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#fn-respond~kind",
+      "subject": "fastify#fn-respond",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationFunction"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/20/kind",
+        "line": 161,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#fn-respond~name",
+      "subject": "fastify#fn-respond",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Response dispatch"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/20/name",
+        "line": 162,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#fn-routing~description",
+      "subject": "fastify#fn-routing",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed: find-my-way lookup selects the route and its compiled Context (lib/route.js:114)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/14/description",
+        "line": 123,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#fn-routing~kind",
+      "subject": "fastify#fn-routing",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationFunction"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/14/kind",
+        "line": 121,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#fn-routing~name",
+      "subject": "fastify#fn-routing",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Routing"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/14/name",
+        "line": 122,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#fn-serialization~description",
+      "subject": "fastify#fn-serialization",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed: preSerialization hooks run and the compiled response serializer renders the payload (lib/reply.js:207,348-378)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/19/description",
+        "line": 157,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#fn-serialization~kind",
+      "subject": "fastify#fn-serialization",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationFunction"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/19/kind",
+        "line": 155,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#fn-serialization~name",
+      "subject": "fastify#fn-serialization",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Response serialization"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/19/name",
+        "line": 156,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#fn-validation~description",
+      "subject": "fastify#fn-validation",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed: preValidation hooks then compiled schema validation of params/body/querystring/headers (lib/handle-request.js validateSchema, lib/validation.js:57-79)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/17/description",
+        "line": 141,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#fn-validation~kind",
+      "subject": "fastify#fn-validation",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationFunction"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/17/kind",
+        "line": 139,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#fn-validation~name",
+      "subject": "fastify#fn-validation",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Request validation"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/17/name",
+        "line": 140,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#framework-has-ctp",
+      "subject": "fastify#framework",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "fastify#content-type-parser"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/4",
+        "line": 264,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#framework-has-error-handling",
+      "subject": "fastify#framework",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "fastify#error-handling"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/9",
+        "line": 284,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#framework-has-factory",
+      "subject": "fastify#framework",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "fastify#instance-factory"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/0",
+        "line": 248,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#framework-has-hooks",
+      "subject": "fastify#framework",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "fastify#hook-system"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/2",
+        "line": 256,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#framework-has-logging",
+      "subject": "fastify#framework",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "fastify#logging"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/7",
+        "line": 276,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#framework-has-plugin-engine",
+      "subject": "fastify#framework",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "fastify#plugin-engine"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/3",
+        "line": 260,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#framework-has-request-reply",
+      "subject": "fastify#framework",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "fastify#request-reply"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/6",
+        "line": 272,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#framework-has-router",
+      "subject": "fastify#framework",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "fastify#router"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/1",
+        "line": 252,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#framework-has-schema-engine",
+      "subject": "fastify#framework",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "fastify#schema-engine"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/5",
+        "line": 268,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#framework-has-server-adapter",
+      "subject": "fastify#framework",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "fastify#server-adapter"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/8",
+        "line": 280,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#framework~description",
+      "subject": "fastify#framework",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Interpretation: grouping for the framework core published as the npm package \"fastify\" (package.json). All internal subsystems live under fastify.js and lib/."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/2/description",
+        "line": 30,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#framework~kind",
+      "subject": "fastify#framework",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/2/kind",
+        "line": 28,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#framework~name",
+      "subject": "fastify#framework",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Fastify framework"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/2/name",
+        "line": 29,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#handler-triggers-serialization",
+      "subject": "fastify#route-handler",
+      "predicate": "yarramate/core@0.1#triggering",
+      "object": {
+        "ref": "fastify#fn-serialization"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/37",
+        "line": 421,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#handler-triggers-serialization~description",
+      "subject": "fastify#handler-triggers-serialization",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The handler result (reply.send or async return wrapped by lib/wrap-thenable.js) enters preSerialization and serialization (lib/reply.js:207,227)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/37/description",
+        "line": 425,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#hook-system~description",
+      "subject": "fastify#hook-system",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed in lib/hooks.js: ten request/reply lifecycle hooks (onRequest, preParsing, preValidation, preHandler, preSerialization, onSend, onResponse, onError, onTimeout, onRequestAbort) and six application hooks (onRoute, onRegister, onReady, onListen, preClose, onClose), with hook runner functions used by routing and reply."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/5/description",
+        "line": 52,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#hook-system~kind",
+      "subject": "fastify#hook-system",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/5/kind",
+        "line": 50,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#hook-system~name",
+      "subject": "fastify#hook-system",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Hook system"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/5/name",
+        "line": 51,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#hooks-perform-app-hooks",
+      "subject": "fastify#hook-system",
+      "predicate": "yarramate/core@0.1#assignment",
+      "object": {
+        "ref": "fastify#fn-app-hooks"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/31",
+        "line": 390,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#hooks-perform-request-hooks",
+      "subject": "fastify#hook-system",
+      "predicate": "yarramate/core@0.1#assignment",
+      "object": {
+        "ref": "fastify#fn-request-hooks"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/24",
+        "line": 362,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#instance-factory~description",
+      "subject": "fastify#instance-factory",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed in fastify.js: builds each Fastify instance, wires router, 404 handling, server, schema controller, hooks, logging and avvio boot, and exposes the public API object."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/3/description",
+        "line": 39,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#instance-factory~kind",
+      "subject": "fastify#instance-factory",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/3/kind",
+        "line": 37,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#instance-factory~name",
+      "subject": "fastify#instance-factory",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Instance factory"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/3/name",
+        "line": 38,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#json-schemas~description",
+      "subject": "fastify#json-schemas",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed: shared schemas added via addSchema plus per-route body/querystring/params/headers/response schemas, bucketed per encapsulation context and compiled into validators and serializers (lib/schema-controller.js, lib/schemas.js)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/32/description",
+        "line": 232,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#json-schemas~kind",
+      "subject": "fastify#json-schemas",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/32/kind",
+        "line": 230,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#json-schemas~name",
+      "subject": "fastify#json-schemas",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "JSON schemas"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/32/name",
+        "line": 231,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#lifecycle-reads-routes",
+      "subject": "fastify#request-reply",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "fastify#route-definition"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/44",
+        "line": 462,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#lifecycle-reads-routes~description",
+      "subject": "fastify#lifecycle-reads-routes",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Request handling resolves hooks, parsers and serializers through kRouteContext (lib/handle-request.js:74)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/44/description",
+        "line": 467,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#lifecycle-reads-routes~mode",
+      "subject": "fastify#lifecycle-reads-routes",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/44/mode",
+        "line": 466,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#lmr-serves-factory",
+      "subject": "fastify#dep-light-my-request",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "fastify#instance-factory"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/18",
+        "line": 332,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#lmr-serves-factory~description",
+      "subject": "fastify#lmr-serves-factory",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Implements inject() fake HTTP requests, lazily loaded (fastify.js:475-480)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/18/description",
+        "line": 336,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#logging~description",
+      "subject": "fastify#logging",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed in lib/logger-factory.js and lib/logger-pino.js: builds the root pino logger (or abstract-logging no-op), request-scoped child loggers via a replaceable childLoggerFactory, and per-instance log levels."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/10/description",
+        "line": 92,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#logging~kind",
+      "subject": "fastify#logging",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/10/kind",
+        "line": 90,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#logging~name",
+      "subject": "fastify#logging",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Logging integration"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/10/name",
+        "line": 91,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#node-http~description",
+      "subject": "fastify#node-http",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "node:http, node:https and node:http2 modules that provide the actual socket servers and raw request/response objects (lib/server.js)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/30/description",
+        "line": 219,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#node-http~kind",
+      "subject": "fastify#node-http",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/30/kind",
+        "line": 217,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#node-http~name",
+      "subject": "fastify#node-http",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Node.js core HTTP servers"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/30/name",
+        "line": 218,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#nodehttp-serves-server",
+      "subject": "fastify#node-http",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "fastify#server-adapter"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/19",
+        "line": 337,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#nodehttp-serves-server~description",
+      "subject": "fastify#nodehttp-serves-server",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Socket servers and raw req/res objects (lib/server.js:3-5,315-320)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/19/description",
+        "line": 341,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#parsing-triggers-validation",
+      "subject": "fastify#fn-parsing",
+      "predicate": "yarramate/core@0.1#triggering",
+      "object": {
+        "ref": "fastify#fn-validation"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/35",
+        "line": 411,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#parsing-triggers-validation~description",
+      "subject": "fastify#parsing-triggers-validation",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The parsed body enters preValidation and compiled schema validation (lib/handle-request.js validateSchema)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/35/description",
+        "line": 415,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#pino-serves-logging",
+      "subject": "fastify#dep-pino",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "fastify#logging"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/15",
+        "line": 317,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#pino-serves-logging~description",
+      "subject": "fastify#pino-serves-logging",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Root and child structured loggers (lib/logger-pino.js:9)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/15/description",
+        "line": 321,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#plugin-engine-performs-register",
+      "subject": "fastify#plugin-engine",
+      "predicate": "yarramate/core@0.1#assignment",
+      "object": {
+        "ref": "fastify#fn-register"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/30",
+        "line": 386,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#plugin-engine~description",
+      "subject": "fastify#plugin-engine",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed: avvio drives plugin boot (fastify.js:360-378) and lib/plugin-override.js implements encapsulation by creating a child instance per plugin with copied hooks, schema controller, content-type parser, Request/Reply prototypes, route prefix and log level."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/6/description",
+        "line": 61,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#plugin-engine~kind",
+      "subject": "fastify#plugin-engine",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/6/kind",
+        "line": 59,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#plugin-engine~name",
+      "subject": "fastify#plugin-engine",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Plugin engine and encapsulation"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/6/name",
+        "line": 60,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#public-api~description",
+      "subject": "fastify#public-api",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed developer-facing surface: the fastify() factory plus instance methods for route registration (get/post/route), plugin registration (register), decoration (decorate), hooks (addHook), schemas (addSchema), lifecycle (listen/ready/close), and test injection (inject). Assembled in fastify.js lines 120-300 and typed in fastify.d.ts."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/1/description",
+        "line": 19,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#public-api~kind",
+      "subject": "fastify#public-api",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationService"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/1/kind",
+        "line": 17,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#public-api~name",
+      "subject": "fastify#public-api",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Fastify instance API"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/1/name",
+        "line": 18,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#register-creates-context",
+      "subject": "fastify#fn-register",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "fastify#encapsulation-context"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/41",
+        "line": 443,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#register-creates-context~description",
+      "subject": "fastify#register-creates-context",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The avvio override creates an encapsulated child instance with copied hooks, schemas, parsers and prototypes (lib/plugin-override.js:39-51)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/41/description",
+        "line": 448,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#register-creates-context~mode",
+      "subject": "fastify#register-creates-context",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/41/mode",
+        "line": 447,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#register-fires-app-hooks",
+      "subject": "fastify#fn-register",
+      "predicate": "yarramate/core@0.1#triggering",
+      "object": {
+        "ref": "fastify#fn-app-hooks"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/42",
+        "line": 449,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#register-fires-app-hooks~description",
+      "subject": "fastify#register-fires-app-hooks",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "onRegister hooks fire for every new encapsulated instance (lib/plugin-override.js:71)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/42/description",
+        "line": 453,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#reply-performs-respond",
+      "subject": "fastify#request-reply",
+      "predicate": "yarramate/core@0.1#assignment",
+      "object": {
+        "ref": "fastify#fn-respond"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/28",
+        "line": 378,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#reply-performs-serialization",
+      "subject": "fastify#request-reply",
+      "predicate": "yarramate/core@0.1#assignment",
+      "object": {
+        "ref": "fastify#fn-serialization"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/27",
+        "line": 374,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#request-hooks-trigger-parsing",
+      "subject": "fastify#fn-request-hooks",
+      "predicate": "yarramate/core@0.1#triggering",
+      "object": {
+        "ref": "fastify#fn-parsing"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/34",
+        "line": 406,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#request-hooks-trigger-parsing~description",
+      "subject": "fastify#request-hooks-trigger-parsing",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "After preParsing, the content-type parser consumes the body (lib/route.js:654-657, lib/handle-request.js:73 and :87)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/34/description",
+        "line": 410,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#request-reply~description",
+      "subject": "fastify#request-reply",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed in lib/request.js and lib/reply.js: per-request Request and Reply abstractions over the raw Node objects; Reply drives preSerialization/onSend hooks, response serialization and writing the payload to the raw response."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/9/description",
+        "line": 84,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#request-reply~kind",
+      "subject": "fastify#request-reply",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/9/kind",
+        "line": 82,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#request-reply~name",
+      "subject": "fastify#request-reply",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Request/Reply layer"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/9/name",
+        "line": 83,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#route-definition~description",
+      "subject": "fastify#route-definition",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed: route options (method, url, schema, handler, per-route hooks) compiled into a per-route Context (lib/context.js) stored in the router and carried on each request as kRouteContext."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/31/description",
+        "line": 225,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#route-definition~kind",
+      "subject": "fastify#route-definition",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/31/kind",
+        "line": 223,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#route-definition~name",
+      "subject": "fastify#route-definition",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Route definition and context"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/31/name",
+        "line": 224,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#route-handler~description",
+      "subject": "fastify#route-handler",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Interpretation: the preHandler hook chain followed by the developer-supplied handler. The handler is not part of the framework source; the framework only invokes it (lib/handle-request.js preHandlerHookRunner) and documents its contract (docs/Reference/Routes.md)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/18/description",
+        "line": 148,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#route-handler~kind",
+      "subject": "fastify#route-handler",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationFunction"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/18/kind",
+        "line": 146,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#route-handler~name",
+      "subject": "fastify#route-handler",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Handler execution (user-supplied)"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/18/name",
+        "line": 147,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#router-performs-routing",
+      "subject": "fastify#router",
+      "predicate": "yarramate/core@0.1#assignment",
+      "object": {
+        "ref": "fastify#fn-routing"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/23",
+        "line": 358,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#router-stores-routes",
+      "subject": "fastify#router",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "fastify#route-definition"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/43",
+        "line": 456,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#router-stores-routes~description",
+      "subject": "fastify#router-stores-routes",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Route registration compiles options into a per-route Context stored in find-my-way (lib/route.js:356-361, lib/context.js)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/43/description",
+        "line": 461,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#router-stores-routes~mode",
+      "subject": "fastify#router-stores-routes",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/43/mode",
+        "line": 460,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#router~description",
+      "subject": "fastify#router",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed in lib/route.js: registers routes, compiles per-route Context objects, and dispatches incoming requests through find-my-way lookup."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/4/description",
+        "line": 46,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#router~kind",
+      "subject": "fastify#router",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/4/kind",
+        "line": 44,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#router~name",
+      "subject": "fastify#router",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Router"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/4/name",
+        "line": 45,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#routing-triggers-not-found",
+      "subject": "fastify#fn-routing",
+      "predicate": "yarramate/core@0.1#triggering",
+      "object": {
+        "ref": "fastify#fn-not-found"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/39",
+        "line": 431,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#routing-triggers-not-found~description",
+      "subject": "fastify#routing-triggers-not-found",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Error branch — requests matching no route are dispatched to the encapsulated 404 handler (fastify.js:102-103, lib/four-oh-four.js)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/39/description",
+        "line": 435,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#routing-triggers-request-hooks",
+      "subject": "fastify#fn-routing",
+      "predicate": "yarramate/core@0.1#triggering",
+      "object": {
+        "ref": "fastify#fn-request-hooks"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/33",
+        "line": 401,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#routing-triggers-request-hooks~description",
+      "subject": "fastify#routing-triggers-request-hooks",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "After route match, the onRequest hook chain starts (lib/route.js:560-566)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/33/description",
+        "line": 405,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#schema-engine~description",
+      "subject": "fastify#schema-engine",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed in lib/schema-controller.js, lib/schemas.js and lib/validation.js: stores shared JSON schemas, builds validator and serializer compilers (Ajv and fast-json-stringify by default, replaceable via compilersFactory), and validates params/body/querystring/headers."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/8/description",
+        "line": 76,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#schema-engine~kind",
+      "subject": "fastify#schema-engine",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/8/kind",
+        "line": 74,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#schema-engine~name",
+      "subject": "fastify#schema-engine",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Schema engine"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/8/name",
+        "line": 75,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#schema-performs-validation",
+      "subject": "fastify#schema-engine",
+      "predicate": "yarramate/core@0.1#assignment",
+      "object": {
+        "ref": "fastify#fn-validation"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/26",
+        "line": 370,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#schema-serves-reply",
+      "subject": "fastify#schema-engine",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "fastify#request-reply"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/20",
+        "line": 342,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#schema-serves-reply~description",
+      "subject": "fastify#schema-serves-reply",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Provides compiled response serializers resolved through the route context (lib/reply.js:372-378)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/20/description",
+        "line": 346,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#schema-stores-schemas",
+      "subject": "fastify#schema-engine",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "fastify#json-schemas"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/45",
+        "line": 468,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#schema-stores-schemas~description",
+      "subject": "fastify#schema-stores-schemas",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "addSchema buckets shared schemas per encapsulation context and compiles them (lib/schema-controller.js, lib/schemas.js)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/45/description",
+        "line": 473,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#schema-stores-schemas~mode",
+      "subject": "fastify#schema-stores-schemas",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/45/mode",
+        "line": 472,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#serialization-triggers-respond",
+      "subject": "fastify#fn-serialization",
+      "predicate": "yarramate/core@0.1#triggering",
+      "object": {
+        "ref": "fastify#fn-respond"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/38",
+        "line": 426,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#serialization-triggers-respond~description",
+      "subject": "fastify#serialization-triggers-respond",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The serialized payload passes through onSend hooks and is written to the raw response (lib/reply.js:167,232,340)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/38/description",
+        "line": 430,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#server-adapter~description",
+      "subject": "fastify#server-adapter",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Observed in lib/server.js: creates and manages node:http, node:https or node:http2 servers, binds the routing handler, and implements listen/close semantics including keep-alive connection tracking."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/11/description",
+        "line": 99,
+        "column": 18
+      }
+    },
+    {
+      "id": "fastify#server-adapter~kind",
+      "subject": "fastify#server-adapter",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/11/kind",
+        "line": 97,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#server-adapter~name",
+      "subject": "fastify#server-adapter",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Server adapter"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/concepts/11/name",
+        "line": 98,
+        "column": 11
+      }
+    },
+    {
+      "id": "fastify#server-performs-accept",
+      "subject": "fastify#server-adapter",
+      "predicate": "yarramate/core@0.1#assignment",
+      "object": {
+        "ref": "fastify#fn-accept"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/22",
+        "line": 354,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#validation-triggers-handler",
+      "subject": "fastify#fn-validation",
+      "predicate": "yarramate/core@0.1#triggering",
+      "object": {
+        "ref": "fastify#route-handler"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/36",
+        "line": 416,
+        "column": 5
+      }
+    },
+    {
+      "id": "fastify#validation-triggers-handler~description",
+      "subject": "fastify#validation-triggers-handler",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "On successful validation, the preHandler chain runs and the user handler is invoked (lib/handle-request.js preHandlerHookRunner)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "fastify",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-fastify/fastify/sonnet/B/ff-comp-auto-head-route/repo/.yarramate/architecture/main.yaml",
+        "pointer": "/relationships/36/description",
+        "line": 420,
+        "column": 18
+      }
+    }
+  ]
+}

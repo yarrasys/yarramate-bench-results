@@ -1,0 +1,106 @@
+diff --git a/.yarramate/architecture/main.yaml b/.yarramate/architecture/main.yaml
+index 751191c..86194d5 100644
+--- a/.yarramate/architecture/main.yaml
++++ b/.yarramate/architecture/main.yaml
+@@ -76,7 +76,17 @@ concepts:
+     description: "Observed in lib/logger-factory.js and lib/logger-pino.js: builds
+       the root pino logger (or abstract-logging no-op), request-scoped child
+       loggers via a replaceable childLoggerFactory, and per-instance log
+-      levels."
++      levels. Per-request log line gating is mediated through the LogController
++      (lib/log-controller.js)."
++  - id: log-controller
++    kind: applicationComponent
++    name: Log controller
++    description: "Observed in lib/log-controller.js: internal logger layer that gates
++      per-request log lines (incomingRequest, requestCompleted, defaultErrorLog,
++      streamError, routeNotFound, writeHeadError, serializerError) via
++      disableRequestLogging and isLogDisabled checks; created in
++      lib/logger-factory.js via createLogController and wired into each Fastify
++      instance (fastify.js:901,225)."
+   - id: server-adapter
+     kind: applicationComponent
+     name: Server adapter
+@@ -243,6 +253,10 @@ relationships:
+     kind: composition
+     from: framework
+     to: logging
++  - id: framework-has-log-controller
++    kind: composition
++    from: framework
++    to: log-controller
+   - id: framework-has-server-adapter
+     kind: composition
+     from: framework
+@@ -284,6 +298,25 @@ relationships:
+     from: dep-pino
+     to: logging
+     description: Root and child structured loggers (lib/logger-pino.js:9).
++  - id: factory-creates-log-controller
++    kind: assignment
++    from: instance-factory
++    to: log-controller
++    description: The instance factory creates the LogController from fastify options
++      via createLogController and stores it on the instance (fastify.js:901,225).
++  - id: router-uses-log-controller
++    kind: serving
++    from: log-controller
++    to: router
++    description: The router gate function calls logController.incomingRequest before
++      route dispatch (fastify.js:653,678,706).
++  - id: errors-use-log-controller
++    kind: serving
++    from: log-controller
++    to: error-handling
++    description: The default 404 handler calls logController.routeNotFound
++      (lib/four-oh-four.js:56); LogController also gates error log lines
++      (defaultErrorLog, streamError, writeHeadError, serializerError).
+   - id: ajv-serves-schema
+     kind: serving
+     from: dep-ajv
+diff --git a/.yarramate/evidence/repository-inspection.yaml b/.yarramate/evidence/repository-inspection.yaml
+index dde414f..52802ea 100644
+--- a/.yarramate/evidence/repository-inspection.yaml
++++ b/.yarramate/evidence/repository-inspection.yaml
+@@ -69,7 +69,17 @@ observations:
+     evidence:
+       uri: repo:lib/logger-factory.js
+       message: Root logger, abstract-logging fallback (line 88) and child logger
+-        factory; pino wrapper in lib/logger-pino.js.
++        factory; pino wrapper in lib/logger-pino.js; LogController per-request
++        gating in lib/log-controller.js.
++  - subject: fastify#log-controller
++    result: confirmed
++    evidence:
++      uri: repo:lib/log-controller.js
++      message: LogController class gates per-request log lines (incomingRequest,
++        requestCompleted, defaultErrorLog, streamError, routeNotFound,
++        writeHeadError, serializerError) via disableRequestLogging and
++        isLogDisabled checks; exported in lib/logger-factory.js (line 154) and
++        created via createLogController (lines 132-143).
+   - subject: fastify#server-adapter
+     result: confirmed
+     evidence:
+@@ -343,3 +353,22 @@ observations:
+     evidence:
+       uri: repo:lib/schema-controller.js
+       message: Per-context schema buckets and compiler caches.
++  - claim: fastify#factory-creates-log-controller
++    result: confirmed
++    evidence:
++      uri: repo:fastify.js
++      message: createLogController called at line 901 and stored at line 225 via
++        [kLogController] symbol; createLogController defined in
++        lib/logger-factory.js:132-143.
++  - claim: fastify#router-uses-log-controller
++    result: confirmed
++    evidence:
++      uri: repo:fastify.js
++      message: logController.incomingRequest called in wrapRouting gate function at
++        lines 653, 678, 706 before route dispatch.
++  - claim: fastify#errors-use-log-controller
++    result: confirmed
++    evidence:
++      uri: repo:lib/four-oh-four.js
++      message: basic404 calls logController.routeNotFound at line 56; LogController
++        error log gating used elsewhere in error handling pipeline.

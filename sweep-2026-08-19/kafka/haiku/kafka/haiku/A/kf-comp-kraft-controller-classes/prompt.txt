@@ -1,0 +1,3 @@
+Work in the repository at the current directory. Its README and documentation are available.
+
+This cluster runs in KRaft mode (no ZooKeeper). Identify two distinct classes involved in that: (1) the class that implements the Raft consensus protocol itself (leader election, log replication of the metadata log) — name it, the interface it implements, and its module path; (2) the class that implements the active controller's metadata mutation logic (the component that actually processes things like topic creation and partition reassignment once this node is the elected leader) — name it, the interface it implements, and its module path. State which of the two is concerned with consensus/replication versus which is concerned with the controller's business logic.

@@ -1,0 +1,110 @@
+diff --git a/.yarramate/architecture/miniflux.yaml b/.yarramate/architecture/miniflux.yaml
+index 383ac9e..696aa38 100644
+--- a/.yarramate/architecture/miniflux.yaml
++++ b/.yarramate/architecture/miniflux.yaml
+@@ -94,6 +94,13 @@ concepts:
+     status: current
+     description: Fan-out dispatcher (internal/integration) that delivers entries to
+       the third-party services each user has enabled.
++  - id: metrics-collector
++    kind: applicationComponent
++    name: Metrics collector
++    status: current
++    description: Prometheus metrics collector (internal/metric) that gathers operational
++      metrics from the worker pool, storage layer, and database, exposing them via
++      the /metrics HTTP endpoint.
+   - id: storage
+     kind: applicationComponent
+     name: Storage layer
+@@ -161,10 +168,26 @@ relationships:
+     kind: composition
+     from: miniflux-server
+     to: integration-hub
++  - id: server-composes-metrics-collector
++    kind: composition
++    from: miniflux-server
++    to: metrics-collector
+   - id: server-composes-storage
+     kind: composition
+     from: miniflux-server
+     to: storage
++  - id: metrics-observes-worker-pool
++    kind: association
++    from: metrics-collector
++    to: worker-pool
++    description: The metrics collector observes background feed refresh durations and
++      success/error counts from the worker pool (BackgroundFeedRefreshDuration histogram).
++  - id: metrics-observes-storage
++    kind: association
++    from: metrics-collector
++    to: storage
++    description: The metrics collector periodically queries the storage layer to gather
++      gauges on users, feeds, entries, and database connection statistics.
+   - id: webui-serves-reader
+     kind: serving
+     from: web-ui
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index e293368..44e9937 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -48,6 +48,15 @@ mappings:
+   - native: miniflux#mediaproxy-serves-reader
+     external: mediaproxyServesReader
+     type: relationship
++  - native: miniflux#metrics-collector
++    external: metricsCollector
++    type: concept
++  - native: miniflux#metrics-observes-storage
++    external: metricsObservesStorage
++    type: relationship
++  - native: miniflux#metrics-observes-worker-pool
++    external: metricsObservesWorkerPool
++    type: relationship
+   - native: miniflux#miniflux-server
+     external: minifluxServer
+     type: concept
+@@ -114,6 +123,9 @@ mappings:
+   - native: miniflux#server-composes-media-proxy
+     external: serverComposesMediaProxy
+     type: relationship
++  - native: miniflux#server-composes-metrics-collector
++    external: serverComposesMetricsCollector
++    type: relationship
+   - native: miniflux#server-composes-rest-api
+     external: serverComposesRestApi
+     type: relationship
+diff --git a/.yarramate/projections/observability.yaml b/.yarramate/projections/observability.yaml
+new file mode 100644
+index 0000000..ab0ab4f
+--- /dev/null
++++ b/.yarramate/projections/observability.yaml
+@@ -0,0 +1,17 @@
++format: yarramate/projection/v1
++id: observability
++version: "1.0"
++query:
++  subjects:
++    - miniflux#metrics-collector
++    - miniflux#worker-pool
++    - miniflux#storage
++    - miniflux#postgresql
++  relationships: between
++presentation:
++  title: Observability and metrics
++  description: >-
++    The metrics collector runs as a background daemon goroutine, observing feed
++    refresh durations and outcomes from the worker pool, and periodically
++    gathering storage and database statistics via queries to the storage layer.
++    Metrics are exposed via the /metrics endpoint as Prometheus-compatible output.
+diff --git a/.yarramate/projections/system-overview.yaml b/.yarramate/projections/system-overview.yaml
+index 804d709..d40bec9 100644
+--- a/.yarramate/projections/system-overview.yaml
++++ b/.yarramate/projections/system-overview.yaml
+@@ -18,6 +18,7 @@ query:
+     - miniflux#worker-pool
+     - miniflux#feed-pipeline
+     - miniflux#integration-hub
++    - miniflux#metrics-collector
+     - miniflux#storage
+     - miniflux#postgresql
+     - miniflux#feed

@@ -1,0 +1,29 @@
+diff --git a/core/src/main/scala/kafka/cluster/Partition.scala b/core/src/main/scala/kafka/cluster/Partition.scala
+index e7a5b29..d622fd2 100755
+--- a/core/src/main/scala/kafka/cluster/Partition.scala
++++ b/core/src/main/scala/kafka/cluster/Partition.scala
+@@ -904,10 +904,22 @@ class Partition(val topicPartition: TopicPartition,
+       isReplicaIsrEligible(followerReplicaId)
+   }
+ 
++  /**
++   * Returns how far behind the leader's high watermark the given follower replica currently is,
++   * as a non-negative count of offsets. Returns 0 if the follower has caught up to or passed the
++   * high watermark, or if this broker does not currently hold the partition's leader-local log.
++   */
++  private def followerHighWatermarkLag(followerReplica: Replica): Long = {
++    leaderLogIfLocal.map { leaderLog =>
++      val followerEndOffset = followerReplica.stateSnapshot.logEndOffset
++      math.max(0L, leaderLog.highWatermark - followerEndOffset)
++    }.getOrElse(0L)
++  }
++
+   private def isFollowerInSync(followerReplica: Replica): Boolean = {
+-    leaderLogIfLocal.exists { leaderLog =>
++    leaderLogIfLocal.exists { _ =>
+       val followerEndOffset = followerReplica.stateSnapshot.logEndOffset
+-      followerEndOffset >= leaderLog.highWatermark && leaderEpochStartOffsetOpt.exists(followerEndOffset >= _)
++      followerHighWatermarkLag(followerReplica) == 0 && leaderEpochStartOffsetOpt.exists(followerEndOffset >= _)
+     }
+   }
+ 

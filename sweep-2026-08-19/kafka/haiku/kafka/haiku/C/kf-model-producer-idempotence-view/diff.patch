@@ -1,0 +1,122 @@
+diff --git a/.yarramate/architecture/kafka.yaml b/.yarramate/architecture/kafka.yaml
+index 92745a4..3f93133 100644
+--- a/.yarramate/architecture/kafka.yaml
++++ b/.yarramate/architecture/kafka.yaml
+@@ -187,6 +187,25 @@ concepts:
+     description: "__consumer_offsets: the compacted internal topic storing committed
+       consumer offsets and group metadata, written by the group coordinator
+       (common/internals/Topic.java; OffsetMetadataManager)."
++  - id: producer-idempotence-tracker
++    kind: applicationComponent
++    name: Producer idempotence tracker
++    status: current
++    description: TransactionManager tracks client-side producer identity and
++      per-partition sequence numbers for idempotent produce requests. It maintains
++      the current producer ID and epoch, manages sequence number state per
++      partition, and includes this metadata in produce batches to enable
++      broker-side deduplication of retried requests
++      (clients/producer/internals/TransactionManager.java).
++  - id: producer-id-and-epoch
++    kind: dataObject
++    name: Producer ID and epoch
++    status: current
++    description: ProducerIdAndEpoch value type pairing the current producer
++      identifier (long producerId) with its generation epoch (short epoch). Used
++      by the idempotence tracker to stamp produce batches, allowing brokers to
++      recognize and deduplicate duplicate requests from the same producer
++      (clients/common/utils/ProducerIdAndEpoch.java).
+ relationships:
+   - id: cluster-composes-controller-quorum
+     kind: composition
+@@ -428,3 +447,25 @@ relationships:
+     content: AlterPartition ISR change requests
+     description: The broker sends ISR changes to the controller, which commits the
+       new ISR to the metadata log.
++  - id: producer-client-composes-idempotence-tracker
++    kind: composition
++    from: producer-client
++    to: producer-idempotence-tracker
++    description: The producer client embeds the idempotence tracker to manage
++      sequence numbers for each partition and stamp produce batches with the
++      current producer ID and epoch.
++  - id: idempotence-tracker-maintains-id-and-epoch
++    kind: access
++    from: producer-idempotence-tracker
++    to: producer-id-and-epoch
++    mode: read-write
++    description: The idempotence tracker maintains the current producer ID and
++      epoch, updating the epoch when a new producer identity is obtained.
++  - id: idempotence-tracker-stamps-batches
++    kind: flow
++    from: producer-idempotence-tracker
++    to: producer-client
++    content: Producer ID, epoch, and sequence numbers stamped on batches
++    description: The idempotence tracker attaches the producer ID, epoch, and
++      per-partition sequence numbers to each produce batch before it is sent,
++      enabling brokers to detect and deduplicate duplicate requests.
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index e411fc8..72f69ec 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -108,6 +108,12 @@ mappings:
+   - native: kafka#coordinator-manages-offsets
+     external: coordinatorManagesOffsets
+     type: relationship
++  - native: kafka#idempotence-tracker-maintains-id-and-epoch
++    external: idempotenceTrackerMaintainsIdAndEpoch
++    type: relationship
++  - native: kafka#idempotence-tracker-stamps-batches
++    external: idempotenceTrackerStampsBatches
++    type: relationship
+   - native: kafka#group-aggregates-consumer
+     external: groupAggregatesConsumer
+     type: relationship
+@@ -162,6 +168,15 @@ mappings:
+   - native: kafka#producer-client
+     external: producerClient
+     type: concept
++  - native: kafka#producer-client-composes-idempotence-tracker
++    external: producerClientComposesIdempotenceTracker
++    type: relationship
++  - native: kafka#producer-id-and-epoch
++    external: producerIdAndEpoch
++    type: concept
++  - native: kafka#producer-idempotence-tracker
++    external: producerIdempotenceTracker
++    type: concept
+   - native: kafka#producer-sends-records
+     external: producerSendsRecords
+     type: relationship
+diff --git a/.yarramate/projections/produce-path.yaml b/.yarramate/projections/produce-path.yaml
+index 5427edb..d6916a4 100644
+--- a/.yarramate/projections/produce-path.yaml
++++ b/.yarramate/projections/produce-path.yaml
+@@ -4,6 +4,8 @@ version: "1.0"
+ query:
+   subjects:
+     - kafka#producer-client
++    - kafka#producer-idempotence-tracker
++    - kafka#producer-id-and-epoch
+     - kafka#broker
+     - kafka#partition-log
+     - kafka#log-segment
+diff --git a/.yarramate/projections/system-overview.yaml b/.yarramate/projections/system-overview.yaml
+index 61f4e1e..c3e1ecc 100644
+--- a/.yarramate/projections/system-overview.yaml
++++ b/.yarramate/projections/system-overview.yaml
+@@ -29,10 +29,13 @@ query:
+     - kafka#cluster-metadata-cache
+     - kafka#consumer-group
+     - kafka#consumer-offsets
++    - kafka#producer-idempotence-tracker
++    - kafka#producer-id-and-epoch
+   relationships: between
+ presentation:
+   title: Kafka system overview
+   description: >-
+     Repository orientation: the Kafka cluster (KRaft), its broker and controller
+-    nodes, the client libraries, the topic/partition/replication model, on-disk
+-    log storage, the metadata log, and consumer-group state — all 26 concepts.
++    nodes, the client libraries including producer idempotence tracking, the
++    topic/partition/replication model, on-disk log storage, the metadata log, and
++    consumer-group state — all 28 concepts.

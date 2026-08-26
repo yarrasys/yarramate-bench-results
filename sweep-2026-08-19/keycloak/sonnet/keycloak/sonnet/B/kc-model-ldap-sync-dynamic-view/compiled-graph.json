@@ -1,0 +1,3948 @@
+{
+  "format": "yarramate/graph/v2",
+  "profiles": [
+    "yarramate/core@0.1"
+  ],
+  "documents": [
+    {
+      "id": "keycloak",
+      "source": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "keycloak#account-service",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#account-service-serves-end-user",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#admin-rest-api",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#admin-rest-api-serves-administrator",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#administrator",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#auth-engine-looks-up-user",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#auth-engine-returns-to-oidc",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#auth-engine-uses-federation",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#authentication-flow-engine",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#authorization-resource",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#authorization-service",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#broker-maps-user",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#broker-redirects-to-idp",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#broker-returns-to-oidc",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#cache-fronts-store",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#client",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#client-application",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#client-requests-oidc",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#client-scope",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#credential",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#db-serves-store",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#end-user",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#enforcer-checks-authz",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#enforcer-protects-client",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#external-idp",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#federation-looks-up-ldap",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#federation-syncs-store",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#group",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#identity-broker",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#idp-returns-identity",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#infinispan-cache",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#jpa-store",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#keycloak-server",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#ldap-directory",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#oidc-brokers-login",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#oidc-endpoint-serves-clients",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#oidc-hands-to-auth-engine",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#oidc-issues-token",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#oidc-protocol-endpoint",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#policy-enforcer",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#protocol-mapper",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#protocol-mapper-serves-token",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#realm",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#relational-database",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#role",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#saml-endpoint-serves-clients",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#saml-protocol-endpoint",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#server-composes-account-service",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#server-composes-admin-rest-api",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#server-composes-auth-engine",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#server-composes-authorization-service",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#server-composes-cache",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#server-composes-identity-broker",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#server-composes-jpa-store",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#server-composes-oidc-endpoint",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#server-composes-protocol-mapper",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#server-composes-saml-endpoint",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#server-composes-spi-model",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#server-composes-token-service",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#server-composes-user-federation",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#spi-provider-model",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#spi-serves-auth-engine",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#spi-serves-broker",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#spi-serves-protocol-mapper",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#spi-serves-user-federation",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#store-manages-authz-resource",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#store-manages-client",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#store-manages-client-scope",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#store-manages-credential",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#store-manages-group",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#store-manages-realm",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#store-manages-role",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#store-manages-session",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#store-manages-user",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#store-serves-account",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#store-serves-admin-rest",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#store-serves-authz",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#store-serves-token-service",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#token-issued-to-client",
+      "type": "relationship"
+    },
+    {
+      "id": "keycloak#token-service",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#user",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#user-federation",
+      "type": "concept"
+    },
+    {
+      "id": "keycloak#user-session",
+      "type": "concept"
+    }
+  ],
+  "claims": [
+    {
+      "id": "keycloak#account-service-serves-end-user",
+      "subject": "keycloak#account-service",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "keycloak#end-user"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/16",
+        "line": 302,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#account-service-serves-end-user~description",
+      "subject": "keycloak#account-service-serves-end-user",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "End users manage their own profile, credentials, and sessions through the account console."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/16/description",
+        "line": 306,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#account-service~description",
+      "subject": "keycloak#account-service",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "End-user self-service surface (AccountLoader / AccountRestService) for profile, credentials, sessions, and consent, served under the realm."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/8/description",
+        "line": 71,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#account-service~kind",
+      "subject": "keycloak#account-service",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/8/kind",
+        "line": 68,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#account-service~name",
+      "subject": "keycloak#account-service",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Account console and Account REST API"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/8/name",
+        "line": 69,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#account-service~status",
+      "subject": "keycloak#account-service",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/8/status",
+        "line": 70,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#admin-rest-api-serves-administrator",
+      "subject": "keycloak#admin-rest-api",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "keycloak#administrator"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/15",
+        "line": 297,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#admin-rest-api-serves-administrator~description",
+      "subject": "keycloak#admin-rest-api-serves-administrator",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Administrators manage the server through the Admin Console and Admin REST API."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/15/description",
+        "line": 301,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#admin-rest-api~description",
+      "subject": "keycloak#admin-rest-api",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Administration surface rooted at /admin (AdminRoot): the Admin REST API under /admin/realms plus the React Admin Console SPA it serves."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/7/description",
+        "line": 64,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#admin-rest-api~kind",
+      "subject": "keycloak#admin-rest-api",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/7/kind",
+        "line": 61,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#admin-rest-api~name",
+      "subject": "keycloak#admin-rest-api",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Admin Console and Admin REST API"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/7/name",
+        "line": 62,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#admin-rest-api~status",
+      "subject": "keycloak#admin-rest-api",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/7/status",
+        "line": 63,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#administrator~description",
+      "subject": "keycloak#administrator",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Person who manages realms, clients, users, roles, identity providers, and authorization policy through the Admin Console and Admin REST API."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/2/description",
+        "line": 25,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#administrator~kind",
+      "subject": "keycloak#administrator",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#businessActor"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/2/kind",
+        "line": 22,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#administrator~name",
+      "subject": "keycloak#administrator",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Administrator"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/2/name",
+        "line": 23,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#administrator~status",
+      "subject": "keycloak#administrator",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/2/status",
+        "line": 24,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#auth-engine-looks-up-user",
+      "subject": "keycloak#authentication-flow-engine",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "keycloak#jpa-store"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/39",
+        "line": 426,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#auth-engine-looks-up-user~content",
+      "subject": "keycloak#auth-engine-looks-up-user",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "User lookup and credential validation"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/39/content",
+        "line": 430,
+        "column": 14
+      }
+    },
+    {
+      "id": "keycloak#auth-engine-looks-up-user~description",
+      "subject": "keycloak#auth-engine-looks-up-user",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The flow resolves the local user and validates its stored credentials."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/39/description",
+        "line": 431,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#auth-engine-returns-to-oidc",
+      "subject": "keycloak#authentication-flow-engine",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "keycloak#oidc-protocol-endpoint"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/41",
+        "line": 438,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#auth-engine-returns-to-oidc~content",
+      "subject": "keycloak#auth-engine-returns-to-oidc",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Authenticated session and authorization code"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/41/content",
+        "line": 442,
+        "column": 14
+      }
+    },
+    {
+      "id": "keycloak#auth-engine-returns-to-oidc~description",
+      "subject": "keycloak#auth-engine-returns-to-oidc",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "On success the flow completes and an authorization code is issued back to the protocol endpoint."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/41/description",
+        "line": 443,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#auth-engine-uses-federation",
+      "subject": "keycloak#authentication-flow-engine",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "keycloak#user-federation"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/40",
+        "line": 432,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#auth-engine-uses-federation~content",
+      "subject": "keycloak#auth-engine-uses-federation",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Federated credential check"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/40/content",
+        "line": 436,
+        "column": 14
+      }
+    },
+    {
+      "id": "keycloak#auth-engine-uses-federation~description",
+      "subject": "keycloak#auth-engine-uses-federation",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "For federated users the flow validates credentials through the user-federation bridge."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/40/description",
+        "line": 437,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#authentication-flow-engine~description",
+      "subject": "keycloak#authentication-flow-engine",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Executes configurable authentication flows (LoginActionsService, AuthenticationProcessor, DefaultAuthenticationFlow): renders the login forms, validates credentials, and completes or restarts the login."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/9/description",
+        "line": 78,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#authentication-flow-engine~kind",
+      "subject": "keycloak#authentication-flow-engine",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/9/kind",
+        "line": 75,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#authentication-flow-engine~name",
+      "subject": "keycloak#authentication-flow-engine",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Authentication flow engine"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/9/name",
+        "line": 76,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#authentication-flow-engine~status",
+      "subject": "keycloak#authentication-flow-engine",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/9/status",
+        "line": 77,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#authorization-resource~description",
+      "subject": "keycloak#authorization-resource",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "The authorization data objects (ResourceEntity, ScopeEntity, PolicyEntity) that define protected resources, their scopes, and the policies governing access to them."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/29/description",
+        "line": 226,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#authorization-resource~kind",
+      "subject": "keycloak#authorization-resource",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/29/kind",
+        "line": 223,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#authorization-resource~name",
+      "subject": "keycloak#authorization-resource",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Authorization resource, scope, and policy"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/29/name",
+        "line": 224,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#authorization-resource~status",
+      "subject": "keycloak#authorization-resource",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/29/status",
+        "line": 225,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#authorization-service~description",
+      "subject": "keycloak#authorization-service",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Fine-grained authorization services (services/authorization, AuthorizationService, Protection API) over resources, scopes, and policies persisted as authorization entities."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/13/description",
+        "line": 109,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#authorization-service~kind",
+      "subject": "keycloak#authorization-service",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/13/kind",
+        "line": 106,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#authorization-service~name",
+      "subject": "keycloak#authorization-service",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Authorization services"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/13/name",
+        "line": 107,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#authorization-service~status",
+      "subject": "keycloak#authorization-service",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/13/status",
+        "line": 108,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#broker-maps-user",
+      "subject": "keycloak#identity-broker",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "keycloak#jpa-store"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/47",
+        "line": 476,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#broker-maps-user~content",
+      "subject": "keycloak#broker-maps-user",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Realm user mapping and provisioning"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/47/content",
+        "line": 480,
+        "column": 14
+      }
+    },
+    {
+      "id": "keycloak#broker-maps-user~description",
+      "subject": "keycloak#broker-maps-user",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The broker maps the returned identity onto an existing or newly provisioned realm user."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/47/description",
+        "line": 481,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#broker-redirects-to-idp",
+      "subject": "keycloak#identity-broker",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "keycloak#external-idp"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/45",
+        "line": 464,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#broker-redirects-to-idp~content",
+      "subject": "keycloak#broker-redirects-to-idp",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Redirect to external identity provider"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/45/content",
+        "line": 468,
+        "column": 14
+      }
+    },
+    {
+      "id": "keycloak#broker-redirects-to-idp~description",
+      "subject": "keycloak#broker-redirects-to-idp",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The broker redirects the user to the configured external identity provider."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/45/description",
+        "line": 469,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#broker-returns-to-oidc",
+      "subject": "keycloak#identity-broker",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "keycloak#oidc-protocol-endpoint"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/48",
+        "line": 482,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#broker-returns-to-oidc~content",
+      "subject": "keycloak#broker-returns-to-oidc",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Brokered authentication complete"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/48/content",
+        "line": 486,
+        "column": 14
+      }
+    },
+    {
+      "id": "keycloak#broker-returns-to-oidc~description",
+      "subject": "keycloak#broker-returns-to-oidc",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The broker completes the first/post-broker login flow and hands control back to the protocol endpoint."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/48/description",
+        "line": 487,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#cache-fronts-store",
+      "subject": "keycloak#infinispan-cache",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "keycloak#jpa-store"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/36",
+        "line": 406,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#cache-fronts-store~content",
+      "subject": "keycloak#cache-fronts-store",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Cache-miss realm, user, and session lookups"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/36/content",
+        "line": 410,
+        "column": 14
+      }
+    },
+    {
+      "id": "keycloak#cache-fronts-store~description",
+      "subject": "keycloak#cache-fronts-store",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "On a cache miss the Infinispan cache delegates realm/user/session lookups to the JPA store."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/36/description",
+        "line": 411,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#client-application~description",
+      "subject": "keycloak#client-application",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "External application (OIDC or SAML relying party) that delegates authentication to Keycloak and consumes issued tokens or assertions."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/1/description",
+        "line": 18,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#client-application~kind",
+      "subject": "keycloak#client-application",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/1/kind",
+        "line": 15,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#client-application~name",
+      "subject": "keycloak#client-application",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Client application / relying party"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/1/name",
+        "line": 16,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#client-application~status",
+      "subject": "keycloak#client-application",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/1/status",
+        "line": 17,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#client-requests-oidc",
+      "subject": "keycloak#client-application",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "keycloak#oidc-protocol-endpoint"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/37",
+        "line": 414,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#client-requests-oidc~content",
+      "subject": "keycloak#client-requests-oidc",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "OIDC authorization and token requests"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/37/content",
+        "line": 418,
+        "column": 14
+      }
+    },
+    {
+      "id": "keycloak#client-requests-oidc~description",
+      "subject": "keycloak#client-requests-oidc",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The client application redirects the user to, and exchanges codes at, the OIDC endpoints."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/37/description",
+        "line": 419,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#client-scope~description",
+      "subject": "keycloak#client-scope",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "A reusable OAuth/OIDC scope (ClientScopeModel) mapping to a bundle of roles and protocol-mapper claims."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/23/description",
+        "line": 185,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#client-scope~kind",
+      "subject": "keycloak#client-scope",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/23/kind",
+        "line": 182,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#client-scope~name",
+      "subject": "keycloak#client-scope",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Client scope"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/23/name",
+        "line": 183,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#client-scope~status",
+      "subject": "keycloak#client-scope",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/23/status",
+        "line": 184,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#client~description",
+      "subject": "keycloak#client",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "A client / relying party (ClientModel) with its protocol, redirect URIs, scopes, and secrets."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/22/description",
+        "line": 178,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#client~kind",
+      "subject": "keycloak#client",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/22/kind",
+        "line": 175,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#client~name",
+      "subject": "keycloak#client",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Client"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/22/name",
+        "line": 176,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#client~status",
+      "subject": "keycloak#client",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/22/status",
+        "line": 177,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#credential~description",
+      "subject": "keycloak#credential",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "A stored user credential (UserCredentialModel) such as a password, OTP, or WebAuthn/passkey public key."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/28/description",
+        "line": 219,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#credential~kind",
+      "subject": "keycloak#credential",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/28/kind",
+        "line": 216,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#credential~name",
+      "subject": "keycloak#credential",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Credential"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/28/name",
+        "line": 217,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#credential~status",
+      "subject": "keycloak#credential",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/28/status",
+        "line": 218,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#db-serves-store",
+      "subject": "keycloak#relational-database",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "keycloak#jpa-store"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/17",
+        "line": 309,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#db-serves-store~description",
+      "subject": "keycloak#db-serves-store",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The relational database provides persistence; the JPA store issues all SQL."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/17/description",
+        "line": 313,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#end-user~description",
+      "subject": "keycloak#end-user",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Person who authenticates through Keycloak to obtain access to a client application, and who manages their own account through the account console."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/0/description",
+        "line": 10,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#end-user~kind",
+      "subject": "keycloak#end-user",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#businessActor"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/0/kind",
+        "line": 7,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#end-user~name",
+      "subject": "keycloak#end-user",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "End user"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/0/name",
+        "line": 8,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#end-user~status",
+      "subject": "keycloak#end-user",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/0/status",
+        "line": 9,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#enforcer-checks-authz",
+      "subject": "keycloak#policy-enforcer",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "keycloak#authorization-service"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/52",
+        "line": 512,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#enforcer-checks-authz~content",
+      "subject": "keycloak#enforcer-checks-authz",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Permission and policy decisions"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/52/content",
+        "line": 516,
+        "column": 14
+      }
+    },
+    {
+      "id": "keycloak#enforcer-checks-authz~description",
+      "subject": "keycloak#enforcer-checks-authz",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The enforcer obtains permission and policy decisions from the authorization services."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/52/description",
+        "line": 517,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#enforcer-protects-client",
+      "subject": "keycloak#policy-enforcer",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "keycloak#client-application"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/51",
+        "line": 504,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#enforcer-protects-client~description",
+      "subject": "keycloak#enforcer-protects-client",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The policy enforcer mediates access to the application's protected resources; whether any given deployment embeds it is not observable from this server repository."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/51/description",
+        "line": 508,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#external-idp~description",
+      "subject": "keycloak#external-idp",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "External identity provider (for example Google, GitHub, or a SAML/OIDC IdP) used for brokered login through Keycloak's identity broker."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/3/description",
+        "line": 32,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#external-idp~kind",
+      "subject": "keycloak#external-idp",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/3/kind",
+        "line": 29,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#external-idp~name",
+      "subject": "keycloak#external-idp",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "External identity provider"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/3/name",
+        "line": 30,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#external-idp~status",
+      "subject": "keycloak#external-idp",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/3/status",
+        "line": 31,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#federation-looks-up-ldap",
+      "subject": "keycloak#user-federation",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "keycloak#ldap-directory"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/49",
+        "line": 490,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#federation-looks-up-ldap~content",
+      "subject": "keycloak#federation-looks-up-ldap",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Federated user and credential lookups"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/49/content",
+        "line": 494,
+        "column": 14
+      }
+    },
+    {
+      "id": "keycloak#federation-looks-up-ldap~description",
+      "subject": "keycloak#federation-looks-up-ldap",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The federation bridge queries and validates users against the LDAP/Active Directory server."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/49/description",
+        "line": 495,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#federation-syncs-store",
+      "subject": "keycloak#user-federation",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "keycloak#jpa-store"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/50",
+        "line": 496,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#federation-syncs-store~content",
+      "subject": "keycloak#federation-syncs-store",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Imported and synced federated users"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/50/content",
+        "line": 500,
+        "column": 14
+      }
+    },
+    {
+      "id": "keycloak#federation-syncs-store~description",
+      "subject": "keycloak#federation-syncs-store",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "When import synchronization is enabled, federated users are written back into the local store."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/50/description",
+        "line": 501,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#group~description",
+      "subject": "keycloak#group",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "A group (GroupModel) that organizes users and carries role mappings."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/26/description",
+        "line": 206,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#group~kind",
+      "subject": "keycloak#group",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/26/kind",
+        "line": 203,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#group~name",
+      "subject": "keycloak#group",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Group"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/26/name",
+        "line": 204,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#group~status",
+      "subject": "keycloak#group",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/26/status",
+        "line": 205,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#identity-broker~description",
+      "subject": "keycloak#identity-broker",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Brokers login to external identity providers (IdentityBrokerService and the broker/oidc, broker/saml, and social provider packages), mapping a returned identity onto a realm user."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/11/description",
+        "line": 93,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#identity-broker~kind",
+      "subject": "keycloak#identity-broker",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/11/kind",
+        "line": 90,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#identity-broker~name",
+      "subject": "keycloak#identity-broker",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Identity broker"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/11/name",
+        "line": 91,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#identity-broker~status",
+      "subject": "keycloak#identity-broker",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/11/status",
+        "line": 92,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#idp-returns-identity",
+      "subject": "keycloak#external-idp",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "keycloak#identity-broker"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/46",
+        "line": 470,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#idp-returns-identity~content",
+      "subject": "keycloak#idp-returns-identity",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Authenticated identity"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/46/content",
+        "line": 474,
+        "column": 14
+      }
+    },
+    {
+      "id": "keycloak#idp-returns-identity~description",
+      "subject": "keycloak#idp-returns-identity",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The external provider returns an authenticated identity to the broker callback."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/46/description",
+        "line": 475,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#infinispan-cache~description",
+      "subject": "keycloak#infinispan-cache",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "The Infinispan-backed cache (model/infinispan) that fronts the store for realm, user, and session lookups on the hot path."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/20/description",
+        "line": 162,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#infinispan-cache~kind",
+      "subject": "keycloak#infinispan-cache",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#systemSoftware"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/20/kind",
+        "line": 159,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#infinispan-cache~name",
+      "subject": "keycloak#infinispan-cache",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Infinispan cache"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/20/name",
+        "line": 160,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#infinispan-cache~status",
+      "subject": "keycloak#infinispan-cache",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/20/status",
+        "line": 161,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#jpa-store~description",
+      "subject": "keycloak#jpa-store",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "The JPA-backed model store (model/jpa) whose providers (JpaRealmProvider, JpaUserProvider, JpaClientProvider) own all persistence of the domain model."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/19/description",
+        "line": 155,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#jpa-store~kind",
+      "subject": "keycloak#jpa-store",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/19/kind",
+        "line": 152,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#jpa-store~name",
+      "subject": "keycloak#jpa-store",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "JPA model store"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/19/name",
+        "line": 153,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#jpa-store~status",
+      "subject": "keycloak#jpa-store",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/19/status",
+        "line": 154,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#keycloak-server~description",
+      "subject": "keycloak#keycloak-server",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "The Quarkus server process (quarkus/runtime KeycloakMain, QuarkusKeycloakApplication) that hosts the JAX-RS application, the session factory, and every internal service as one running server."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/6/description",
+        "line": 56,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#keycloak-server~kind",
+      "subject": "keycloak#keycloak-server",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/6/kind",
+        "line": 53,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#keycloak-server~name",
+      "subject": "keycloak#keycloak-server",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Keycloak server"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/6/name",
+        "line": 54,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#keycloak-server~status",
+      "subject": "keycloak#keycloak-server",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/6/status",
+        "line": 55,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#ldap-directory~description",
+      "subject": "keycloak#ldap-directory",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "External directory server (LDAP or Active Directory) that stores user accounts and credentials and is consumed by Keycloak's user-federation bridge."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/4/description",
+        "line": 39,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#ldap-directory~kind",
+      "subject": "keycloak#ldap-directory",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#systemSoftware"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/4/kind",
+        "line": 36,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#ldap-directory~name",
+      "subject": "keycloak#ldap-directory",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "LDAP / Active Directory server"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/4/name",
+        "line": 37,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#ldap-directory~status",
+      "subject": "keycloak#ldap-directory",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/4/status",
+        "line": 38,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#oidc-brokers-login",
+      "subject": "keycloak#oidc-protocol-endpoint",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "keycloak#identity-broker"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/44",
+        "line": 458,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#oidc-brokers-login~content",
+      "subject": "keycloak#oidc-brokers-login",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Broker-login request"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/44/content",
+        "line": 462,
+        "column": 14
+      }
+    },
+    {
+      "id": "keycloak#oidc-brokers-login~description",
+      "subject": "keycloak#oidc-brokers-login",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The protocol endpoint routes the login through the identity broker to an external provider."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/44/description",
+        "line": 463,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#oidc-endpoint-serves-clients",
+      "subject": "keycloak#oidc-protocol-endpoint",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "keycloak#client-application"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/13",
+        "line": 287,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#oidc-endpoint-serves-clients~description",
+      "subject": "keycloak#oidc-endpoint-serves-clients",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Client applications and relying parties authenticate and obtain tokens over the OIDC/OAuth 2.0 endpoints."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/13/description",
+        "line": 291,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#oidc-hands-to-auth-engine",
+      "subject": "keycloak#oidc-protocol-endpoint",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "keycloak#authentication-flow-engine"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/38",
+        "line": 420,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#oidc-hands-to-auth-engine~content",
+      "subject": "keycloak#oidc-hands-to-auth-engine",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Login handoff"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/38/content",
+        "line": 424,
+        "column": 14
+      }
+    },
+    {
+      "id": "keycloak#oidc-hands-to-auth-engine~description",
+      "subject": "keycloak#oidc-hands-to-auth-engine",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The protocol endpoint hands authentication off to the configured login flow."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/38/description",
+        "line": 425,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#oidc-issues-token",
+      "subject": "keycloak#oidc-protocol-endpoint",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "keycloak#token-service"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/42",
+        "line": 444,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#oidc-issues-token~content",
+      "subject": "keycloak#oidc-issues-token",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Code exchange and token minting"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/42/content",
+        "line": 448,
+        "column": 14
+      }
+    },
+    {
+      "id": "keycloak#oidc-issues-token~description",
+      "subject": "keycloak#oidc-issues-token",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The token endpoint exchanges the code for access, ID, and refresh tokens."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/42/description",
+        "line": 449,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#oidc-protocol-endpoint~description",
+      "subject": "keycloak#oidc-protocol-endpoint",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "The OIDC protocol service under /realms/{realm}/protocol/openid-connect (OIDCLoginProtocolService) exposing authorization, token, userinfo, logout, introspection, and revocation endpoints and the OAuth 2.0 grant types."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/17/description",
+        "line": 140,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#oidc-protocol-endpoint~kind",
+      "subject": "keycloak#oidc-protocol-endpoint",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/17/kind",
+        "line": 137,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#oidc-protocol-endpoint~name",
+      "subject": "keycloak#oidc-protocol-endpoint",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "OpenID Connect / OAuth 2.0 endpoint"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/17/name",
+        "line": 138,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#oidc-protocol-endpoint~status",
+      "subject": "keycloak#oidc-protocol-endpoint",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/17/status",
+        "line": 139,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#policy-enforcer~description",
+      "subject": "keycloak#policy-enforcer",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Client-side enforcement of resource permissions, evidenced by the PolicyEnforcerConfig, AuthorizationContext, and the authz/client library; the enforcer runtime runs inside protected applications."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/14/description",
+        "line": 117,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#policy-enforcer~kind",
+      "subject": "keycloak#policy-enforcer",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/14/kind",
+        "line": 114,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#policy-enforcer~name",
+      "subject": "keycloak#policy-enforcer",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Policy enforcer"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/14/name",
+        "line": 115,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#policy-enforcer~status",
+      "subject": "keycloak#policy-enforcer",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/14/status",
+        "line": 116,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#protocol-mapper-serves-token",
+      "subject": "keycloak#protocol-mapper",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "keycloak#token-service"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/26",
+        "line": 352,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#protocol-mapper-serves-token~description",
+      "subject": "keycloak#protocol-mapper-serves-token",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "Protocol mappers supply the claims and attributes placed into issued tokens."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/26/description",
+        "line": 356,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#protocol-mapper~description",
+      "subject": "keycloak#protocol-mapper",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "SPI mappers (protocol/oidc/mappers, AbstractOIDCProtocolMapper) that transform user/role/session data into token claims and SAML attributes."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/15/description",
+        "line": 125,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#protocol-mapper~kind",
+      "subject": "keycloak#protocol-mapper",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/15/kind",
+        "line": 122,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#protocol-mapper~name",
+      "subject": "keycloak#protocol-mapper",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Protocol mappers"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/15/name",
+        "line": 123,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#protocol-mapper~status",
+      "subject": "keycloak#protocol-mapper",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/15/status",
+        "line": 124,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#realm~description",
+      "subject": "keycloak#realm",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "A tenant's configuration scope (RealmModel) owning its clients, users, roles, groups, identity providers, and authentication flows."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/21/description",
+        "line": 171,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#realm~kind",
+      "subject": "keycloak#realm",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/21/kind",
+        "line": 168,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#realm~name",
+      "subject": "keycloak#realm",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Realm"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/21/name",
+        "line": 169,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#realm~status",
+      "subject": "keycloak#realm",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/21/status",
+        "line": 170,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#relational-database~description",
+      "subject": "keycloak#relational-database",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "External relational database (PostgreSQL, MariaDB/MySQL, MSSQL, Oracle, or DB2) that persists the Keycloak domain model through the JPA store."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/5/description",
+        "line": 47,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#relational-database~kind",
+      "subject": "keycloak#relational-database",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#systemSoftware"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/5/kind",
+        "line": 44,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#relational-database~name",
+      "subject": "keycloak#relational-database",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Relational database"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/5/name",
+        "line": 45,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#relational-database~status",
+      "subject": "keycloak#relational-database",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/5/status",
+        "line": 46,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#role~description",
+      "subject": "keycloak#role",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "A role (RoleModel) assignable to users, groups, or clients and mapped into token claims."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/25/description",
+        "line": 199,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#role~kind",
+      "subject": "keycloak#role",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/25/kind",
+        "line": 196,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#role~name",
+      "subject": "keycloak#role",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Role"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/25/name",
+        "line": 197,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#role~status",
+      "subject": "keycloak#role",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/25/status",
+        "line": 198,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#saml-endpoint-serves-clients",
+      "subject": "keycloak#saml-protocol-endpoint",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "keycloak#client-application"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/14",
+        "line": 292,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#saml-endpoint-serves-clients~description",
+      "subject": "keycloak#saml-endpoint-serves-clients",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "SAML relying parties consume SSO and single-logout over the SAML 2.0 endpoints."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/14/description",
+        "line": 296,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#saml-protocol-endpoint~description",
+      "subject": "keycloak#saml-protocol-endpoint",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "The SAML 2.0 protocol service (SamlService, SamlProtocol) handling authentication, artifact resolution, single logout, and IdP metadata."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/18/description",
+        "line": 148,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#saml-protocol-endpoint~kind",
+      "subject": "keycloak#saml-protocol-endpoint",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/18/kind",
+        "line": 145,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#saml-protocol-endpoint~name",
+      "subject": "keycloak#saml-protocol-endpoint",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "SAML 2.0 endpoint"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/18/name",
+        "line": 146,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#saml-protocol-endpoint~status",
+      "subject": "keycloak#saml-protocol-endpoint",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/18/status",
+        "line": 147,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#server-composes-account-service",
+      "subject": "keycloak#keycloak-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "keycloak#account-service"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/7",
+        "line": 261,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#server-composes-admin-rest-api",
+      "subject": "keycloak#keycloak-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "keycloak#admin-rest-api"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/6",
+        "line": 257,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#server-composes-auth-engine",
+      "subject": "keycloak#keycloak-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "keycloak#authentication-flow-engine"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/2",
+        "line": 241,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#server-composes-authorization-service",
+      "subject": "keycloak#keycloak-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "keycloak#authorization-service"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/8",
+        "line": 265,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#server-composes-cache",
+      "subject": "keycloak#keycloak-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "keycloak#infinispan-cache"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/11",
+        "line": 277,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#server-composes-identity-broker",
+      "subject": "keycloak#keycloak-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "keycloak#identity-broker"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/4",
+        "line": 249,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#server-composes-jpa-store",
+      "subject": "keycloak#keycloak-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "keycloak#jpa-store"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/9",
+        "line": 269,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#server-composes-oidc-endpoint",
+      "subject": "keycloak#keycloak-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "keycloak#oidc-protocol-endpoint"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/0",
+        "line": 233,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#server-composes-protocol-mapper",
+      "subject": "keycloak#keycloak-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "keycloak#protocol-mapper"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/12",
+        "line": 281,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#server-composes-saml-endpoint",
+      "subject": "keycloak#keycloak-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "keycloak#saml-protocol-endpoint"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/1",
+        "line": 237,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#server-composes-spi-model",
+      "subject": "keycloak#keycloak-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "keycloak#spi-provider-model"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/10",
+        "line": 273,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#server-composes-token-service",
+      "subject": "keycloak#keycloak-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "keycloak#token-service"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/3",
+        "line": 245,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#server-composes-user-federation",
+      "subject": "keycloak#keycloak-server",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "keycloak#user-federation"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/5",
+        "line": 253,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#spi-provider-model~description",
+      "subject": "keycloak#spi-provider-model",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "The Provider / ProviderFactory / Spi extension model (server-spi) that authenticators, storage providers, identity providers, and protocol mappers implement to plug into the server."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/16/description",
+        "line": 132,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#spi-provider-model~kind",
+      "subject": "keycloak#spi-provider-model",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/16/kind",
+        "line": 129,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#spi-provider-model~name",
+      "subject": "keycloak#spi-provider-model",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "SPI provider model"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/16/name",
+        "line": 130,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#spi-provider-model~status",
+      "subject": "keycloak#spi-provider-model",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/16/status",
+        "line": 131,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#spi-serves-auth-engine",
+      "subject": "keycloak#spi-provider-model",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "keycloak#authentication-flow-engine"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/22",
+        "line": 332,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#spi-serves-auth-engine~description",
+      "subject": "keycloak#spi-serves-auth-engine",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The Authenticator SPI lets flows plug in custom authentication steps."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/22/description",
+        "line": 336,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#spi-serves-broker",
+      "subject": "keycloak#spi-provider-model",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "keycloak#identity-broker"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/24",
+        "line": 342,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#spi-serves-broker~description",
+      "subject": "keycloak#spi-serves-broker",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The IdentityProvider SPI lets custom external identity providers plug in."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/24/description",
+        "line": 346,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#spi-serves-protocol-mapper",
+      "subject": "keycloak#spi-provider-model",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "keycloak#protocol-mapper"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/25",
+        "line": 347,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#spi-serves-protocol-mapper~description",
+      "subject": "keycloak#spi-serves-protocol-mapper",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The ProtocolMapper SPI lets custom claim mappers plug in."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/25/description",
+        "line": 351,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#spi-serves-user-federation",
+      "subject": "keycloak#spi-provider-model",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "keycloak#user-federation"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/23",
+        "line": 337,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#spi-serves-user-federation~description",
+      "subject": "keycloak#spi-serves-user-federation",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The UserStorageProvider SPI lets custom storage backends plug in."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/23/description",
+        "line": 341,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#store-manages-authz-resource",
+      "subject": "keycloak#jpa-store",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "keycloak#authorization-resource"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/35",
+        "line": 399,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#store-manages-authz-resource~mode",
+      "subject": "keycloak#store-manages-authz-resource",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/35/mode",
+        "line": 403,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#store-manages-client",
+      "subject": "keycloak#jpa-store",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "keycloak#client"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/28",
+        "line": 364,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#store-manages-client-scope",
+      "subject": "keycloak#jpa-store",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "keycloak#client-scope"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/29",
+        "line": 369,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#store-manages-client-scope~mode",
+      "subject": "keycloak#store-manages-client-scope",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/29/mode",
+        "line": 373,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#store-manages-client~mode",
+      "subject": "keycloak#store-manages-client",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/28/mode",
+        "line": 368,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#store-manages-credential",
+      "subject": "keycloak#jpa-store",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "keycloak#credential"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/34",
+        "line": 394,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#store-manages-credential~mode",
+      "subject": "keycloak#store-manages-credential",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/34/mode",
+        "line": 398,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#store-manages-group",
+      "subject": "keycloak#jpa-store",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "keycloak#group"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/32",
+        "line": 384,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#store-manages-group~mode",
+      "subject": "keycloak#store-manages-group",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/32/mode",
+        "line": 388,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#store-manages-realm",
+      "subject": "keycloak#jpa-store",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "keycloak#realm"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/27",
+        "line": 359,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#store-manages-realm~mode",
+      "subject": "keycloak#store-manages-realm",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/27/mode",
+        "line": 363,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#store-manages-role",
+      "subject": "keycloak#jpa-store",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "keycloak#role"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/31",
+        "line": 379,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#store-manages-role~mode",
+      "subject": "keycloak#store-manages-role",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/31/mode",
+        "line": 383,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#store-manages-session",
+      "subject": "keycloak#jpa-store",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "keycloak#user-session"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/33",
+        "line": 389,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#store-manages-session~mode",
+      "subject": "keycloak#store-manages-session",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/33/mode",
+        "line": 393,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#store-manages-user",
+      "subject": "keycloak#jpa-store",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "keycloak#user"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/30",
+        "line": 374,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#store-manages-user~mode",
+      "subject": "keycloak#store-manages-user",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/30/mode",
+        "line": 378,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#store-serves-account",
+      "subject": "keycloak#jpa-store",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "keycloak#account-service"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/19",
+        "line": 318,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#store-serves-admin-rest",
+      "subject": "keycloak#jpa-store",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "keycloak#admin-rest-api"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/18",
+        "line": 314,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#store-serves-authz",
+      "subject": "keycloak#jpa-store",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "keycloak#authorization-service"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/20",
+        "line": 322,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#store-serves-token-service",
+      "subject": "keycloak#jpa-store",
+      "predicate": "yarramate/core@0.1#serving",
+      "object": {
+        "ref": "keycloak#token-service"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/21",
+        "line": 326,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#token-issued-to-client",
+      "subject": "keycloak#token-service",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "keycloak#client-application"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/43",
+        "line": 450,
+        "column": 5
+      }
+    },
+    {
+      "id": "keycloak#token-issued-to-client~content",
+      "subject": "keycloak#token-issued-to-client",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Access, ID, and refresh tokens"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/43/content",
+        "line": 454,
+        "column": 14
+      }
+    },
+    {
+      "id": "keycloak#token-issued-to-client~description",
+      "subject": "keycloak#token-issued-to-client",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The minted tokens (or SAML assertions) are returned to the client application."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/relationships/43/description",
+        "line": 455,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#token-service~description",
+      "subject": "keycloak#token-service",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Mints, refreshes, introspects, and revokes OIDC access/ID/refresh tokens and SAML assertions (TokenManager), invoked by the protocol endpoints."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/10/description",
+        "line": 86,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#token-service~kind",
+      "subject": "keycloak#token-service",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/10/kind",
+        "line": 83,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#token-service~name",
+      "subject": "keycloak#token-service",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Token service"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/10/name",
+        "line": 84,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#token-service~status",
+      "subject": "keycloak#token-service",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/10/status",
+        "line": 85,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#user-federation~description",
+      "subject": "keycloak#user-federation",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "The UserStorageProvider SPI bridge (model/storage) with its LDAP/Active Directory and Kerberos providers (federation/ldap, federation/kerberos) that validates federated users and optionally imports them."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/12/description",
+        "line": 101,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#user-federation~kind",
+      "subject": "keycloak#user-federation",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/12/kind",
+        "line": 98,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#user-federation~name",
+      "subject": "keycloak#user-federation",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "User-federation bridge"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/12/name",
+        "line": 99,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#user-federation~status",
+      "subject": "keycloak#user-federation",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/12/status",
+        "line": 100,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#user-session~description",
+      "subject": "keycloak#user-session",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Persistent SSO and client sessions (UserSessionModel, AuthenticatedClientSessionModel) backing issued tokens."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/27/description",
+        "line": 212,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#user-session~kind",
+      "subject": "keycloak#user-session",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/27/kind",
+        "line": 209,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#user-session~name",
+      "subject": "keycloak#user-session",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "User and client session"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/27/name",
+        "line": 210,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#user-session~status",
+      "subject": "keycloak#user-session",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/27/status",
+        "line": 211,
+        "column": 13
+      }
+    },
+    {
+      "id": "keycloak#user~description",
+      "subject": "keycloak#user",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "A user account (UserModel) with attributes, role and group mappings, and required actions."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/24/description",
+        "line": 192,
+        "column": 18
+      }
+    },
+    {
+      "id": "keycloak#user~kind",
+      "subject": "keycloak#user",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/24/kind",
+        "line": 189,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#user~name",
+      "subject": "keycloak#user",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "User"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/24/name",
+        "line": 190,
+        "column": 11
+      }
+    },
+    {
+      "id": "keycloak#user~status",
+      "subject": "keycloak#user",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "keycloak",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/keycloak/sonnet/B/kc-model-ldap-sync-dynamic-view/repo/.yarramate/architecture/keycloak.yaml",
+        "pointer": "/concepts/24/status",
+        "line": 191,
+        "column": 13
+      }
+    }
+  ]
+}

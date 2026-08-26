@@ -1,0 +1,72 @@
+diff --git a/.yarramate/projections/authz-decision-path.yaml b/.yarramate/projections/authz-decision-path.yaml
+new file mode 100644
+index 0000000..ac12ad3
+--- /dev/null
++++ b/.yarramate/projections/authz-decision-path.yaml
+@@ -0,0 +1,66 @@
++format: yarramate/projection/v1
++id: authz-decision-path
++version: "1.0"
++query:
++  subjects:
++    # Authorization entry point
++    - keycloak#authorization-service
++    # Server-side evaluation components
++    - keycloak#jpa-store
++    - keycloak#authorization-resource
++    # Token service (supplies user context for decisions)
++    - keycloak#token-service
++    # Note: policy-enforcer is NOT included; it runs client-side and is outside this repository.
++    # The client-side enforcement step is a separate artifact not observable in this codebase.
++  relationships: between
++presentation:
++  title: "Authorization decision path (server-side only)"
++  description: >-
++    Server-side authorization flow: from the authorization services entry point
++    through policy evaluation to the final permit/deny decision. This projection
++    covers the server-side evaluation path only; the client-side policy enforcer
++    and its runtime are a separate client-side adapter artifact outside this
++    repository.
++
++    The flow follows: authorization entry point → permission creation from
++    requested resources/scopes → policy evaluator → configured policies →
++    policy providers evaluate each policy → effect accumulation → decision.
++
++    Key classes and source locations:
++
++    • AuthorizationService (services/src/main/java/org/keycloak/authorization/
++      AuthorizationService.java) — entry point for authorization services,
++      exposes /protection endpoint rooting to ProtectionService.
++
++    • PolicyEvaluationService (services/src/main/java/org/keycloak/authorization/
++      admin/PolicyEvaluationService.java) — REST endpoint at @POST that accepts
++      PolicyEvaluationRequest, creates DefaultEvaluationContext, invokes
++      authorization.evaluators() for PermissionEvaluator, and returns
++      PolicyEvaluationResponse built by PolicyEvaluationResponseBuilder.
++
++    • DefaultEvaluationContext (services/src/main/java/org/keycloak/authorization/
++      common/DefaultEvaluationContext.java) — captures request context (user
++      identity, session, attributes) for use during policy evaluation.
++
++    • PolicyEvaluator interface and DefaultPolicyEvaluator (server-spi-private/
++      src/main/java/org/keycloak/authorization/policy/evaluation/
++      PolicyEvaluator.java and DefaultPolicyEvaluator.java) — PolicyEvaluator
++      walks configured policies for the resource and requested scopes;
++      DefaultPolicyEvaluator.evaluate() invokes evaluateResourcePolicies(),
++      evaluateResourceTypePolicies(), and evaluateScopePolicies() via the
++      PolicyStore, then dispatches each Policy to its PolicyProvider.
++
++    • PolicyProvider (server-spi-private/src/main/java/org/keycloak/authorization/
++      policy/provider/PolicyProvider.java) — SPI interface, implemented by
++      policy type providers (e.g., RolePolicyProvider, UserPolicyProvider),
++      each evaluate() method renders an Effect (PERMIT or DENY).
++
++    • Decision interface (server-spi-private/src/main/java/org/keycloak/
++      authorization/Decision.java) — defines Effect enum (PERMIT, DENY) and
++      onDecision(evaluation), onComplete(permission) callbacks that accumulate
++      evaluation results.
++
++    • EvaluationDecisionCollector (inner class in services/src/main/java/
++      org/keycloak/authorization/admin/PolicyEvaluationService.java, extends
++      DecisionPermissionCollector) — implements Decision, collects permit/deny
++      outcomes and builds the final PolicyEvaluationResponse.

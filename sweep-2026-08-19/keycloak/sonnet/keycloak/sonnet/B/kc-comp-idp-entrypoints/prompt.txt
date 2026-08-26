@@ -1,0 +1,3 @@
+Work in the repository at the current directory. It contains a committed .yarramate architecture workspace; the yarramate CLI is installed and can query it (ask, check, reconcile).
+
+This server implements identity brokering — delegating login to external identity providers such as Google or an external OIDC/SAML IdP. Identify: (1) the single class that implements every broker-facing HTTP endpoint (login, callback, account-linking, token retrieval); (2) the URL path prefix under which it is mounted, and the file and line where that mounting happens; (3) name the four distinct broker operations it exposes as separate methods and, for each, the HTTP verb and path segment used to reach it.

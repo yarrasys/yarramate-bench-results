@@ -1,0 +1,106 @@
+diff --git a/.yarramate/architecture/kafka.yaml b/.yarramate/architecture/kafka.yaml
+index b82db24..5e2d76c 100644
+--- a/.yarramate/architecture/kafka.yaml
++++ b/.yarramate/architecture/kafka.yaml
+@@ -28,6 +28,26 @@ concepts:
+       KafkaProducer with its RecordAccumulator and background Sender thread
+       (clients/producer). It batches records per partition and sends Produce
+       requests to partition leaders; the acks setting controls durability.
++  - id: producer-idempotence-tracker
++    kind: applicationComponent
++    name: Producer idempotence tracker
++    status: current
++    description: >-
++      Client-side component that tracks producer id/epoch and per-partition
++      sequence numbers for request deduplication. Implemented by TxnPartitionMap
++      and TxnPartitionEntry (clients/producer/internals). Maintains the next
++      sequence number for each partition and last acknowledged sequence/offset
++      to enable exactly-once semantics and retry deduplication on the client
++      side, independent of broker-side deduplication.
++  - id: producer-id-and-epoch
++    kind: dataObject
++    name: Producer ID and epoch
++    status: current
++    description: >-
++      Value type pairing a producer id with its epoch (ProducerIdAndEpoch in
++      common/utils). Used by the client to uniquely identify idempotent
++      producer instances; the epoch is incremented on each InitProducerId RPC
++      to distinguish retried instances and enable broker-side deduplication.
+   - id: consumer-client
+     kind: applicationComponent
+     name: Consumer client
+@@ -271,6 +291,23 @@ relationships:
+     kind: composition
+     from: producer-application
+     to: producer-client
++  - id: producer-client-composes-idempotence-tracker
++    kind: composition
++    from: producer-client
++    to: producer-idempotence-tracker
++    description: The producer client owns the idempotence tracker for managing per-partition sequence numbers.
++  - id: idempotence-tracker-uses-id-and-epoch
++    kind: access
++    from: producer-idempotence-tracker
++    to: producer-id-and-epoch
++    mode: read
++    description: The idempotence tracker reads the current producer id/epoch when tracking sequences.
++  - id: idempotence-tracker-manages-partition-state
++    kind: access
++    from: producer-idempotence-tracker
++    to: topic-partition
++    mode: read
++    description: The idempotence tracker maintains per-partition state (next sequence, last acked sequence/offset) for each topic partition.
+   - id: consumer-app-composes-consumer-client
+     kind: composition
+     from: consumer-application
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index e411fc8..fdb99fa 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -207,3 +207,18 @@ mappings:
+   - native: kafka#topic-partition
+     external: topicPartition
+     type: concept
++  - native: kafka#producer-idempotence-tracker
++    external: producerIdempotenceTracker
++    type: concept
++  - native: kafka#producer-id-and-epoch
++    external: producerIdAndEpoch
++    type: concept
++  - native: kafka#producer-client-composes-idempotence-tracker
++    external: producerClientComposesIdempotenceTracker
++    type: relationship
++  - native: kafka#idempotence-tracker-uses-id-and-epoch
++    external: idempotenceTrackerUsesIdAndEpoch
++    type: relationship
++  - native: kafka#idempotence-tracker-manages-partition-state
++    external: idempotenceTrackerManagesPartitionState
++    type: relationship
+diff --git a/.yarramate/projections/produce-path.yaml b/.yarramate/projections/produce-path.yaml
+index 5427edb..542afec 100644
+--- a/.yarramate/projections/produce-path.yaml
++++ b/.yarramate/projections/produce-path.yaml
+@@ -4,6 +4,9 @@ version: "1.0"
+ query:
+   subjects:
+     - kafka#producer-client
++    - kafka#producer-idempotence-tracker
++    - kafka#producer-id-and-epoch
++    - kafka#topic-partition
+     - kafka#broker
+     - kafka#partition-log
+     - kafka#log-segment
+@@ -15,7 +18,9 @@ query:
+ presentation:
+   title: Produce path
+   description: >-
+-    Ordered flow: the producer sends a Produce request to the partition leader
+-    broker, which appends records to the active log segment, replicates to
+-    follower replicas within the ISR, advances the high watermark, and
+-    acknowledges the producer (acks=all).
++    Ordered flow: the producer client's idempotence tracker maintains producer
++    id/epoch and per-partition sequence numbers, then sends a Produce request
++    to the partition leader broker. The broker appends records to the active
++    log segment, replicates to follower replicas within the ISR, advances the
++    high watermark, and acknowledges the producer (acks=all). The sequence
++    numbers enable exactly-once semantics and client-side retry deduplication.

@@ -1,0 +1,262 @@
+diff --git a/.yarramate/architecture/keycloak.yaml b/.yarramate/architecture/keycloak.yaml
+index bb1f860..cb5c741 100644
+--- a/.yarramate/architecture/keycloak.yaml
++++ b/.yarramate/architecture/keycloak.yaml
+@@ -118,6 +118,35 @@ concepts:
+       Client-side enforcement of resource permissions, evidenced by the
+       PolicyEnforcerConfig, AuthorizationContext, and the authz/client library;
+       the enforcer runtime runs inside protected applications.
++  - id: authz-evaluation-entry-point
++    kind: applicationFunction
++    name: Authorization evaluation entry point
++    status: current
++    description: >-
++      Server-side entry point for a resource-permission decision
++      (AuthorizationTokenService.authorize, reached from the OIDC token
++      endpoint's UMA-ticket grant via PermissionGrantType): resolves the
++      requested permissions for a confidential client and hands them to the
++      policy evaluator.
++  - id: policy-evaluator
++    kind: applicationFunction
++    name: Policy evaluator
++    status: current
++    description: >-
++      Walks the policies configured for the requested resource, its resource
++      type, and its scopes (DefaultPolicyEvaluator implementing
++      PolicyEvaluator, invoked per permission by IterablePermissionEvaluator)
++      and runs each matched policy's PolicyProvider against a DefaultEvaluation
++      to produce a decision.
++  - id: authorization-decision
++    kind: dataObject
++    name: Authorization decision
++    status: current
++    description: >-
++      The in-memory PERMIT/DENY outcome of policy evaluation for a permission
++      (Decision.Effect, collected by DecisionResultCollector /
++      DecisionPermissionCollector) that the evaluation entry point turns into
++      granted permissions or a token/access-denied response; not persisted.
+   - id: protocol-mapper
+     kind: applicationComponent
+     name: Protocol mappers
+@@ -266,6 +295,14 @@ relationships:
+     kind: composition
+     from: keycloak-server
+     to: authorization-service
++  - id: authorization-service-composes-entry-point
++    kind: composition
++    from: authorization-service
++    to: authz-evaluation-entry-point
++  - id: authorization-service-composes-policy-evaluator
++    kind: composition
++    from: authorization-service
++    to: policy-evaluator
+   - id: server-composes-jpa-store
+     kind: composition
+     from: keycloak-server
+@@ -515,3 +552,38 @@ relationships:
+     to: authorization-service
+     content: Permission and policy decisions
+     description: The enforcer obtains permission and policy decisions from the authorization services.
++
++  # --- Server-side authorization decision path (within authorization-service) ---
++  - id: entry-point-delegates-to-policy-evaluator
++    kind: flow
++    from: authz-evaluation-entry-point
++    to: policy-evaluator
++    content: Requested permissions (resource server, resource, scopes)
++    description: >-
++      The evaluation entry point resolves the requested permissions and
++      evaluates each one through the policy evaluator
++      (Evaluators.from(...).evaluate(...) delegating to
++      IterablePermissionEvaluator, which calls PolicyEvaluator.evaluate per
++      permission).
++  - id: policy-evaluator-walks-policies
++    kind: access
++    from: policy-evaluator
++    to: authorization-resource
++    mode: read
++    description: >-
++      For the permission's resource, resource type, and scopes, the evaluator
++      looks up the configured policies (DefaultPolicyEvaluator.
++      evaluateResourcePolicies / evaluateResourceTypePolicies /
++      evaluateScopePolicies querying PolicyStore.findByResource /
++      findByResourceType / findByScopes) before running each matched policy's
++      provider.
++  - id: policy-evaluator-produces-decision
++    kind: flow
++    from: policy-evaluator
++    to: authorization-decision
++    content: PERMIT/DENY effect per policy
++    description: >-
++      Each matched policy's PolicyProvider evaluates a DefaultEvaluation and
++      grants or denies it, and the effects are collected into the decision
++      (DecisionResultCollector / DecisionPermissionCollector) that the
++      evaluation entry point completes on (decision.onComplete).
+diff --git a/.yarramate/evidence/repository.yaml b/.yarramate/evidence/repository.yaml
+index 69df036..fb5be17 100644
+--- a/.yarramate/evidence/repository.yaml
++++ b/.yarramate/evidence/repository.yaml
+@@ -79,6 +79,32 @@ observations:
+     evidence:
+       uri: repo:core/src/main/java/org/keycloak/representations/adapters/config/PolicyEnforcerConfig.java
+       message: "PolicyEnforcerConfig and AuthorizationContext (core) plus AuthzClient (authz/client); the enforcer runtime runs client-side."
++  - subject: keycloak#authz-evaluation-entry-point
++    result: confirmed
++    evidence:
++      uri: repo:services/src/main/java/org/keycloak/authorization/authorization/AuthorizationTokenService.java
++      message: >-
++        authorize(KeycloakAuthorizationRequest) is the server-side entry point
++        for a permission decision, reached from the OIDC token endpoint's
++        urn:ietf:params:oauth:grant-type:uma-ticket grant
++        (services/src/main/java/org/keycloak/protocol/oidc/grants/PermissionGrantType.java).
++  - subject: keycloak#policy-evaluator
++    result: confirmed
++    evidence:
++      uri: repo:server-spi-private/src/main/java/org/keycloak/authorization/policy/evaluation/DefaultPolicyEvaluator.java
++      message: >-
++        DefaultPolicyEvaluator implements PolicyEvaluator.evaluate, walking
++        resource, resource-type, and scope policies for the permission being
++        evaluated.
++  - subject: keycloak#authorization-decision
++    result: confirmed
++    evidence:
++      uri: repo:server-spi-private/src/main/java/org/keycloak/authorization/Decision.java
++      message: >-
++        Decision.Effect (PERMIT/DENY), collected by DecisionResultCollector
++        and DecisionPermissionCollector
++        (server-spi-private/src/main/java/org/keycloak/authorization/policy/evaluation),
++        is an in-memory evaluation-request result, not a persisted entity.
+   - subject: keycloak#protocol-mapper
+     result: confirmed
+     evidence:
+@@ -245,6 +271,36 @@ observations:
+     evidence:
+       uri: repo:authz/client/src/main/java/org/keycloak/authorization/client/ClientAuthorizationContext.java
+       message: The authz client obtains permission and policy decisions from the authorization services.
++  - claim: keycloak#entry-point-delegates-to-policy-evaluator
++    result: confirmed
++    evidence:
++      uri: repo:server-spi-private/src/main/java/org/keycloak/authorization/permission/evaluator/IterablePermissionEvaluator.java
++      message: >-
++        AuthorizationTokenService.authorize calls
++        authorization.evaluators().from(...).evaluate(...), which
++        IterablePermissionEvaluator implements by calling
++        policyEvaluator.evaluate(permission, ...) for each requested
++        permission.
++  - claim: keycloak#policy-evaluator-walks-policies
++    result: confirmed
++    evidence:
++      uri: repo:server-spi-private/src/main/java/org/keycloak/authorization/policy/evaluation/DefaultPolicyEvaluator.java
++      message: >-
++        evaluateResourcePolicies/evaluateResourceTypePolicies/evaluateScopePolicies
++        query PolicyStore.findByResource, findByResourceType, and
++        findByScopes for the permission's resource, resource type, and
++        scopes.
++  - claim: keycloak#policy-evaluator-produces-decision
++    result: confirmed
++    evidence:
++      uri: repo:server-spi-private/src/main/java/org/keycloak/authorization/policy/evaluation/DefaultEvaluation.java
++      message: >-
++        Each matched policy's PolicyProvider.evaluate(DefaultEvaluation)
++        grants or denies the evaluation; DefaultPolicyEvaluator then calls
++        decision.onComplete(permission), and DecisionResultCollector /
++        DecisionPermissionCollector
++        (server-spi-private/src/main/java/org/keycloak/authorization/policy/evaluation)
++        collect the resulting effects.
+   - claim: keycloak#spi-serves-auth-engine
+     result: confirmed
+     evidence:
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index d655efb..3e30ba7 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -33,9 +33,21 @@ mappings:
+   - native: keycloak#authorization-resource
+     external: authorizationResource
+     type: concept
++  - native: keycloak#authorization-decision
++    external: authorizationDecision
++    type: concept
+   - native: keycloak#authorization-service
+     external: authorizationService
+     type: concept
++  - native: keycloak#authorization-service-composes-entry-point
++    external: authorizationServiceComposesEntryPoint
++    type: relationship
++  - native: keycloak#authorization-service-composes-policy-evaluator
++    external: authorizationServiceComposesPolicyEvaluator
++    type: relationship
++  - native: keycloak#authz-evaluation-entry-point
++    external: authzEvaluationEntryPoint
++    type: concept
+   - native: keycloak#broker-maps-user
+     external: brokerMapsUser
+     type: relationship
+@@ -75,6 +87,9 @@ mappings:
+   - native: keycloak#enforcer-protects-client
+     external: enforcerProtectsClient
+     type: relationship
++  - native: keycloak#entry-point-delegates-to-policy-evaluator
++    external: entryPointDelegatesToPolicyEvaluator
++    type: relationship
+   - native: keycloak#external-idp
+     external: externalIdp
+     type: concept
+@@ -123,6 +138,15 @@ mappings:
+   - native: keycloak#policy-enforcer
+     external: policyEnforcer
+     type: concept
++  - native: keycloak#policy-evaluator
++    external: policyEvaluator
++    type: concept
++  - native: keycloak#policy-evaluator-produces-decision
++    external: policyEvaluatorProducesDecision
++    type: relationship
++  - native: keycloak#policy-evaluator-walks-policies
++    external: policyEvaluatorWalksPolicies
++    type: relationship
+   - native: keycloak#protocol-mapper
+     external: protocolMapper
+     type: concept
+diff --git a/.yarramate/likec4-project.yaml b/.yarramate/likec4-project.yaml
+index bb4c2f6..dae9634 100644
+--- a/.yarramate/likec4-project.yaml
++++ b/.yarramate/likec4-project.yaml
+@@ -30,3 +30,10 @@ views:
+         - relationship: keycloak#broker-returns-to-oidc
+         - relationship: keycloak#oidc-issues-token
+         - relationship: keycloak#token-issued-to-client
++  - id: authorization-decision-flow
++    projection: projections/authorization-decision-flow.yaml
++    dynamic:
++      steps:
++        - relationship: keycloak#entry-point-delegates-to-policy-evaluator
++        - relationship: keycloak#policy-evaluator-walks-policies
++        - relationship: keycloak#policy-evaluator-produces-decision
+diff --git a/.yarramate/projections/authorization-decision-flow.yaml b/.yarramate/projections/authorization-decision-flow.yaml
+new file mode 100644
+index 0000000..810fa12
+--- /dev/null
++++ b/.yarramate/projections/authorization-decision-flow.yaml
+@@ -0,0 +1,21 @@
++format: yarramate/projection/v1
++id: authorization-decision-flow
++version: "1.0"
++query:
++  subjects:
++    - keycloak#authz-evaluation-entry-point
++    - keycloak#policy-evaluator
++    - keycloak#authorization-resource
++    - keycloak#authorization-decision
++  relationships: between
++presentation:
++  title: Authorization decision path (server-side)
++  description: >-
++    Ordered flow, scoped to the authorization-services server side only: the
++    evaluation entry point delegates each requested permission to the policy
++    evaluator, which walks the policies configured for the requested
++    resource, resource type, and scopes, and produces a PERMIT/DENY decision.
++    The client-side policy enforcer that would consume this decision runs
++    inside protected applications and is not part of this repository (see the
++    authorization-services projection and the enforcer-protects-client
++    reconciliation finding).

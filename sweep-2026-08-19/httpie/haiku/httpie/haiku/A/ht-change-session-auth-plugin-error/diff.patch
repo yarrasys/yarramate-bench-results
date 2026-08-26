@@ -1,0 +1,100 @@
+diff --git a/httpie/sessions.py b/httpie/sessions.py
+index 99dcdba..92e03eb 100644
+--- a/httpie/sessions.py
++++ b/httpie/sessions.py
+@@ -26,6 +26,11 @@ from .legacy import (
+ )
+ 
+ 
++class UnknownAuthPluginError(Exception):
++    """Raised when a session's auth type has no registered plugin."""
++    pass
++
++
+ SESSIONS_DIR_NAME = 'sessions'
+ DEFAULT_SESSIONS_DIR = DEFAULT_CONFIG_DIR / SESSIONS_DIR_NAME
+ VALID_SESSION_NAME_PATTERN = re.compile('^[a-zA-Z0-9_.-]+$')
+@@ -275,7 +280,14 @@ class Session(BaseConfigDict):
+         if not auth or not auth['type']:
+             return
+ 
+-        plugin = plugin_manager.get_auth_plugin(auth['type'])()
++        auth_type = auth['type']
++        try:
++            plugin = plugin_manager.get_auth_plugin(auth_type)()
++        except KeyError:
++            raise UnknownAuthPluginError(
++                f'Unknown auth plugin: {auth_type!r} (session: {self.session_id!r}, '
++                f'path: {self.path}). Please install the corresponding auth plugin.'
++            )
+ 
+         credentials = {'username': None, 'password': None}
+         try:
+diff --git a/tests/test_sessions.py b/tests/test_sessions.py
+index aa52434..4e2fe52 100644
+--- a/tests/test_sessions.py
++++ b/tests/test_sessions.py
+@@ -15,7 +15,7 @@ from httpie.encoding import UTF8
+ from httpie.plugins import AuthPlugin
+ from httpie.plugins.builtin import HTTPBasicAuth
+ from httpie.plugins.registry import plugin_manager
+-from httpie.sessions import Session
++from httpie.sessions import Session, UnknownAuthPluginError
+ from httpie.utils import get_expired_cookies
+ from .test_auth_plugins import basic_auth
+ from .utils import DUMMY_HOST, HTTP_OK, MockEnvironment, http, mk_config_dir
+@@ -850,3 +850,54 @@ def test_secure_cookies_on_localhost(mock_env, tmp_path, server, expected_cookie
+         server + '/cookies'
+     )
+     assert r.json == {'cookies': expected_cookies}
++
++
++def test_unknown_auth_plugin_error(mock_env, tmp_path):
++    session_path = tmp_path / 'session.json'
++    session_data = {
++        'auth': {
++            'type': 'unknown_plugin_type',
++            'raw_auth': 'test'
++        }
++    }
++    session_path.write_text(json.dumps(session_data), encoding=UTF8)
++
++    session = Session(
++        path=session_path,
++        env=mock_env,
++        session_id='test',
++        bound_host='example.com'
++    )
++    session.load()
++
++    with pytest.raises(UnknownAuthPluginError) as exc_info:
++        _ = session.auth
++
++    error_msg = str(exc_info.value)
++    assert 'unknown_plugin_type' in error_msg
++    assert 'test' in error_msg
++    assert str(session_path) in error_msg
++    assert 'install' in error_msg.lower()
++
++
++def test_unknown_auth_plugin_error_cli(tmp_path, httpbin):
++    """Test that CLI properly handles unknown auth plugins with clear error message."""
++    session_path = tmp_path / 'session.json'
++    session_data = {
++        'auth': {
++            'type': 'nonexistent_auth_plugin',
++            'raw_auth': 'test:credentials'
++        }
++    }
++    session_path.write_text(json.dumps(session_data), encoding=UTF8)
++
++    result = http(
++        '--session', str(session_path),
++        'GET', httpbin + '/get',
++        tolerate_error_exit_status=True
++    )
++
++    error_output = result.stderr + str(result)
++    assert 'UnknownAuthPluginError' in error_output or 'Unknown auth plugin' in error_output
++    assert 'nonexistent_auth_plugin' in error_output
++    assert 'install' in error_output.lower()

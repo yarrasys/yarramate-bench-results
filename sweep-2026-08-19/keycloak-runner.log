@@ -1,0 +1,88 @@
+# driver-haiku.log
+[1/22] keycloak A kc-comp-idp-entrypoints
+[2/22] keycloak A kc-comp-bruteforce-lockout
+[3/22] keycloak A kc-comp-ldap-auth-chain
+[4/22] keycloak A kc-comp-idp-delete-cascade
+[5/22] keycloak A kc-change-idp-linked-users-count
+[6/22] keycloak A kc-change-list-locked-out-users
+[7/22] keycloak B kc-comp-idp-entrypoints
+[8/22] keycloak B kc-comp-bruteforce-lockout
+[9/22] keycloak B kc-comp-ldap-auth-chain
+[10/22] keycloak B kc-comp-idp-delete-cascade
+[11/22] keycloak B kc-change-idp-linked-users-count
+[12/22] keycloak B kc-change-list-locked-out-users
+[13/22] keycloak B kc-model-ldap-sync-dynamic-view
+[14/22] keycloak B kc-model-authz-decision-dynamic-view
+[15/22] keycloak C kc-comp-idp-entrypoints
+[16/22] keycloak C kc-comp-bruteforce-lockout
+[17/22] keycloak C kc-comp-ldap-auth-chain
+[18/22] keycloak C kc-comp-idp-delete-cascade
+[19/22] keycloak C kc-change-idp-linked-users-count
+[20/22] keycloak C kc-change-list-locked-out-users
+[21/22] keycloak C kc-model-ldap-sync-dynamic-view
+[22/22] keycloak C kc-model-authz-decision-dynamic-view
+done: 22 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/runs.jsonl
+[1/22] keycloak A kc-comp-idp-entrypoints — already recorded, skipped
+[2/22] keycloak A kc-comp-bruteforce-lockout — already recorded, skipped
+[3/22] keycloak A kc-comp-ldap-auth-chain — already recorded, skipped
+[4/22] keycloak A kc-comp-idp-delete-cascade — already recorded, skipped
+[5/22] keycloak A kc-change-idp-linked-users-count — already recorded, skipped
+[6/22] keycloak A kc-change-list-locked-out-users — already recorded, skipped
+[7/22] keycloak B kc-comp-idp-entrypoints — already recorded, skipped
+[8/22] keycloak B kc-comp-bruteforce-lockout — already recorded, skipped
+[9/22] keycloak B kc-comp-ldap-auth-chain — already recorded, skipped
+[10/22] keycloak B kc-comp-idp-delete-cascade — already recorded, skipped
+[11/22] keycloak B kc-change-idp-linked-users-count — already recorded, skipped
+[12/22] keycloak B kc-change-list-locked-out-users — already recorded, skipped
+[13/22] keycloak B kc-model-ldap-sync-dynamic-view — already recorded, skipped
+[14/22] keycloak B kc-model-authz-decision-dynamic-view — already recorded, skipped
+[15/22] keycloak C kc-comp-idp-entrypoints — already recorded, skipped
+[16/22] keycloak C kc-comp-bruteforce-lockout — already recorded, skipped
+[17/22] keycloak C kc-comp-ldap-auth-chain — already recorded, skipped
+[18/22] keycloak C kc-comp-idp-delete-cascade — already recorded, skipped
+[19/22] keycloak C kc-change-idp-linked-users-count — already recorded, skipped
+[20/22] keycloak C kc-change-list-locked-out-users — already recorded, skipped
+[21/22] keycloak C kc-model-ldap-sync-dynamic-view — already recorded, skipped
+[22/22] keycloak C kc-model-authz-decision-dynamic-view — already recorded, skipped
+done: 22 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/runs.jsonl
+
+
+# driver-sonnet.log
+[1/22] keycloak A kc-comp-idp-entrypoints
+[2/22] keycloak A kc-comp-bruteforce-lockout
+[3/22] keycloak A kc-comp-ldap-auth-chain
+[4/22] keycloak A kc-comp-idp-delete-cascade
+[5/22] keycloak A kc-change-idp-linked-users-count
+[6/22] keycloak A kc-change-list-locked-out-users
+[7/22] keycloak B kc-comp-idp-entrypoints
+[8/22] keycloak B kc-comp-bruteforce-lockout
+[9/22] keycloak B kc-comp-ldap-auth-chain
+[10/22] keycloak B kc-comp-idp-delete-cascade
+[11/22] keycloak B kc-change-idp-linked-users-count
+[12/22] keycloak B kc-change-list-locked-out-users
+[13/22] keycloak B kc-model-ldap-sync-dynamic-view
+[14/22] keycloak B kc-model-authz-decision-dynamic-view
+[15/22] keycloak C kc-comp-idp-entrypoints
+[1/22] keycloak A kc-comp-idp-entrypoints — already recorded, skipped
+[2/22] keycloak A kc-comp-bruteforce-lockout — already recorded, skipped
+[3/22] keycloak A kc-comp-ldap-auth-chain — already recorded, skipped
+[4/22] keycloak A kc-comp-idp-delete-cascade — already recorded, skipped
+[5/22] keycloak A kc-change-idp-linked-users-count — already recorded, skipped
+[6/22] keycloak A kc-change-list-locked-out-users — already recorded, skipped
+[7/22] keycloak B kc-comp-idp-entrypoints — already recorded, skipped
+[8/22] keycloak B kc-comp-bruteforce-lockout — already recorded, skipped
+[9/22] keycloak B kc-comp-ldap-auth-chain — already recorded, skipped
+[10/22] keycloak B kc-comp-idp-delete-cascade — already recorded, skipped
+[11/22] keycloak B kc-change-idp-linked-users-count — already recorded, skipped
+[12/22] keycloak B kc-change-list-locked-out-users — already recorded, skipped
+[13/22] keycloak B kc-model-ldap-sync-dynamic-view — already recorded, skipped
+[14/22] keycloak B kc-model-authz-decision-dynamic-view — already recorded, skipped
+[15/22] keycloak C kc-comp-idp-entrypoints
+[16/22] keycloak C kc-comp-bruteforce-lockout
+[17/22] keycloak C kc-comp-ldap-auth-chain
+[18/22] keycloak C kc-comp-idp-delete-cascade
+[19/22] keycloak C kc-change-idp-linked-users-count
+[20/22] keycloak C kc-change-list-locked-out-users
+[21/22] keycloak C kc-model-ldap-sync-dynamic-view
+[22/22] keycloak C kc-model-authz-decision-dynamic-view
+done: 22 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-keycloak/runs.jsonl

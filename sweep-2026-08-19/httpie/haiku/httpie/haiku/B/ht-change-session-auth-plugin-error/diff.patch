@@ -1,0 +1,56 @@
+diff --git a/httpie/sessions.py b/httpie/sessions.py
+index 99dcdba..72fff58 100644
+--- a/httpie/sessions.py
++++ b/httpie/sessions.py
+@@ -16,7 +16,7 @@ from requests.cookies import RequestsCookieJar, remove_cookie_by_name
+ from .context import Environment, LogLevel
+ from .cookies import HTTPieCookiePolicy
+ from .cli.dicts import HTTPHeadersDict
+-from .config import BaseConfigDict, DEFAULT_CONFIG_DIR
++from .config import BaseConfigDict, DEFAULT_CONFIG_DIR, ConfigFileError
+ from .utils import url_as_host
+ from .plugins.registry import plugin_manager
+ 
+@@ -275,7 +275,13 @@ class Session(BaseConfigDict):
+         if not auth or not auth['type']:
+             return
+ 
+-        plugin = plugin_manager.get_auth_plugin(auth['type'])()
++        try:
++            plugin = plugin_manager.get_auth_plugin(auth['type'])()
++        except KeyError:
++            raise ConfigFileError(
++                f'session file "{self.path}" contains an unknown auth type: "{auth["type"]}". '
++                f'Please install the corresponding auth plugin or remove the auth from the session.'
++            )
+ 
+         credentials = {'username': None, 'password': None}
+         try:
+diff --git a/tests/test_sessions.py b/tests/test_sessions.py
+index aa52434..266173c 100644
+--- a/tests/test_sessions.py
++++ b/tests/test_sessions.py
+@@ -850,3 +850,23 @@ def test_secure_cookies_on_localhost(mock_env, tmp_path, server, expected_cookie
+         server + '/cookies'
+     )
+     assert r.json == {'cookies': expected_cookies}
++
++
++def test_session_with_unknown_auth_type(basic_session, mock_env):
++    from httpie.config import ConfigFileError
++
++    with open_raw_session(basic_session) as raw_session:
++        raw_session['auth'] = {
++            'type': 'unknown-auth-plugin',
++            'raw_auth': 'user:pass'
++        }
++
++    with open_session(basic_session, mock_env, read_only=True) as session:
++        with pytest.raises(ConfigFileError) as exc_info:
++            # Access the auth property to trigger the error
++            _ = session.auth
++
++        error_message = str(exc_info.value)
++        assert 'unknown-auth-plugin' in error_message
++        assert 'unknown auth type' in error_message
++        assert str(basic_session) in error_message

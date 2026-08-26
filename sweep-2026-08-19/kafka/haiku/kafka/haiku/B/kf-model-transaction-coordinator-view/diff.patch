@@ -1,0 +1,244 @@
+diff --git a/.yarramate/architecture/kafka.yaml b/.yarramate/architecture/kafka.yaml
+index b82db24..acb0dac 100644
+--- a/.yarramate/architecture/kafka.yaml
++++ b/.yarramate/architecture/kafka.yaml
+@@ -211,6 +211,52 @@ concepts:
+       __consumer_offsets: the compacted internal topic storing committed consumer
+       offsets and group metadata, written by the group coordinator
+       (common/internals/Topic.java; OffsetMetadataManager).
++  - id: transaction-coordinator
++    kind: applicationComponent
++    name: Transaction coordinator
++    status: current
++    description: >-
++      TransactionCoordinator running on a broker. It manages producer transactions,
++      assigns transactional IDs to producers, maintains transaction state through
++      multiple lifecycle stages, and coordinates commit/abort outcomes across
++      partition leaders via transaction markers (kafka/coordinator/transaction/
++      TransactionCoordinator.scala).
++  - id: transaction-state-manager
++    kind: applicationComponent
++    name: Transaction state manager
++    status: current
++    description: >-
++      TransactionStateManager, part of the transaction coordinator. It manages the
++      transaction log (__transaction_state topic), tracks transaction metadata and
++      state, and handles expiration of transactions and transactional IDs
++      (kafka/coordinator/transaction/TransactionStateManager.scala).
++  - id: transaction-marker-channel-manager
++    kind: applicationComponent
++    name: Transaction marker channel manager
++    status: current
++    description: >-
++      TransactionMarkerChannelManager, part of the transaction coordinator. It sends
++      WriteTxnMarkersRequests to partition leaders to write commit or abort markers,
++      coordinating the final outcome of distributed transactions across the cluster
++      (kafka/coordinator/transaction/TransactionMarkerChannelManager.scala).
++  - id: transaction-state
++    kind: dataObject
++    name: Transaction state
++    status: current
++    description: >-
++      __transaction_state: the compacted internal topic storing producer transaction
++      metadata and state, partitioned by transactional ID. Written by the transaction
++      coordinator to track transactions across their lifecycle (common/internals/Topic.java;
++      TransactionStateManager).
++  - id: transaction-metadata
++    kind: dataObject
++    name: Transaction metadata
++    status: current
++    description: >-
++      TransactionMetadata: per-transaction state including producerId, epoch, timeout,
++      partitions involved, and lifecycle stage (UNINITIALIZED, INITIALIZING, ONGOING,
++      PREPARE_COMMIT, COMMIT, PREPARE_ABORT, ABORT, DEAD) stored in the
++      __transaction_state topic (coordinator/transaction/TransactionMetadata.java).
+ 
+ relationships:
+   # --- Composition: cluster structure ---
+@@ -238,6 +284,18 @@ relationships:
+     kind: composition
+     from: broker
+     to: group-coordinator
++  - id: broker-composes-transaction-coordinator
++    kind: composition
++    from: broker
++    to: transaction-coordinator
++  - id: transaction-coordinator-composes-state-manager
++    kind: composition
++    from: transaction-coordinator
++    to: transaction-state-manager
++  - id: transaction-coordinator-composes-marker-manager
++    kind: composition
++    from: transaction-coordinator
++    to: transaction-marker-channel-manager
+   - id: broker-composes-metadata-cache
+     kind: composition
+     from: broker
+@@ -341,6 +399,18 @@ relationships:
+     to: consumer-offsets
+     mode: read-write
+     description: The group coordinator commits and reads offsets in the __consumer_offsets topic.
++  - id: txn-state-manager-manages-txn-state
++    kind: access
++    from: transaction-state-manager
++    to: transaction-state
++    mode: read-write
++    description: The transaction state manager reads and writes transaction metadata to the __transaction_state topic.
++  - id: txn-state-manager-manages-txn-metadata
++    kind: access
++    from: transaction-state-manager
++    to: transaction-metadata
++    mode: read-write
++    description: The transaction state manager tracks transaction metadata including state, partitions, and lifecycle.
+   - id: broker-reads-metadata-cache
+     kind: access
+     from: broker
+@@ -424,6 +494,32 @@ relationships:
+     content: Offset commit
+     description: The consumer commits offsets (sync or async) to its group coordinator.
+ 
++  # --- Producer transaction flow ---
++  - id: producer-init-transaction
++    kind: flow
++    from: producer-client
++    to: transaction-coordinator
++    content: InitProducerId and transaction control requests
++    description: The producer sends InitProducerId to get a producer ID and epoch, then sends AddPartitionsToTxn and EndTxn requests to the transaction coordinator.
++  - id: txn-coordinator-manages-txn-state
++    kind: flow
++    from: transaction-coordinator
++    to: transaction-state-manager
++    content: Transaction state transitions
++    description: The transaction coordinator routes transaction requests to the state manager to load, update, and persist transaction metadata.
++  - id: txn-state-manager-writes-state
++    kind: flow
++    from: transaction-state-manager
++    to: partition-log
++    content: Transaction state records appended as leader
++    description: The transaction state manager appends transaction metadata records to the __transaction_state topic partition where it is the leader.
++  - id: txn-marker-manager-sends-markers
++    kind: flow
++    from: transaction-marker-channel-manager
++    to: broker
++    content: WriteTxnMarkersRequest (commit or abort)
++    description: The marker channel manager sends WriteTxnMarkersRequests to partition leaders to write commit or abort markers for transactional records.
++
+   # --- Metadata pipeline and ISR negotiation flow ---
+   - id: metadata-log-to-publisher
+     kind: flow
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index e411fc8..7ef0885 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -21,6 +21,9 @@ mappings:
+   - native: kafka#broker-composes-group-coordinator
+     external: brokerComposesGroupCoordinator
+     type: relationship
++  - native: kafka#broker-composes-transaction-coordinator
++    external: brokerComposesTransactionCoordinator
++    type: relationship
+   - native: kafka#broker-composes-log-manager
+     external: brokerComposesLogManager
+     type: relationship
+@@ -207,3 +210,42 @@ mappings:
+   - native: kafka#topic-partition
+     external: topicPartition
+     type: concept
++  - native: kafka#transaction-coordinator
++    external: transactionCoordinator
++    type: concept
++  - native: kafka#transaction-state-manager
++    external: transactionStateManager
++    type: concept
++  - native: kafka#transaction-marker-channel-manager
++    external: transactionMarkerChannelManager
++    type: concept
++  - native: kafka#transaction-state
++    external: transactionState
++    type: concept
++  - native: kafka#transaction-metadata
++    external: transactionMetadata
++    type: concept
++  - native: kafka#transaction-coordinator-composes-state-manager
++    external: transactionCoordinatorComposesStateManager
++    type: relationship
++  - native: kafka#transaction-coordinator-composes-marker-manager
++    external: transactionCoordinatorComposesMarkerManager
++    type: relationship
++  - native: kafka#txn-state-manager-manages-txn-state
++    external: txnStateManagerManagesTxnState
++    type: relationship
++  - native: kafka#txn-state-manager-manages-txn-metadata
++    external: txnStateManagerManagesTxnMetadata
++    type: relationship
++  - native: kafka#producer-init-transaction
++    external: producerInitTransaction
++    type: relationship
++  - native: kafka#txn-coordinator-manages-txn-state
++    external: txnCoordinatorManagesTxnState
++    type: relationship
++  - native: kafka#txn-state-manager-writes-state
++    external: txnStateManagerWritesState
++    type: relationship
++  - native: kafka#txn-marker-manager-sends-markers
++    external: txnMarkerManagerSendsMarkers
++    type: relationship
+diff --git a/.yarramate/likec4-project.yaml b/.yarramate/likec4-project.yaml
+index c00e600..606cbed 100644
+--- a/.yarramate/likec4-project.yaml
++++ b/.yarramate/likec4-project.yaml
+@@ -28,3 +28,12 @@ views:
+         - relationship: kafka#consumer-fetches-records
+         - relationship: kafka#consumer-commits-offsets
+         - relationship: kafka#coordinator-manages-offsets
++  - id: transaction-coordination
++    projection: projections/transaction-coordination.yaml
++    dynamic:
++      steps:
++        - relationship: kafka#producer-init-transaction
++        - relationship: kafka#txn-coordinator-manages-txn-state
++        - relationship: kafka#txn-state-manager-manages-txn-metadata
++        - relationship: kafka#txn-state-manager-writes-state
++        - relationship: kafka#txn-marker-manager-sends-markers
+diff --git a/.yarramate/projections/system-overview.yaml b/.yarramate/projections/system-overview.yaml
+index 61f4e1e..0b64f66 100644
+--- a/.yarramate/projections/system-overview.yaml
++++ b/.yarramate/projections/system-overview.yaml
+@@ -16,6 +16,7 @@ query:
+     - kafka#replica-manager
+     - kafka#log-manager
+     - kafka#group-coordinator
++    - kafka#transaction-coordinator
+     - kafka#replica-fetcher
+     - kafka#metadata-publisher
+     - kafka#topic
+diff --git a/.yarramate/projections/transaction-coordination.yaml b/.yarramate/projections/transaction-coordination.yaml
+new file mode 100644
+index 0000000..73515af
+--- /dev/null
++++ b/.yarramate/projections/transaction-coordination.yaml
+@@ -0,0 +1,24 @@
++format: yarramate/projection/v1
++id: transaction-coordination
++version: "1.0"
++query:
++  subjects:
++    - kafka#producer-application
++    - kafka#producer-client
++    - kafka#transaction-coordinator
++    - kafka#transaction-state-manager
++    - kafka#transaction-marker-channel-manager
++    - kafka#transaction-state
++    - kafka#transaction-metadata
++    - kafka#broker
++    - kafka#partition-log
++    - kafka#topic-partition
++  relationships: between
++presentation:
++  title: Producer transaction coordination
++  description: >-
++    Ordered flow: the producer sends transaction control requests
++    (InitProducerId, AddPartitionsToTxn, EndTxn) to the transaction coordinator,
++    which manages transaction state via TransactionStateManager, persists metadata
++    to __transaction_state, and coordinates commit/abort outcomes via the marker
++    channel manager writing markers to partition leaders.

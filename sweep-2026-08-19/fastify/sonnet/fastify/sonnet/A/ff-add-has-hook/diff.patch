@@ -1,0 +1,183 @@
+diff --git a/docs/Reference/Server.md b/docs/Reference/Server.md
+index 8ba1f46..7d3aa58 100644
+--- a/docs/Reference/Server.md
++++ b/docs/Reference/Server.md
+@@ -67,6 +67,7 @@ describes the properties available in that options object.
+     - [decorate\*](#decorate)
+     - [register](#register)
+     - [addHook](#addhook)
++    - [hasHook](#hashook)
+     - [prefix](#prefix)
+     - [pluginName](#pluginname)
+     - [hasPlugin](#hasplugin)
+@@ -1594,6 +1595,28 @@ be a set of routes, a server decorator, or whatever, check [here](./Plugins.md).
+ Function to add a specific hook in the lifecycle of Fastify, check
+ [here](./Hooks.md).
+ 
++#### hasHook
++<a id="hasHook"></a>
++
++`fastify.hasHook(hookName)` is used to check whether the current
++encapsulation context (the instance the method is called on, including any
++hooks copied into it at registration time) has at least one handler
++registered for the given hook, both for the request/reply lifecycle hooks
++(e.g. `onRequest`, `preHandler`, `onSend`) and for the application hooks kept
++in the hook store (e.g. `onRoute`, `onReady`, `preClose`). It throws
++`FST_ERR_HOOK_NOT_SUPPORTED` if `hookName` is not a supported hook name (this
++includes `onClose`, which is managed outside of the hook store).
++
++```js
++fastify.hasHook('onRequest') // false
++
++fastify.addHook('onRequest', () => {})
++
++fastify.hasHook('onRequest') // true
++
++fastify.hasHook('onFoo') // throws FST_ERR_HOOK_NOT_SUPPORTED
++```
++
+ #### prefix
+ <a id="prefix"></a>
+ 
+diff --git a/fastify.js b/fastify.js
+index 5811e2e..6fc0c82 100644
+--- a/fastify.js
++++ b/fastify.js
+@@ -227,6 +227,7 @@ function fastify (serverOptions) {
+     withTypeProvider,
+     // hooks
+     addHook,
++    hasHook,
+     // schemas
+     addSchema,
+     getSchema: schemaController.getSchema.bind(schemaController),
+@@ -621,6 +622,11 @@ function fastify (serverOptions) {
+     }
+   }
+ 
++  // wrapper that we expose to the user to check if a hook is registered
++  function hasHook (hookName) {
++    return this[kHooks].has(hookName)
++  }
++
+   // wrapper that we expose to the user for schemas handling
+   function addSchema (schema) {
+     throwIfAlreadyStarted('Cannot call "addSchema"!')
+diff --git a/lib/hooks.js b/lib/hooks.js
+index 1393300..ed3a4fa 100644
+--- a/lib/hooks.js
++++ b/lib/hooks.js
+@@ -70,6 +70,13 @@ Hooks.prototype.add = function (hook, fn) {
+   this[hook].push(fn)
+ }
+ 
++Hooks.prototype.has = function (hook) {
++  if (Array.isArray(this[hook]) === false) {
++    throw new FST_ERR_HOOK_NOT_SUPPORTED(hook)
++  }
++  return this[hook].length > 0
++}
++
+ function buildHooks (h) {
+   const hooks = new Hooks()
+   hooks.onRequest = h.onRequest.slice()
+diff --git a/test/hooks.test.js b/test/hooks.test.js
+index 2e5a3f9..2551b63 100644
+--- a/test/hooks.test.js
++++ b/test/hooks.test.js
+@@ -3670,3 +3670,69 @@ test('socket._meta and timeout listener are cleared on reply.hijack() when onTim
+   )
+   t.assert.strictEqual(hasFastifyTimeoutListenerAfterHijack, false, 'Fastify timeout listener must be removed after reply.hijack()')
+ })
++
++test('hasHook returns whether a request/reply lifecycle hook is registered', async (t) => {
++  const fastify = Fastify()
++
++  t.assert.strictEqual(fastify.hasHook('onRequest'), false)
++
++  fastify.addHook('onRequest', () => {})
++
++  await fastify.ready()
++
++  t.assert.strictEqual(fastify.hasHook('onRequest'), true)
++})
++
++test('hasHook returns whether an application hook is registered', async (t) => {
++  const fastify = Fastify()
++  t.after(() => fastify.close())
++
++  t.assert.strictEqual(fastify.hasHook('onRoute'), false)
++  t.assert.strictEqual(fastify.hasHook('onReady'), false)
++  t.assert.strictEqual(fastify.hasHook('preClose'), false)
++
++  fastify.addHook('onRoute', () => {})
++  fastify.addHook('onReady', () => {})
++  fastify.addHook('preClose', (done) => { done() })
++
++  t.assert.strictEqual(fastify.hasHook('onRoute'), true)
++  t.assert.strictEqual(fastify.hasHook('onReady'), true)
++
++  await fastify.ready()
++
++  t.assert.strictEqual(fastify.hasHook('preClose'), true)
++})
++
++test('hasHook throws FST_ERR_HOOK_NOT_SUPPORTED for a hook name the store does not support', (t) => {
++  t.plan(1)
++
++  const fastify = Fastify()
++
++  t.assert.throws(() => fastify.hasHook('onFoo'), { code: 'FST_ERR_HOOK_NOT_SUPPORTED' })
++})
++
++test('hasHook throws FST_ERR_HOOK_NOT_SUPPORTED for onClose', (t) => {
++  t.plan(1)
++
++  const fastify = Fastify()
++
++  t.assert.throws(() => fastify.hasHook('onClose'), { code: 'FST_ERR_HOOK_NOT_SUPPORTED' })
++})
++
++test('hasHook reflects hooks copied into a child context at registration time', async (t) => {
++  const fastify = Fastify()
++
++  fastify.addHook('onRequest', () => {})
++
++  fastify.register((instance, opts, done) => {
++    t.assert.strictEqual(instance.hasHook('onRequest'), true)
++    t.assert.strictEqual(instance.hasHook('preHandler'), false)
++
++    instance.addHook('preHandler', () => {})
++    done()
++  })
++
++  await fastify.ready()
++
++  t.assert.strictEqual(fastify.hasHook('preHandler'), false)
++})
+diff --git a/test/types/hooks.tst.ts b/test/types/hooks.tst.ts
+index 35ea6e0..4c0fa8c 100644
+--- a/test/types/hooks.tst.ts
++++ b/test/types/hooks.tst.ts
+@@ -22,6 +22,8 @@ import { FastifyRouteConfig, RouteGenericInterface } from '../../types/route.js'
+ 
+ const server = fastify()
+ 
++expect(server.hasHook('onRequest')).type.toBe<boolean>()
++
+ // Test payload generic pass through for preSerialization and onSend
+ 
+ type TestPayloadType = {
+diff --git a/types/instance.d.ts b/types/instance.d.ts
+index f126a5b..acaf6b1 100644
+--- a/types/instance.d.ts
++++ b/types/instance.d.ts
+@@ -223,6 +223,8 @@ export interface FastifyInstance<
+     SchemaCompiler extends FastifySchema = FastifySchema
+   >(opts: Pick<RouteOptions<RawServer, RawRequest, RawReply, RouteGeneric, ContextConfig, SchemaCompiler, TypeProvider>, 'method' | 'url' | 'constraints'>): Omit<FindMyWayFindResult<RawServer>, 'store'>;
+ 
++  hasHook(hookName: string): boolean;
++
+   // addHook: overloads
+ 
+   // Lifecycle addHooks

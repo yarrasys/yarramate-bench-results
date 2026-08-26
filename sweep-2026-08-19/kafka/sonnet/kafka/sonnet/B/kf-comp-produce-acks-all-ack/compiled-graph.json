@@ -1,0 +1,3440 @@
+{
+  "format": "yarramate/graph/v2",
+  "profiles": [
+    "yarramate/core@0.1"
+  ],
+  "documents": [
+    {
+      "id": "kafka",
+      "source": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "kafka#assignor-computes-assignment",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#assignor-reads-partitions",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#broker",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#broker-acks-producer",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#broker-appends-log",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#broker-composes-group-coordinator",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#broker-composes-log-manager",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#broker-composes-metadata-cache",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#broker-composes-replica-fetcher",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#broker-composes-replica-manager",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#broker-manages-partition",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#broker-reads-metadata-cache",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#broker-replicates-followers",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#cluster-composes-broker",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#cluster-composes-controller-quorum",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#cluster-composes-metadata-log",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#cluster-metadata-cache",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#consumer-app-composes-assignor",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#consumer-app-composes-consumer-client",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#consumer-application",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#consumer-client",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#consumer-commits-offsets",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#consumer-fetches-records",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#consumer-group",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#consumer-joins-group",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#consumer-offsets",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#controller",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#controller-composes-metadata-cache",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#controller-composes-raft",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#controller-manages-partitions",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#controller-quorum",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#controller-writes-metadata-log",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#coordinator-delivers-assignment",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#coordinator-manages-group",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#coordinator-manages-offsets",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#group-aggregates-consumer",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#group-coordinator",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#high-watermark",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#in-sync-replica-set",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#kafka-cluster",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#log-appends-segment",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#log-manager",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#log-manager-composes-partition-log",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#log-segment",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#metadata-log",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#metadata-log-to-publisher",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#metadata-publisher",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#partition-assignor",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#partition-log",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#partition-log-composes-segment",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#producer-app-composes-producer-client",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#producer-application",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#producer-client",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#producer-sends-records",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#publisher-updates-cache",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#quorum-aggregates-controller",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#raft-consensus",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#raft-replicates-metadata-log",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#record",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#replica-fetcher",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#replica-manager",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#replica-manager-alterpartition",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#replica-manager-manages-hw",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#replica-manager-manages-isr",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#replica-manager-manages-replicas",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#topic",
+      "type": "concept"
+    },
+    {
+      "id": "kafka#topic-composes-partition",
+      "type": "relationship"
+    },
+    {
+      "id": "kafka#topic-partition",
+      "type": "concept"
+    }
+  ],
+  "claims": [
+    {
+      "id": "kafka#assignor-computes-assignment",
+      "subject": "kafka#partition-assignor",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "kafka#consumer-group"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/35",
+        "line": 402,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#assignor-computes-assignment~content",
+      "subject": "kafka#assignor-computes-assignment",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Partition assignment"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/35/content",
+        "line": 406,
+        "column": 14
+      }
+    },
+    {
+      "id": "kafka#assignor-computes-assignment~description",
+      "subject": "kafka#assignor-computes-assignment",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The group-leader consumer runs the assignor to map partitions to members."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/35/description",
+        "line": 407,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#assignor-reads-partitions",
+      "subject": "kafka#partition-assignor",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "kafka#topic-partition"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/28",
+        "line": 356,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#assignor-reads-partitions~description",
+      "subject": "kafka#assignor-reads-partitions",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The assignor reads the subscribed partitions to distribute them across group members."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/28/description",
+        "line": 361,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#assignor-reads-partitions~mode",
+      "subject": "kafka#assignor-reads-partitions",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/28/mode",
+        "line": 360,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#broker-acks-producer",
+      "subject": "kafka#broker",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "kafka#producer-client"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/33",
+        "line": 388,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#broker-acks-producer~content",
+      "subject": "kafka#broker-acks-producer",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Produce acknowledgement"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/33/content",
+        "line": 392,
+        "column": 14
+      }
+    },
+    {
+      "id": "kafka#broker-acks-producer~description",
+      "subject": "kafka#broker-acks-producer",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "With acks=all the leader waits until the record is replicated to the whole ISR before acknowledging the producer."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/33/description",
+        "line": 393,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#broker-appends-log",
+      "subject": "kafka#broker",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "kafka#partition-log"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/30",
+        "line": 370,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#broker-appends-log~content",
+      "subject": "kafka#broker-appends-log",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Records appended as leader"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/30/content",
+        "line": 374,
+        "column": 14
+      }
+    },
+    {
+      "id": "kafka#broker-appends-log~description",
+      "subject": "kafka#broker-appends-log",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "handleProduceRequest routes to ReplicaManager, which appends to the leader's UnifiedLog via appendAsLeader."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/30/description",
+        "line": 375,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#broker-composes-group-coordinator",
+      "subject": "kafka#broker",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "kafka#group-coordinator"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/5",
+        "line": 237,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#broker-composes-log-manager",
+      "subject": "kafka#broker",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "kafka#log-manager"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/4",
+        "line": 233,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#broker-composes-metadata-cache",
+      "subject": "kafka#broker",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "kafka#cluster-metadata-cache"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/6",
+        "line": 241,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#broker-composes-replica-fetcher",
+      "subject": "kafka#broker",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "kafka#replica-fetcher"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/7",
+        "line": 245,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#broker-composes-replica-fetcher~description",
+      "subject": "kafka#broker-composes-replica-fetcher",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "A broker hosts replica fetcher threads for partitions where it acts as a follower."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/7/description",
+        "line": 249,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#broker-composes-replica-manager",
+      "subject": "kafka#broker",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "kafka#replica-manager"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/3",
+        "line": 229,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#broker-manages-partition",
+      "subject": "kafka#broker",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "kafka#topic-partition"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/20",
+        "line": 308,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#broker-manages-partition~description",
+      "subject": "kafka#broker-manages-partition",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "A broker hosts replicas of partitions, acting as leader or follower."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/20/description",
+        "line": 313,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#broker-manages-partition~mode",
+      "subject": "kafka#broker-manages-partition",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/20/mode",
+        "line": 312,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#broker-reads-metadata-cache",
+      "subject": "kafka#broker",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "kafka#cluster-metadata-cache"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/26",
+        "line": 344,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#broker-reads-metadata-cache~description",
+      "subject": "kafka#broker-reads-metadata-cache",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The broker reads leader and ISR placement from its metadata cache to route requests."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/26/description",
+        "line": 349,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#broker-reads-metadata-cache~mode",
+      "subject": "kafka#broker-reads-metadata-cache",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/26/mode",
+        "line": 348,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#broker-replicates-followers",
+      "subject": "kafka#broker",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "kafka#replica-fetcher"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/32",
+        "line": 382,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#broker-replicates-followers~content",
+      "subject": "kafka#broker-replicates-followers",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Replicated records (leader to follower replicas within the ISR)"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/32/content",
+        "line": 386,
+        "column": 14
+      }
+    },
+    {
+      "id": "kafka#broker-replicates-followers~description",
+      "subject": "kafka#broker-replicates-followers",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The leader broker serves fetch requests from follower brokers' replica fetcher threads."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/32/description",
+        "line": 387,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#broker~description",
+      "subject": "kafka#broker",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "KRaft broker node (BrokerServer). It serves produce and fetch requests, hosts partition replicas, and runs a group coordinator. A node may combine the broker and controller roles in one process (process.roles=broker,controller)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/6/description",
+        "line": 62,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#broker~kind",
+      "subject": "kafka#broker",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/6/kind",
+        "line": 59,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#broker~name",
+      "subject": "kafka#broker",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Broker"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/6/name",
+        "line": 60,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#broker~status",
+      "subject": "kafka#broker",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/6/status",
+        "line": 61,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#cluster-composes-broker",
+      "subject": "kafka#kafka-cluster",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "kafka#broker"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/1",
+        "line": 221,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#cluster-composes-controller-quorum",
+      "subject": "kafka#kafka-cluster",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "kafka#controller-quorum"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/0",
+        "line": 217,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#cluster-composes-metadata-log",
+      "subject": "kafka#kafka-cluster",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "kafka#metadata-log"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/2",
+        "line": 225,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#cluster-metadata-cache~description",
+      "subject": "kafka#cluster-metadata-cache",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "KRaftMetadataCache: each node's in-memory MetadataImage of the committed cluster metadata, swapped wholesale on every update (metadata/KRaftMetadataCache.java)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/23/description",
+        "line": 194,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#cluster-metadata-cache~kind",
+      "subject": "kafka#cluster-metadata-cache",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#artifact"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/23/kind",
+        "line": 191,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#cluster-metadata-cache~name",
+      "subject": "kafka#cluster-metadata-cache",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Cluster metadata cache"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/23/name",
+        "line": 192,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#cluster-metadata-cache~status",
+      "subject": "kafka#cluster-metadata-cache",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/23/status",
+        "line": 193,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#consumer-app-composes-assignor",
+      "subject": "kafka#consumer-application",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "kafka#partition-assignor"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/15",
+        "line": 278,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#consumer-app-composes-consumer-client",
+      "subject": "kafka#consumer-application",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "kafka#consumer-client"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/14",
+        "line": 274,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#consumer-application~description",
+      "subject": "kafka#consumer-application",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Application that subscribes to topics and consumes records as a member of a consumer group. The repository ships a KafkaConsumer client library for it; the actor itself is an interpretation."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/1/description",
+        "line": 17,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#consumer-application~kind",
+      "subject": "kafka#consumer-application",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#businessActor"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/1/kind",
+        "line": 14,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#consumer-application~name",
+      "subject": "kafka#consumer-application",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Consumer application"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/1/name",
+        "line": 15,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#consumer-application~status",
+      "subject": "kafka#consumer-application",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/1/status",
+        "line": 16,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#consumer-client~description",
+      "subject": "kafka#consumer-client",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "KafkaConsumer, a facade over a ConsumerDelegate. The classic delegate uses a ConsumerCoordinator to join groups and a Fetcher to pull records from partition leaders (clients/consumer)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/3/description",
+        "line": 35,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#consumer-client~kind",
+      "subject": "kafka#consumer-client",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/3/kind",
+        "line": 32,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#consumer-client~name",
+      "subject": "kafka#consumer-client",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Consumer client"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/3/name",
+        "line": 33,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#consumer-client~status",
+      "subject": "kafka#consumer-client",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/3/status",
+        "line": 34,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#consumer-commits-offsets",
+      "subject": "kafka#consumer-client",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "kafka#group-coordinator"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/38",
+        "line": 420,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#consumer-commits-offsets~content",
+      "subject": "kafka#consumer-commits-offsets",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Offset commit"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/38/content",
+        "line": 424,
+        "column": 14
+      }
+    },
+    {
+      "id": "kafka#consumer-commits-offsets~description",
+      "subject": "kafka#consumer-commits-offsets",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The consumer commits offsets (sync or async) to its group coordinator."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/38/description",
+        "line": 425,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#consumer-fetches-records",
+      "subject": "kafka#consumer-client",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "kafka#broker"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/37",
+        "line": 414,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#consumer-fetches-records~content",
+      "subject": "kafka#consumer-fetches-records",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Fetch request (poll)"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/37/content",
+        "line": 418,
+        "column": 14
+      }
+    },
+    {
+      "id": "kafka#consumer-fetches-records~description",
+      "subject": "kafka#consumer-fetches-records",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The consumer's Fetcher issues Fetch requests to partition leaders and returns the collected records."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/37/description",
+        "line": 419,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#consumer-group~description",
+      "subject": "kafka#consumer-group",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "A consumer group: members collectively consume a set of topics, each partition assigned to exactly one member, sharing committed offsets."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/24/description",
+        "line": 203,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#consumer-group~kind",
+      "subject": "kafka#consumer-group",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/24/kind",
+        "line": 200,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#consumer-group~name",
+      "subject": "kafka#consumer-group",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Consumer group"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/24/name",
+        "line": 201,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#consumer-group~status",
+      "subject": "kafka#consumer-group",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/24/status",
+        "line": 202,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#consumer-joins-group",
+      "subject": "kafka#consumer-client",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "kafka#group-coordinator"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/34",
+        "line": 396,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#consumer-joins-group~content",
+      "subject": "kafka#consumer-joins-group",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Join group and heartbeat"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/34/content",
+        "line": 400,
+        "column": 14
+      }
+    },
+    {
+      "id": "kafka#consumer-joins-group~description",
+      "subject": "kafka#consumer-joins-group",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The consumer's coordinator joins (or rejoins) the group and heartbeats to stay alive."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/34/description",
+        "line": 401,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#consumer-offsets~description",
+      "subject": "kafka#consumer-offsets",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "__consumer_offsets: the compacted internal topic storing committed consumer offsets and group metadata, written by the group coordinator (common/internals/Topic.java; OffsetMetadataManager)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/25/description",
+        "line": 210,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#consumer-offsets~kind",
+      "subject": "kafka#consumer-offsets",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/25/kind",
+        "line": 207,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#consumer-offsets~name",
+      "subject": "kafka#consumer-offsets",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Committed offsets"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/25/name",
+        "line": 208,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#consumer-offsets~status",
+      "subject": "kafka#consumer-offsets",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/25/status",
+        "line": 209,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#controller-composes-metadata-cache",
+      "subject": "kafka#controller",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "kafka#cluster-metadata-cache"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/12",
+        "line": 266,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#controller-composes-raft",
+      "subject": "kafka#controller",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "kafka#raft-consensus"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/11",
+        "line": 262,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#controller-manages-partitions",
+      "subject": "kafka#controller",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "kafka#topic-partition"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/27",
+        "line": 350,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#controller-manages-partitions~description",
+      "subject": "kafka#controller-manages-partitions",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The controller sets partition leader, replicas, and ISR via PartitionRegistration records in the metadata log."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/27/description",
+        "line": 355,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#controller-manages-partitions~mode",
+      "subject": "kafka#controller-manages-partitions",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/27/mode",
+        "line": 354,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#controller-quorum~description",
+      "subject": "kafka#controller-quorum",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "The configured controller voters that form the KRaft quorum. They elect the active controller and replicate the metadata log among themselves."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/8/description",
+        "line": 78,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#controller-quorum~kind",
+      "subject": "kafka#controller-quorum",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/8/kind",
+        "line": 75,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#controller-quorum~name",
+      "subject": "kafka#controller-quorum",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Controller quorum"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/8/name",
+        "line": 76,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#controller-quorum~status",
+      "subject": "kafka#controller-quorum",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/8/status",
+        "line": 77,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#controller-writes-metadata-log",
+      "subject": "kafka#controller",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "kafka#metadata-log"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/19",
+        "line": 302,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#controller-writes-metadata-log~description",
+      "subject": "kafka#controller-writes-metadata-log",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The active controller appends metadata records (the Raft leader writes first)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/19/description",
+        "line": 307,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#controller-writes-metadata-log~mode",
+      "subject": "kafka#controller-writes-metadata-log",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/19/mode",
+        "line": 306,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#controller~description",
+      "subject": "kafka#controller",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "KRaft controller node (ControllerServer hosting a QuorumController). The Raft leader of the metadata log is the single active controller that manages cluster metadata; all other controllers stand by."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/7/description",
+        "line": 70,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#controller~kind",
+      "subject": "kafka#controller",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/7/kind",
+        "line": 67,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#controller~name",
+      "subject": "kafka#controller",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Controller"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/7/name",
+        "line": 68,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#controller~status",
+      "subject": "kafka#controller",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/7/status",
+        "line": 69,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#coordinator-delivers-assignment",
+      "subject": "kafka#group-coordinator",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "kafka#consumer-client"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/36",
+        "line": 408,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#coordinator-delivers-assignment~content",
+      "subject": "kafka#coordinator-delivers-assignment",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Partition assignment"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/36/content",
+        "line": 412,
+        "column": 14
+      }
+    },
+    {
+      "id": "kafka#coordinator-delivers-assignment~description",
+      "subject": "kafka#coordinator-delivers-assignment",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The coordinator delivers each member's assignment through the sync/heartbeat response."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/36/description",
+        "line": 413,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#coordinator-manages-group",
+      "subject": "kafka#group-coordinator",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "kafka#consumer-group"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/24",
+        "line": 332,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#coordinator-manages-group~description",
+      "subject": "kafka#coordinator-manages-group",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The group coordinator owns consumer-group membership and assignment state."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/24/description",
+        "line": 337,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#coordinator-manages-group~mode",
+      "subject": "kafka#coordinator-manages-group",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/24/mode",
+        "line": 336,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#coordinator-manages-offsets",
+      "subject": "kafka#group-coordinator",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "kafka#consumer-offsets"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/25",
+        "line": 338,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#coordinator-manages-offsets~description",
+      "subject": "kafka#coordinator-manages-offsets",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The group coordinator commits and reads offsets in the __consumer_offsets topic."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/25/description",
+        "line": 343,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#coordinator-manages-offsets~mode",
+      "subject": "kafka#coordinator-manages-offsets",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/25/mode",
+        "line": 342,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#group-aggregates-consumer",
+      "subject": "kafka#consumer-group",
+      "predicate": "yarramate/core@0.1#aggregation",
+      "object": {
+        "ref": "kafka#consumer-client"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/17",
+        "line": 289,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#group-aggregates-consumer~description",
+      "subject": "kafka#group-aggregates-consumer",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "A consumer group aggregates its consumer members."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/17/description",
+        "line": 293,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#group-coordinator~description",
+      "subject": "kafka#group-coordinator",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "GroupCoordinatorService running on a broker. It manages consumer groups, assignment, and committed offsets, persisting them to the __consumer_offsets topic (group-coordinator module)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/12/description",
+        "line": 107,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#group-coordinator~kind",
+      "subject": "kafka#group-coordinator",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/12/kind",
+        "line": 104,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#group-coordinator~name",
+      "subject": "kafka#group-coordinator",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Group coordinator"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/12/name",
+        "line": 105,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#group-coordinator~status",
+      "subject": "kafka#group-coordinator",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/12/status",
+        "line": 106,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#high-watermark~description",
+      "subject": "kafka#high-watermark",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "The highest offset replicated to all ISR replicas. It is monotonic and bounds the offsets visible to consumers (UnifiedLog.highWatermarkMetadata)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/18/description",
+        "line": 155,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#high-watermark~kind",
+      "subject": "kafka#high-watermark",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/18/kind",
+        "line": 152,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#high-watermark~name",
+      "subject": "kafka#high-watermark",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "High watermark"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/18/name",
+        "line": 153,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#high-watermark~status",
+      "subject": "kafka#high-watermark",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/18/status",
+        "line": 154,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#in-sync-replica-set~description",
+      "subject": "kafka#in-sync-replica-set",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "The ISR: the leader plus the follower replicas caught up within the configured lag bound. It gates acks=all durability and high-watermark advancement."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/17/description",
+        "line": 148,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#in-sync-replica-set~kind",
+      "subject": "kafka#in-sync-replica-set",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/17/kind",
+        "line": 145,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#in-sync-replica-set~name",
+      "subject": "kafka#in-sync-replica-set",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "In-sync replica set"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/17/name",
+        "line": 146,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#in-sync-replica-set~status",
+      "subject": "kafka#in-sync-replica-set",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/17/status",
+        "line": 147,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#kafka-cluster~description",
+      "subject": "kafka#kafka-cluster",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "A set of Kafka nodes sharing a single replicated metadata log. KafkaRaftServer constructs each node from its process.roles; SharedServer owns the shared Raft manager and metadata loader."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/5/description",
+        "line": 54,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#kafka-cluster~kind",
+      "subject": "kafka#kafka-cluster",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/5/kind",
+        "line": 51,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#kafka-cluster~name",
+      "subject": "kafka#kafka-cluster",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Kafka cluster"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/5/name",
+        "line": 52,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#kafka-cluster~status",
+      "subject": "kafka#kafka-cluster",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/5/status",
+        "line": 53,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#log-appends-segment",
+      "subject": "kafka#partition-log",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "kafka#log-segment"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/31",
+        "line": 376,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#log-appends-segment~content",
+      "subject": "kafka#log-appends-segment",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Records appended to the active segment"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/31/content",
+        "line": 380,
+        "column": 14
+      }
+    },
+    {
+      "id": "kafka#log-appends-segment~description",
+      "subject": "kafka#log-appends-segment",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "UnifiedLog.append writes to the active LogSegment, assigning offsets and updating the offset/time indexes."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/31/description",
+        "line": 381,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#log-manager-composes-partition-log",
+      "subject": "kafka#log-manager",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "kafka#partition-log"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/8",
+        "line": 250,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#log-manager~description",
+      "subject": "kafka#log-manager",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "LogManager (kafka.log) responsible for creating, loading, and retaining the on-disk partition logs across the configured log directories."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/11/description",
+        "line": 100,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#log-manager~kind",
+      "subject": "kafka#log-manager",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/11/kind",
+        "line": 97,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#log-manager~name",
+      "subject": "kafka#log-manager",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Log manager"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/11/name",
+        "line": 98,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#log-manager~status",
+      "subject": "kafka#log-manager",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/11/status",
+        "line": 99,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#log-segment~description",
+      "subject": "kafka#log-segment",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "LogSegment: a rollable log file with an offset index and a time index. Segments compose a partition log and are rolled by size or time (storage/log/LogSegment.java)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/21/description",
+        "line": 179,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#log-segment~kind",
+      "subject": "kafka#log-segment",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#artifact"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/21/kind",
+        "line": 176,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#log-segment~name",
+      "subject": "kafka#log-segment",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Log segment"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/21/name",
+        "line": 177,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#log-segment~status",
+      "subject": "kafka#log-segment",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/21/status",
+        "line": 178,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#metadata-log-to-publisher",
+      "subject": "kafka#metadata-log",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "kafka#metadata-publisher"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/39",
+        "line": 428,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#metadata-log-to-publisher~content",
+      "subject": "kafka#metadata-log-to-publisher",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Committed metadata batches"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/39/content",
+        "line": 432,
+        "column": 14
+      }
+    },
+    {
+      "id": "kafka#metadata-log-to-publisher~description",
+      "subject": "kafka#metadata-log-to-publisher",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The Raft client feeds committed batches to the MetadataLoader (a Raft listener)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/39/description",
+        "line": 433,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#metadata-log~description",
+      "subject": "kafka#metadata-log",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "__cluster_metadata partition 0: the single internal topic that stores all cluster metadata (topics, partitions, broker registrations, configs) and is replicated by Raft (common/internals/Topic.java; KafkaRaftLog)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/22/description",
+        "line": 186,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#metadata-log~kind",
+      "subject": "kafka#metadata-log",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#artifact"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/22/kind",
+        "line": 183,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#metadata-log~name",
+      "subject": "kafka#metadata-log",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Metadata log"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/22/name",
+        "line": 184,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#metadata-log~status",
+      "subject": "kafka#metadata-log",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/22/status",
+        "line": 185,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#metadata-publisher~description",
+      "subject": "kafka#metadata-publisher",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "MetadataLoader with its MetadataPublisher implementations (notably BrokerMetadataPublisher). It turns committed metadata batches into a MetadataImage and publishes it to each node's in-memory cache and runtime."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/14/description",
+        "line": 123,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#metadata-publisher~kind",
+      "subject": "kafka#metadata-publisher",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/14/kind",
+        "line": 120,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#metadata-publisher~name",
+      "subject": "kafka#metadata-publisher",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Metadata publisher"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/14/name",
+        "line": 121,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#metadata-publisher~status",
+      "subject": "kafka#metadata-publisher",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/14/status",
+        "line": 122,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#partition-assignor~description",
+      "subject": "kafka#partition-assignor",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Client-side partition assignor run by the group-leader consumer to map partitions to members. The cooperative-sticky assignor is the default (CooperativeStickyAssignor), with eager sticky, range, and round-robin alternatives in the same package."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/4/description",
+        "line": 43,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#partition-assignor~kind",
+      "subject": "kafka#partition-assignor",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/4/kind",
+        "line": 40,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#partition-assignor~name",
+      "subject": "kafka#partition-assignor",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Partition assignor"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/4/name",
+        "line": 41,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#partition-assignor~status",
+      "subject": "kafka#partition-assignor",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/4/status",
+        "line": 42,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#partition-log-composes-segment",
+      "subject": "kafka#partition-log",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "kafka#log-segment"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/9",
+        "line": 254,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#partition-log~description",
+      "subject": "kafka#partition-log",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "UnifiedLog: the append-only, offset-indexed log for one partition replica on disk. Appends as leader assign offsets; appends as follower replicate them (storage/log/UnifiedLog.java)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/20/description",
+        "line": 171,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#partition-log~kind",
+      "subject": "kafka#partition-log",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#artifact"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/20/kind",
+        "line": 168,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#partition-log~name",
+      "subject": "kafka#partition-log",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Partition log"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/20/name",
+        "line": 169,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#partition-log~status",
+      "subject": "kafka#partition-log",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/20/status",
+        "line": 170,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#producer-app-composes-producer-client",
+      "subject": "kafka#producer-application",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "kafka#producer-client"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/13",
+        "line": 270,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#producer-application~description",
+      "subject": "kafka#producer-application",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "Application that publishes records to Kafka topics. The repository ships a KafkaProducer client library for it; the actor itself is an interpretation."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/0/description",
+        "line": 10,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#producer-application~kind",
+      "subject": "kafka#producer-application",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#businessActor"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/0/kind",
+        "line": 7,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#producer-application~name",
+      "subject": "kafka#producer-application",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Producer application"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/0/name",
+        "line": 8,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#producer-application~status",
+      "subject": "kafka#producer-application",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/0/status",
+        "line": 9,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#producer-client~description",
+      "subject": "kafka#producer-client",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "KafkaProducer with its RecordAccumulator and background Sender thread (clients/producer). It batches records per partition and sends Produce requests to partition leaders; the acks setting controls durability."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/2/description",
+        "line": 27,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#producer-client~kind",
+      "subject": "kafka#producer-client",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/2/kind",
+        "line": 24,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#producer-client~name",
+      "subject": "kafka#producer-client",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Producer client"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/2/name",
+        "line": 25,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#producer-client~status",
+      "subject": "kafka#producer-client",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/2/status",
+        "line": 26,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#producer-sends-records",
+      "subject": "kafka#producer-client",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "kafka#broker"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/29",
+        "line": 364,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#producer-sends-records~content",
+      "subject": "kafka#producer-sends-records",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "Produce request (batched producer records)"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/29/content",
+        "line": 368,
+        "column": 14
+      }
+    },
+    {
+      "id": "kafka#producer-sends-records~description",
+      "subject": "kafka#producer-sends-records",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The Sender builds a ProduceRequest with the configured acks and sends ready batches to the partition leader."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/29/description",
+        "line": 369,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#publisher-updates-cache",
+      "subject": "kafka#metadata-publisher",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "kafka#cluster-metadata-cache"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/40",
+        "line": 434,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#publisher-updates-cache~content",
+      "subject": "kafka#publisher-updates-cache",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "New metadata image"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/40/content",
+        "line": 438,
+        "column": 14
+      }
+    },
+    {
+      "id": "kafka#publisher-updates-cache~description",
+      "subject": "kafka#publisher-updates-cache",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "BrokerMetadataPublisher calls metadataCache.setImage with each new MetadataImage."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/40/description",
+        "line": 439,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#quorum-aggregates-controller",
+      "subject": "kafka#controller-quorum",
+      "predicate": "yarramate/core@0.1#aggregation",
+      "object": {
+        "ref": "kafka#controller"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/16",
+        "line": 284,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#quorum-aggregates-controller~description",
+      "subject": "kafka#quorum-aggregates-controller",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The controller quorum is the set of controller voters that elect the active controller."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/16/description",
+        "line": 288,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#raft-consensus~description",
+      "subject": "kafka#raft-consensus",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "KafkaRaftClient, the Raft implementation over the metadata log. Leader election is pure Raft; log replication is follower-pull (raft module)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/9/description",
+        "line": 85,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#raft-consensus~kind",
+      "subject": "kafka#raft-consensus",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/9/kind",
+        "line": 82,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#raft-consensus~name",
+      "subject": "kafka#raft-consensus",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Raft consensus engine"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/9/name",
+        "line": 83,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#raft-consensus~status",
+      "subject": "kafka#raft-consensus",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/9/status",
+        "line": 84,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#raft-replicates-metadata-log",
+      "subject": "kafka#raft-consensus",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "kafka#metadata-log"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/18",
+        "line": 296,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#raft-replicates-metadata-log~description",
+      "subject": "kafka#raft-replicates-metadata-log",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The Raft engine appends to and replicates the metadata log."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/18/description",
+        "line": 301,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#raft-replicates-metadata-log~mode",
+      "subject": "kafka#raft-replicates-metadata-log",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/18/mode",
+        "line": 300,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#record~description",
+      "subject": "kafka#record",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "A Kafka record (key, value, timestamp, headers) produced and consumed as batches of MemoryRecords."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/19/description",
+        "line": 162,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#record~kind",
+      "subject": "kafka#record",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/19/kind",
+        "line": 159,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#record~name",
+      "subject": "kafka#record",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Record"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/19/name",
+        "line": 160,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#record~status",
+      "subject": "kafka#record",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/19/status",
+        "line": 161,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#replica-fetcher~description",
+      "subject": "kafka#replica-fetcher",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "ReplicaFetcherThread/Manager on a follower broker. It fetches records from the leader, appends them to the local replica, and advances the follower's high watermark (core/server/ReplicaFetcherThread.scala)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/13/description",
+        "line": 115,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#replica-fetcher~kind",
+      "subject": "kafka#replica-fetcher",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/13/kind",
+        "line": 112,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#replica-fetcher~name",
+      "subject": "kafka#replica-fetcher",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Replica fetcher"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/13/name",
+        "line": 113,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#replica-fetcher~status",
+      "subject": "kafka#replica-fetcher",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/13/status",
+        "line": 114,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#replica-manager-alterpartition",
+      "subject": "kafka#replica-manager",
+      "predicate": "yarramate/core@0.1#flow",
+      "object": {
+        "ref": "kafka#controller"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/41",
+        "line": 440,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#replica-manager-alterpartition~content",
+      "subject": "kafka#replica-manager-alterpartition",
+      "predicate": "yarramate/flow/content",
+      "object": {
+        "value": "AlterPartition ISR change requests"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/41/content",
+        "line": 444,
+        "column": 14
+      }
+    },
+    {
+      "id": "kafka#replica-manager-alterpartition~description",
+      "subject": "kafka#replica-manager-alterpartition",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "The broker sends ISR changes to the controller, which commits the new ISR to the metadata log."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/41/description",
+        "line": 445,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#replica-manager-manages-hw",
+      "subject": "kafka#replica-manager",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "kafka#high-watermark"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/23",
+        "line": 326,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#replica-manager-manages-hw~description",
+      "subject": "kafka#replica-manager-manages-hw",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "ReplicaManager advances the high watermark to the minimum log-end offset across the ISR."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/23/description",
+        "line": 331,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#replica-manager-manages-hw~mode",
+      "subject": "kafka#replica-manager-manages-hw",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/23/mode",
+        "line": 330,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#replica-manager-manages-isr",
+      "subject": "kafka#replica-manager",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "kafka#in-sync-replica-set"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/22",
+        "line": 320,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#replica-manager-manages-isr~description",
+      "subject": "kafka#replica-manager-manages-isr",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "ReplicaManager periodically shrinks the ISR and expands it as followers catch up."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/22/description",
+        "line": 325,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#replica-manager-manages-isr~mode",
+      "subject": "kafka#replica-manager-manages-isr",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/22/mode",
+        "line": 324,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#replica-manager-manages-replicas",
+      "subject": "kafka#replica-manager",
+      "predicate": "yarramate/core@0.1#access",
+      "object": {
+        "ref": "kafka#topic-partition"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/21",
+        "line": 314,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#replica-manager-manages-replicas~description",
+      "subject": "kafka#replica-manager-manages-replicas",
+      "predicate": "yarramate/relationship/description",
+      "object": {
+        "value": "ReplicaManager holds the hosted partitions and drives append, fetch, and leader/follower transitions."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/21/description",
+        "line": 319,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#replica-manager-manages-replicas~mode",
+      "subject": "kafka#replica-manager-manages-replicas",
+      "predicate": "yarramate/access/mode",
+      "object": {
+        "value": "read-write"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/21/mode",
+        "line": 318,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#replica-manager~description",
+      "subject": "kafka#replica-manager",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "ReplicaManager on a broker. It manages the hosted partition replicas, appends records, serves fetches, shrinks and expands the ISR, and advances the high watermark (core/server/ReplicaManager.scala)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/10/description",
+        "line": 92,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#replica-manager~kind",
+      "subject": "kafka#replica-manager",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#applicationComponent"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/10/kind",
+        "line": 89,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#replica-manager~name",
+      "subject": "kafka#replica-manager",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Replica manager"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/10/name",
+        "line": 90,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#replica-manager~status",
+      "subject": "kafka#replica-manager",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/10/status",
+        "line": 91,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#topic-composes-partition",
+      "subject": "kafka#topic",
+      "predicate": "yarramate/core@0.1#composition",
+      "object": {
+        "ref": "kafka#topic-partition"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/relationships/10",
+        "line": 258,
+        "column": 5
+      }
+    },
+    {
+      "id": "kafka#topic-partition~description",
+      "subject": "kafka#topic-partition",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "A partition: the unit of replication. It has one leader replica and zero or more follower replicas; leader, replicas, and ISR are recorded as a PartitionRegistration in the metadata log (core/cluster/Partition.scala)."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/16/description",
+        "line": 140,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#topic-partition~kind",
+      "subject": "kafka#topic-partition",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/16/kind",
+        "line": 137,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#topic-partition~name",
+      "subject": "kafka#topic-partition",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Partition"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/16/name",
+        "line": 138,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#topic-partition~status",
+      "subject": "kafka#topic-partition",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/16/status",
+        "line": 139,
+        "column": 13
+      }
+    },
+    {
+      "id": "kafka#topic~description",
+      "subject": "kafka#topic",
+      "predicate": "yarramate/concept/description",
+      "object": {
+        "value": "A Kafka topic: a logical, ordered stream of records partitioned for parallelism and replication across brokers."
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/15/description",
+        "line": 133,
+        "column": 18
+      }
+    },
+    {
+      "id": "kafka#topic~kind",
+      "subject": "kafka#topic",
+      "predicate": "yarramate/concept/kind",
+      "object": {
+        "value": "yarramate/core@0.1#dataObject"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/15/kind",
+        "line": 130,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#topic~name",
+      "subject": "kafka#topic",
+      "predicate": "yarramate/concept/name",
+      "object": {
+        "value": "Topic"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/15/name",
+        "line": 131,
+        "column": 11
+      }
+    },
+    {
+      "id": "kafka#topic~status",
+      "subject": "kafka#topic",
+      "predicate": "yarramate/lifecycle/status",
+      "object": {
+        "value": "current"
+      },
+      "origin": "declared",
+      "source": {
+        "document": "kafka",
+        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/kafka/sonnet/B/kf-comp-produce-acks-all-ack/repo/.yarramate/architecture/kafka.yaml",
+        "pointer": "/concepts/15/status",
+        "line": 132,
+        "column": 13
+      }
+    }
+  ]
+}

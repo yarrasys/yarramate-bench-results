@@ -1,0 +1,142 @@
+# driver-haiku.log
+[1/31] httpie A ht-comp-download-filename
+[2/31] httpie A ht-comp-plugin-registry-retire
+[3/31] httpie A ht-comp-session-lifecycle
+[4/31] httpie A ht-comp-download-output-pipeline
+[5/31] httpie A ht-comp-request-body-pipeline
+[6/31] httpie A ht-comp-offline-short-circuit
+[7/31] httpie A ht-change-download-dir
+[8/31] httpie A ht-change-redact-auth-output
+[9/31] httpie A ht-change-session-auth-plugin-error
+[10/31] httpie B ht-comp-download-filename
+[11/31] httpie B ht-comp-plugin-registry-retire
+[12/31] httpie B ht-comp-session-lifecycle
+[13/31] httpie B ht-comp-download-output-pipeline
+[14/31] httpie B ht-comp-request-body-pipeline
+[15/31] httpie B ht-comp-offline-short-circuit
+[16/31] httpie B ht-change-download-dir
+[17/31] httpie B ht-change-redact-auth-output
+[18/31] httpie B ht-change-session-auth-plugin-error
+[19/31] httpie B ht-mm-manager-session-store
+[20/31] httpie B ht-mm-update-checker
+[21/31] httpie C ht-comp-download-filename
+[22/31] httpie C ht-comp-plugin-registry-retire
+[23/31] httpie C ht-comp-session-lifecycle
+[24/31] httpie C ht-comp-download-output-pipeline
+[25/31] httpie C ht-comp-request-body-pipeline
+[26/31] httpie C ht-comp-offline-short-circuit
+[27/31] httpie C ht-change-download-dir
+[28/31] httpie C ht-change-redact-auth-output
+[29/31] httpie C ht-change-session-auth-plugin-error
+[30/31] httpie C ht-mm-manager-session-store
+[31/31] httpie C ht-mm-update-checker
+done: 31 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/runs.jsonl
+[1/31] httpie A ht-comp-download-filename — already recorded, skipped
+[2/31] httpie A ht-comp-plugin-registry-retire — already recorded, skipped
+[3/31] httpie A ht-comp-session-lifecycle — already recorded, skipped
+[4/31] httpie A ht-comp-download-output-pipeline — already recorded, skipped
+[5/31] httpie A ht-comp-request-body-pipeline — already recorded, skipped
+[6/31] httpie A ht-comp-offline-short-circuit — already recorded, skipped
+[7/31] httpie A ht-change-download-dir — already recorded, skipped
+[8/31] httpie A ht-change-redact-auth-output — already recorded, skipped
+[9/31] httpie A ht-change-session-auth-plugin-error — already recorded, skipped
+[10/31] httpie B ht-comp-download-filename — already recorded, skipped
+[11/31] httpie B ht-comp-plugin-registry-retire — already recorded, skipped
+[12/31] httpie B ht-comp-session-lifecycle — already recorded, skipped
+[13/31] httpie B ht-comp-download-output-pipeline — already recorded, skipped
+[14/31] httpie B ht-comp-request-body-pipeline — already recorded, skipped
+[15/31] httpie B ht-comp-offline-short-circuit — already recorded, skipped
+[16/31] httpie B ht-change-download-dir — already recorded, skipped
+[17/31] httpie B ht-change-redact-auth-output — already recorded, skipped
+[18/31] httpie B ht-change-session-auth-plugin-error — already recorded, skipped
+[19/31] httpie B ht-mm-manager-session-store — already recorded, skipped
+[20/31] httpie B ht-mm-update-checker — already recorded, skipped
+[21/31] httpie C ht-comp-download-filename — already recorded, skipped
+[22/31] httpie C ht-comp-plugin-registry-retire — already recorded, skipped
+[23/31] httpie C ht-comp-session-lifecycle — already recorded, skipped
+[24/31] httpie C ht-comp-download-output-pipeline — already recorded, skipped
+[25/31] httpie C ht-comp-request-body-pipeline — already recorded, skipped
+[26/31] httpie C ht-comp-offline-short-circuit — already recorded, skipped
+[27/31] httpie C ht-change-download-dir — already recorded, skipped
+[28/31] httpie C ht-change-redact-auth-output — already recorded, skipped
+[29/31] httpie C ht-change-session-auth-plugin-error — already recorded, skipped
+[30/31] httpie C ht-mm-manager-session-store — already recorded, skipped
+[31/31] httpie C ht-mm-update-checker — already recorded, skipped
+done: 31 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/runs.jsonl
+
+
+# driver-sonnet.log
+[1/31] httpie A ht-comp-download-filename
+[2/31] httpie A ht-comp-plugin-registry-retire
+[3/31] httpie A ht-comp-session-lifecycle
+[4/31] httpie A ht-comp-download-output-pipeline
+[5/31] httpie A ht-comp-request-body-pipeline
+[6/31] httpie A ht-comp-offline-short-circuit
+[7/31] httpie A ht-change-download-dir
+[8/31] httpie A ht-change-redact-auth-output
+[9/31] httpie A ht-change-session-auth-plugin-error
+[10/31] httpie B ht-comp-download-filename
+[1/31] httpie A ht-comp-download-filename — already recorded, skipped
+[2/31] httpie A ht-comp-plugin-registry-retire — already recorded, skipped
+[3/31] httpie A ht-comp-session-lifecycle — already recorded, skipped
+[4/31] httpie A ht-comp-download-output-pipeline — already recorded, skipped
+[5/31] httpie A ht-comp-request-body-pipeline — already recorded, skipped
+[6/31] httpie A ht-comp-offline-short-circuit — already recorded, skipped
+[7/31] httpie A ht-change-download-dir — already recorded, skipped
+[8/31] httpie A ht-change-redact-auth-output — already recorded, skipped
+[9/31] httpie A ht-change-session-auth-plugin-error — already recorded, skipped
+[10/31] httpie B ht-comp-download-filename
+[11/31] httpie B ht-comp-plugin-registry-retire
+[12/31] httpie B ht-comp-session-lifecycle
+[13/31] httpie B ht-comp-download-output-pipeline
+[14/31] httpie B ht-comp-request-body-pipeline
+[15/31] httpie B ht-comp-offline-short-circuit
+[16/31] httpie B ht-change-download-dir
+[17/31] httpie B ht-change-redact-auth-output
+[18/31] httpie B ht-change-session-auth-plugin-error
+[19/31] httpie B ht-mm-manager-session-store
+[20/31] httpie B ht-mm-update-checker
+[21/31] httpie C ht-comp-download-filename
+[22/31] httpie C ht-comp-plugin-registry-retire
+[23/31] httpie C ht-comp-session-lifecycle
+[24/31] httpie C ht-comp-download-output-pipeline
+[25/31] httpie C ht-comp-request-body-pipeline
+[26/31] httpie C ht-comp-offline-short-circuit
+[27/31] httpie C ht-change-download-dir
+[28/31] httpie C ht-change-redact-auth-output
+[29/31] httpie C ht-change-session-auth-plugin-error
+[30/31] httpie C ht-mm-manager-session-store
+[31/31] httpie C ht-mm-update-checker
+done: 31 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/runs.jsonl
+[1/31] httpie A ht-comp-download-filename — already recorded, skipped
+[2/31] httpie A ht-comp-plugin-registry-retire — already recorded, skipped
+[3/31] httpie A ht-comp-session-lifecycle — already recorded, skipped
+[4/31] httpie A ht-comp-download-output-pipeline — already recorded, skipped
+[5/31] httpie A ht-comp-request-body-pipeline — already recorded, skipped
+[6/31] httpie A ht-comp-offline-short-circuit — already recorded, skipped
+[7/31] httpie A ht-change-download-dir — already recorded, skipped
+[8/31] httpie A ht-change-redact-auth-output — already recorded, skipped
+[9/31] httpie A ht-change-session-auth-plugin-error — already recorded, skipped
+[10/31] httpie B ht-comp-download-filename — already recorded, skipped
+[11/31] httpie B ht-comp-plugin-registry-retire — already recorded, skipped
+[12/31] httpie B ht-comp-session-lifecycle — already recorded, skipped
+[13/31] httpie B ht-comp-download-output-pipeline — already recorded, skipped
+[14/31] httpie B ht-comp-request-body-pipeline — already recorded, skipped
+[15/31] httpie B ht-comp-offline-short-circuit — already recorded, skipped
+[16/31] httpie B ht-change-download-dir — already recorded, skipped
+[17/31] httpie B ht-change-redact-auth-output — already recorded, skipped
+[18/31] httpie B ht-change-session-auth-plugin-error — already recorded, skipped
+[19/31] httpie B ht-mm-manager-session-store — already recorded, skipped
+[20/31] httpie B ht-mm-update-checker — already recorded, skipped
+[21/31] httpie C ht-comp-download-filename — already recorded, skipped
+[22/31] httpie C ht-comp-plugin-registry-retire — already recorded, skipped
+[23/31] httpie C ht-comp-session-lifecycle — already recorded, skipped
+[24/31] httpie C ht-comp-download-output-pipeline — already recorded, skipped
+[25/31] httpie C ht-comp-request-body-pipeline — already recorded, skipped
+[26/31] httpie C ht-comp-offline-short-circuit — already recorded, skipped
+[27/31] httpie C ht-change-download-dir
+[28/31] httpie C ht-change-redact-auth-output
+[29/31] httpie C ht-change-session-auth-plugin-error
+[30/31] httpie C ht-mm-manager-session-store
+[31/31] httpie C ht-mm-update-checker
+done: 31 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/runs.jsonl

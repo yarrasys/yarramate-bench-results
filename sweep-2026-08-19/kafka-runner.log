@@ -1,0 +1,96 @@
+# driver-haiku.log
+[1/22] kafka A kf-comp-isr-hw-ownership
+[2/22] kafka A kf-comp-kraft-controller-classes
+[3/22] kafka A kf-comp-produce-acks-all-ack
+[4/22] kafka A kf-comp-consumer-rebalance
+[5/22] kafka A kf-change-partition-isr-below-minisr
+[6/22] kafka A kf-change-follower-hw-lag
+[7/22] kafka B kf-comp-isr-hw-ownership
+[8/22] kafka B kf-comp-kraft-controller-classes
+[9/22] kafka B kf-comp-produce-acks-all-ack
+[10/22] kafka B kf-comp-consumer-rebalance
+[11/22] kafka B kf-change-partition-isr-below-minisr
+[12/22] kafka B kf-change-follower-hw-lag
+[13/22] kafka B kf-model-producer-idempotence-view
+[14/22] kafka B kf-model-transaction-coordinator-view
+[15/22] kafka C kf-comp-isr-hw-ownership
+[16/22] kafka C kf-comp-kraft-controller-classes
+[17/22] kafka C kf-comp-produce-acks-all-ack
+[18/22] kafka C kf-comp-consumer-rebalance
+[19/22] kafka C kf-change-partition-isr-below-minisr
+[20/22] kafka C kf-change-follower-hw-lag
+[21/22] kafka C kf-model-producer-idempotence-view
+[22/22] kafka C kf-model-transaction-coordinator-view
+done: 22 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/runs.jsonl
+[1/22] kafka A kf-comp-isr-hw-ownership — already recorded, skipped
+[2/22] kafka A kf-comp-kraft-controller-classes — already recorded, skipped
+[3/22] kafka A kf-comp-produce-acks-all-ack — already recorded, skipped
+[4/22] kafka A kf-comp-consumer-rebalance — already recorded, skipped
+[5/22] kafka A kf-change-partition-isr-below-minisr — already recorded, skipped
+[6/22] kafka A kf-change-follower-hw-lag — already recorded, skipped
+[7/22] kafka B kf-comp-isr-hw-ownership — already recorded, skipped
+[8/22] kafka B kf-comp-kraft-controller-classes — already recorded, skipped
+[9/22] kafka B kf-comp-produce-acks-all-ack — already recorded, skipped
+[10/22] kafka B kf-comp-consumer-rebalance — already recorded, skipped
+[11/22] kafka B kf-change-partition-isr-below-minisr — already recorded, skipped
+[12/22] kafka B kf-change-follower-hw-lag — already recorded, skipped
+[13/22] kafka B kf-model-producer-idempotence-view — already recorded, skipped
+[14/22] kafka B kf-model-transaction-coordinator-view — already recorded, skipped
+[15/22] kafka C kf-comp-isr-hw-ownership — already recorded, skipped
+[16/22] kafka C kf-comp-kraft-controller-classes — already recorded, skipped
+[17/22] kafka C kf-comp-produce-acks-all-ack — already recorded, skipped
+[18/22] kafka C kf-comp-consumer-rebalance — already recorded, skipped
+[19/22] kafka C kf-change-partition-isr-below-minisr — already recorded, skipped
+[20/22] kafka C kf-change-follower-hw-lag — already recorded, skipped
+[21/22] kafka C kf-model-producer-idempotence-view — already recorded, skipped
+[22/22] kafka C kf-model-transaction-coordinator-view — already recorded, skipped
+done: 22 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/runs.jsonl
+
+
+# driver-sonnet.log
+[1/22] kafka A kf-comp-isr-hw-ownership
+[2/22] kafka A kf-comp-kraft-controller-classes
+[3/22] kafka A kf-comp-produce-acks-all-ack
+[4/22] kafka A kf-comp-consumer-rebalance
+[5/22] kafka A kf-change-partition-isr-below-minisr
+[6/22] kafka A kf-change-follower-hw-lag
+[7/22] kafka B kf-comp-isr-hw-ownership
+[8/22] kafka B kf-comp-kraft-controller-classes
+[9/22] kafka B kf-comp-produce-acks-all-ack
+[10/22] kafka B kf-comp-consumer-rebalance
+[11/22] kafka B kf-change-partition-isr-below-minisr
+[12/22] kafka B kf-change-follower-hw-lag
+[13/22] kafka B kf-model-producer-idempotence-view
+[14/22] kafka B kf-model-transaction-coordinator-view
+[15/22] kafka C kf-comp-isr-hw-ownership
+[16/22] kafka C kf-comp-kraft-controller-classes
+[17/22] kafka C kf-comp-produce-acks-all-ack
+[18/22] kafka C kf-comp-consumer-rebalance
+[19/22] kafka C kf-change-partition-isr-below-minisr
+[20/22] kafka C kf-change-follower-hw-lag
+[21/22] kafka C kf-model-producer-idempotence-view
+[22/22] kafka C kf-model-transaction-coordinator-view
+done: 22 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/runs.jsonl
+[1/22] kafka A kf-comp-isr-hw-ownership — already recorded, skipped
+[2/22] kafka A kf-comp-kraft-controller-classes — already recorded, skipped
+[3/22] kafka A kf-comp-produce-acks-all-ack — already recorded, skipped
+[4/22] kafka A kf-comp-consumer-rebalance — already recorded, skipped
+[5/22] kafka A kf-change-partition-isr-below-minisr — already recorded, skipped
+[6/22] kafka A kf-change-follower-hw-lag — already recorded, skipped
+[7/22] kafka B kf-comp-isr-hw-ownership — already recorded, skipped
+[8/22] kafka B kf-comp-kraft-controller-classes — already recorded, skipped
+[9/22] kafka B kf-comp-produce-acks-all-ack — already recorded, skipped
+[10/22] kafka B kf-comp-consumer-rebalance — already recorded, skipped
+[11/22] kafka B kf-change-partition-isr-below-minisr — already recorded, skipped
+[12/22] kafka B kf-change-follower-hw-lag — already recorded, skipped
+[13/22] kafka B kf-model-producer-idempotence-view — already recorded, skipped
+[14/22] kafka B kf-model-transaction-coordinator-view — already recorded, skipped
+[15/22] kafka C kf-comp-isr-hw-ownership — already recorded, skipped
+[16/22] kafka C kf-comp-kraft-controller-classes — already recorded, skipped
+[17/22] kafka C kf-comp-produce-acks-all-ack — already recorded, skipped
+[18/22] kafka C kf-comp-consumer-rebalance — already recorded, skipped
+[19/22] kafka C kf-change-partition-isr-below-minisr — already recorded, skipped
+[20/22] kafka C kf-change-follower-hw-lag — already recorded, skipped
+[21/22] kafka C kf-model-producer-idempotence-view — already recorded, skipped
+[22/22] kafka C kf-model-transaction-coordinator-view — already recorded, skipped
+done: 22 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-kafka/runs.jsonl

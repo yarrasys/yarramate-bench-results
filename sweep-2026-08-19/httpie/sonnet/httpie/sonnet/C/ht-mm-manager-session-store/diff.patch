@@ -1,0 +1,59 @@
+diff --git a/.yarramate/architecture/main.yaml b/.yarramate/architecture/main.yaml
+index dc5eedf..38d4fa8 100644
+--- a/.yarramate/architecture/main.yaml
++++ b/.yarramate/architecture/main.yaml
+@@ -222,3 +222,11 @@ relationships:
+     to: plugin-manager
+     description: httpie plugins install/uninstall runs pip against the configured
+       plugins directory that the plugin manager loads at startup.
++  - id: manager-accesses-session-store
++    kind: access
++    from: manager-cli
++    to: session-store
++    mode: read-write
++    description: httpie cli sessions upgrade/upgrade-all loads each session via
++      get_httpie_session and rewrites it in place with session.save(bump_version=True),
++      walking the sessions/ directory under the config directory.
+diff --git a/.yarramate/evidence/repository-inspection.yaml b/.yarramate/evidence/repository-inspection.yaml
+index eca1252..f8d2bab 100644
+--- a/.yarramate/evidence/repository-inspection.yaml
++++ b/.yarramate/evidence/repository-inspection.yaml
+@@ -20,7 +20,8 @@ observations:
+     evidence:
+       uri: repo:httpie/manager/__main__.py
+       message: console_scripts maps httpie to httpie.manager.__main__:main; tasks live
+-        under httpie/manager/tasks/.
++        under httpie/manager/tasks/, including plugins.py and sessions.py (cli
++        sessions upgrade/upgrade-all).
+   - subject: httpie#arg-parser
+     result: confirmed
+     evidence:
+@@ -152,6 +153,14 @@ observations:
+       uri: repo:httpie/manager/tasks/plugins.py
+       message: The plugins task runs pip install/uninstall against the configured
+         plugins directory.
++  - claim: httpie#manager-accesses-session-store
++    result: confirmed
++    evidence:
++      uri: repo:httpie/manager/tasks/sessions.py
++      message: upgrade_session calls get_httpie_session to load a session and
++        session.save(bump_version=True) to rewrite it; cli_upgrade_all_sessions
++        walks env.config_dir / SESSIONS_DIR_NAME, globbing '*.json' under each
++        host directory.
+   - claim: httpie#user-invokes-cli
+     result: not-observed
+     evidence:
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index 9a0cbca..165070f 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -57,6 +57,9 @@ mappings:
+   - native: httpie#manager-cli
+     external: managerCli
+     type: concept
++  - native: httpie#manager-accesses-session-store
++    external: managerAccessesSessionStore
++    type: relationship
+   - native: httpie#manager-influences-plugins
+     external: managerInfluencesPlugins
+     type: relationship

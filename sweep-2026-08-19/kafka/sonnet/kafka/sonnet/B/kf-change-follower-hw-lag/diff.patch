@@ -1,0 +1,32 @@
+diff --git a/core/src/main/scala/kafka/cluster/Partition.scala b/core/src/main/scala/kafka/cluster/Partition.scala
+index e7a5b29..f462415 100755
+--- a/core/src/main/scala/kafka/cluster/Partition.scala
++++ b/core/src/main/scala/kafka/cluster/Partition.scala
+@@ -905,12 +905,25 @@ class Partition(val topicPartition: TopicPartition,
+   }
+ 
+   private def isFollowerInSync(followerReplica: Replica): Boolean = {
+-    leaderLogIfLocal.exists { leaderLog =>
++    leaderLogIfLocal.exists { _ =>
+       val followerEndOffset = followerReplica.stateSnapshot.logEndOffset
+-      followerEndOffset >= leaderLog.highWatermark && leaderEpochStartOffsetOpt.exists(followerEndOffset >= _)
++      replicaHighWatermarkLag(followerReplica) == 0 && leaderEpochStartOffsetOpt.exists(followerEndOffset >= _)
+     }
+   }
+ 
++  /**
++   * How far behind the leader log's high watermark the given follower replica's fetched
++   * log-end-offset currently is, expressed as a non-negative count of offsets. Returns 0 once
++   * the follower has caught up to or passed the high watermark. Returns 0 if this broker does
++   * not currently hold the partition's leader-local log.
++   */
++  private def replicaHighWatermarkLag(followerReplica: Replica): Long = {
++    leaderLogIfLocal.map { leaderLog =>
++      val followerEndOffset = followerReplica.stateSnapshot.logEndOffset
++      math.max(0L, leaderLog.highWatermark - followerEndOffset)
++    }.getOrElse(0L)
++  }
++
+   private def isReplicaIsrEligible(followerReplicaId: Int): Boolean = {
+     // A replica which meets all of the following requirements is allowed to join the ISR.
+     // 1. It is not fenced.

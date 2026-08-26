@@ -1,0 +1,128 @@
+diff --git a/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanUserLoginFailureProvider.java b/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanUserLoginFailureProvider.java
+index df30ddb..9ccd2a7 100644
+--- a/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanUserLoginFailureProvider.java
++++ b/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanUserLoginFailureProvider.java
+@@ -168,6 +168,16 @@ public class InfinispanUserLoginFailureProvider implements UserLoginFailureProvi
+         }
+     }
+ 
++    @Override
++    public java.util.stream.Stream<UserLoginFailureModel> getAllUserLoginFailures(RealmModel realm) {
++        return loginFailuresTx.getCache()
++                .entrySet()
++                .stream()
++                .filter(SessionWrapperPredicate.create(realm.getId()))
++                .map(entry -> wrap(entry.getKey(), entry.getValue().getEntity()))
++                .filter(model -> model != null);
++    }
++
+     private static CompletableFuture<SessionEntityWrapper<LoginFailureEntity>> removeKeyFromCache(Cache<LoginFailureKey, SessionEntityWrapper<LoginFailureEntity>> cache, LoginFailureKey key) {
+         return cache.removeAsync(key);
+     }
+diff --git a/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/remote/RemoteUserLoginFailureProvider.java b/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/remote/RemoteUserLoginFailureProvider.java
+index 97764db..c2f1040 100644
+--- a/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/remote/RemoteUserLoginFailureProvider.java
++++ b/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/remote/RemoteUserLoginFailureProvider.java
+@@ -116,6 +116,16 @@ public class RemoteUserLoginFailureProvider implements UserLoginFailureProvider
+                 lifespan, TimeUnit.MILLISECONDS);
+     }
+ 
++    @Override
++    public java.util.stream.Stream<UserLoginFailureModel> getAllUserLoginFailures(RealmModel realm) {
++        if (log.isTraceEnabled()) {
++            log.tracef("getAllUserLoginFailures(%s)%s", realm, getShortStackTrace());
++        }
++        RemoteCache<LoginFailureKey, LoginFailureEntity> cache = transaction.getCache();
++        Query<LoginFailureEntity> query = LoginFailureQueries.searchByRealmId(cache, realm.getId());
++        return QueryHelper.streamAll(query, 20, entity -> transaction.wrap(new LoginFailureKey(entity.getRealmId(), entity.getUserId()), entity, 0));
++    }
++
+     @Override
+     public void close() {
+ 
+diff --git a/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/JpaUserLoginFailureProvider.java b/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/JpaUserLoginFailureProvider.java
+index c528797..6cfc1ae 100644
+--- a/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/JpaUserLoginFailureProvider.java
++++ b/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/JpaUserLoginFailureProvider.java
+@@ -102,6 +102,14 @@ public class JpaUserLoginFailureProvider implements UserLoginFailureProvider {
+                     .executeUpdate();
+     }
+ 
++    @Override
++    public java.util.stream.Stream<UserLoginFailureModel> getAllUserLoginFailures(RealmModel realm) {
++        var em = getEntityManager();
++        var query = em.createNamedQuery("findAllLoginFailuresByRealm", LoginFailureEntity.class);
++        query.setParameter("realmId", realm.getId());
++        return query.getResultStream().map(entity -> new UserLoginFailureAdapter(em, entity));
++    }
++
+     @Override
+     public void close() {
+     }
+diff --git a/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/LoginFailureEntity.java b/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/LoginFailureEntity.java
+index 83c6211..9f20dbc 100644
+--- a/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/LoginFailureEntity.java
++++ b/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/LoginFailureEntity.java
+@@ -53,6 +53,10 @@ import org.keycloak.connections.jpa.AsynchronousCommitAllowed;
+                 name = "deleteExpiredLoginFailureByRealmAndUserIds",
+                 query = "delete from LoginFailureEntity e where e.realmId = :realmId and e.userId in :userIds and e.lastFailure < :expire"
+         ),
++        @NamedQuery(
++                name = "findAllLoginFailuresByRealm",
++                query = "select e from LoginFailureEntity e where e.realmId = :realmId"
++        ),
+ })
+ @Entity
+ @IdClass(LoginFailureKey.class)
+diff --git a/server-spi-private/src/main/java/org/keycloak/services/managers/BruteForceProtector.java b/server-spi-private/src/main/java/org/keycloak/services/managers/BruteForceProtector.java
+index 42ae7ec..4de87e6 100755
+--- a/server-spi-private/src/main/java/org/keycloak/services/managers/BruteForceProtector.java
++++ b/server-spi-private/src/main/java/org/keycloak/services/managers/BruteForceProtector.java
+@@ -49,4 +49,12 @@ public interface BruteForceProtector extends Provider {
+      * @param user
+      */
+     void cleanUpPermanentLockout(KeycloakSession session, RealmModel realm, UserModel user);
++
++    /**
++     * Gets a stream of user IDs for all users in the realm who are currently temporarily locked out.
++     * @param session
++     * @param realm
++     * @return Stream of user IDs of temporarily locked-out users
++     */
++    java.util.stream.Stream<String> getLockedOutUsers(KeycloakSession session, RealmModel realm);
+ }
+diff --git a/server-spi/src/main/java/org/keycloak/models/UserLoginFailureProvider.java b/server-spi/src/main/java/org/keycloak/models/UserLoginFailureProvider.java
+index da05180..48e72b1 100644
+--- a/server-spi/src/main/java/org/keycloak/models/UserLoginFailureProvider.java
++++ b/server-spi/src/main/java/org/keycloak/models/UserLoginFailureProvider.java
+@@ -57,4 +57,11 @@ public interface UserLoginFailureProvider extends Provider {
+      */
+     default void updateWithLatestRealmSettings(RealmModel realm) {};
+ 
++    /**
++     * Streams all {@link UserLoginFailureModel} records for the given realm.
++     * @param realm {@link RealmModel}
++     * @return Stream of {@link UserLoginFailureModel} for the realm
++     */
++    java.util.stream.Stream<UserLoginFailureModel> getAllUserLoginFailures(RealmModel realm);
++
+ }
+diff --git a/services/src/main/java/org/keycloak/services/managers/DefaultBruteForceProtector.java b/services/src/main/java/org/keycloak/services/managers/DefaultBruteForceProtector.java
+index 388a71b..749d677 100644
+--- a/services/src/main/java/org/keycloak/services/managers/DefaultBruteForceProtector.java
++++ b/services/src/main/java/org/keycloak/services/managers/DefaultBruteForceProtector.java
+@@ -304,6 +304,14 @@ public class DefaultBruteForceProtector implements BruteForceProtector {
+         }
+     }
+ 
++    @Override
++    public java.util.stream.Stream<String> getLockedOutUsers(KeycloakSession session, RealmModel realm) {
++        long currTime = Time.currentTimeMillis() / 1000;
++        return session.loginFailures().getAllUserLoginFailures(realm)
++                .filter(failure -> currTime < failure.getFailedLoginNotBefore())
++                .map(UserLoginFailureModel::getUserId);
++    }
++
+     @Override
+     public void close() {}
+ 

@@ -1,0 +1,208 @@
+diff --git a/httpie/cli/definition.py b/httpie/cli/definition.py
+index 843b29c..657688f 100644
+--- a/httpie/cli/definition.py
++++ b/httpie/cli/definition.py
+@@ -575,6 +575,21 @@ output_options.add_argument(
+ 
+     """,
+ )
++output_options.add_argument(
++    '--redact-auth',
++    dest='redact_auth',
++    action='store_true',
++    default=False,
++    short_help='Redact the Authorization header in the request output.',
++    help="""
++    Redact the Authorization header value in the printed request output.
++    This is useful for sharing transcripts without leaking secrets.
++
++    The actual request sent on the wire will still contain the real
++    Authorization header value. Only the rendered output is affected.
++
++    """,
++)
+ 
+ #######################################################################
+ # Sessions
+diff --git a/httpie/models.py b/httpie/models.py
+index a0a68c8..430e148 100644
+--- a/httpie/models.py
++++ b/httpie/models.py
+@@ -23,8 +23,9 @@ ELAPSED_TIME_LABEL = 'Elapsed time'
+ class HTTPMessage:
+     """Abstract class for HTTP messages."""
+ 
+-    def __init__(self, orig):
++    def __init__(self, orig, redact_auth=False):
+         self._orig = orig
++        self.redact_auth = redact_auth
+ 
+     def iter_body(self, chunk_size: int) -> Iterable[bytes]:
+         """Return an iterator over the body."""
+@@ -150,6 +151,9 @@ class HTTPRequest(HTTPMessage):
+         if 'Host' not in self._orig.headers:
+             headers['Host'] = url.netloc.split('@')[-1]
+ 
++        if self.redact_auth and 'Authorization' in headers:
++            headers['Authorization'] = '<redacted>'
++
+         headers = [
+             f'{name}: {value if isinstance(value, str) else value.decode()}'
+             for name, value in headers.items()
+diff --git a/httpie/output/models.py b/httpie/output/models.py
+index e65199b..0a9f36e 100644
+--- a/httpie/output/models.py
++++ b/httpie/output/models.py
+@@ -25,6 +25,8 @@ class ProcessingOptions(NamedTuple):
+     json: bool = False
+     format_options: Dict[str, Any] = PARSED_DEFAULT_FORMAT_OPTIONS
+ 
++    redact_auth: bool = False
++
+     def get_prettify(self, env: Environment) -> List[str]:
+         if self.prettify is PRETTY_STDOUT_TTY_ONLY:
+             return PRETTY_MAP['all' if env.stdout_isatty else 'none']
+diff --git a/httpie/output/writer.py b/httpie/output/writer.py
+index 4a2949b..6413aff 100644
+--- a/httpie/output/writer.py
++++ b/httpie/output/writer.py
+@@ -138,8 +138,9 @@ def build_output_stream_for_message(
+     )
+     if extra_stream_kwargs:
+         stream_kwargs.update(extra_stream_kwargs)
++    redact_auth = processing_options.redact_auth and output_options.kind is RequestsMessageKind.REQUEST
+     yield from stream_class(
+-        msg=message_type(requests_message),
++        msg=message_type(requests_message, redact_auth=redact_auth),
+         output_options=output_options,
+         **stream_kwargs,
+     )
+diff --git a/tests/test_output.py b/tests/test_output.py
+index 2242177..13853d5 100644
+--- a/tests/test_output.py
++++ b/tests/test_output.py
+@@ -629,3 +629,124 @@ def test_response_mime_overwrite_incorrect():
+     # The provided Content-Type is simply ignored, and so no formatting is done.
+     r = http('--response-mime=incorrect/type', DUMMY_URL)
+     assert XML_DATA_RAW in r
++
++
++@responses.activate
++def test_redact_auth_with_bearer_token():
++    responses.add(
++        method=responses.GET,
++        url=DUMMY_URL,
++        json={'authenticated': True},
++        status=200,
++    )
++    r = http(
++        '--redact-auth',
++        '--print=HhBb',
++        DUMMY_URL,
++        'Authorization: Bearer mysecret123',
++    )
++    # Check that the Authorization header is redacted in the output
++    assert 'Authorization: <redacted>' in r
++    # Check that the actual secret is not in the output
++    assert 'mysecret123' not in r.split('\n\n')[0]  # Not in request headers
++
++
++@responses.activate
++def test_redact_auth_with_basic_auth():
++    responses.add(
++        method=responses.GET,
++        url=DUMMY_URL,
++        json={'authenticated': True},
++        status=200,
++    )
++    r = http(
++        '--redact-auth',
++        '--auth=user:password',
++        '--print=H',
++        DUMMY_URL,
++    )
++    # Check that the Authorization header is redacted
++    assert 'Authorization: <redacted>' in r
++    # Check that the credentials are not in the output
++    assert 'user:password' not in r
++    # The entire value is redacted, including the scheme
++    assert 'Basic' not in r
++
++
++@responses.activate
++def test_redact_auth_only_redacts_request():
++    responses.add(
++        method=responses.GET,
++        url=DUMMY_URL,
++        json={'authenticated': True},
++        headers={'Authorization': 'Bearer server-response'},
++        status=200,
++    )
++    r = http(
++        '--redact-auth',
++        '--print=HhBb',
++        DUMMY_URL,
++        'Authorization: Bearer mysecret123',
++    )
++    # Request header should be redacted
++    request_part = r.split('\n\n')[0]
++    assert 'Authorization: <redacted>' in request_part
++    assert 'mysecret123' not in request_part
++    # Response header with Authorization should NOT be redacted
++    response_part = r.split('\n\n')[1]
++    if 'Authorization' in response_part:
++        assert 'Bearer server-response' in response_part
++
++
++@responses.activate
++def test_redact_auth_with_no_auth_header():
++    responses.add(
++        method=responses.GET,
++        url=DUMMY_URL,
++        json={'result': 'ok'},
++        status=200,
++    )
++    r = http(
++        '--redact-auth',
++        '--print=H',
++        DUMMY_URL,
++    )
++    # Should not crash and should work normally
++    assert 'GET / HTTP/1.1' in r
++
++
++@responses.activate
++def test_redact_auth_without_flag():
++    responses.add(
++        method=responses.GET,
++        url=DUMMY_URL,
++        json={'authenticated': True},
++        status=200,
++    )
++    r = http(
++        '--print=H',
++        DUMMY_URL,
++        'Authorization: Bearer mysecret123',
++    )
++    # Without the flag, the real Authorization header should be visible
++    assert 'Authorization: Bearer mysecret123' in r
++    assert '<redacted>' not in r
++
++
++@responses.activate
++def test_redact_auth_with_pretty_output():
++    responses.add(
++        method=responses.GET,
++        url=DUMMY_URL,
++        json={'authenticated': True},
++        status=200,
++    )
++    r = http(
++        '--redact-auth',
++        '--verbose',
++        DUMMY_URL,
++        'Authorization: Bearer mysecret123',
++    )
++    # With prettified output, the Authorization header should still be redacted
++    assert 'Authorization: <redacted>' in r
++    assert 'mysecret123' not in r

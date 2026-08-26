@@ -1,0 +1,53 @@
+diff --git a/.yarramate/projections/ldap-credential-validation.yaml b/.yarramate/projections/ldap-credential-validation.yaml
+new file mode 100644
+index 0000000..c10a992
+--- /dev/null
++++ b/.yarramate/projections/ldap-credential-validation.yaml
+@@ -0,0 +1,47 @@
++format: yarramate/projection/v1
++id: ldap-credential-validation
++version: "1.0"
++query:
++  subjects:
++    - keycloak#authentication-flow-engine
++    - keycloak#spi-provider-model
++    - keycloak#user
++    - keycloak#credential
++    - keycloak#user-federation
++    - keycloak#ldap-directory
++    - keycloak#jpa-store
++  relationships: between
++presentation:
++  title: LDAP federated user credential validation flow
++  description: >-
++    Ordered flow: (1) Authenticator receives credential — The authentication
++    flow engine invokes the UsernamePasswordForm authenticator
++    (org.keycloak.authentication.authenticators.browser.UsernamePasswordForm,
++    services/src/main/java/org/keycloak/authentication/authenticators/browser/UsernamePasswordForm.java:56-71)
++    which reads the submitted username and password from the HTTP request form
++    data. (2) User lookup and credential manager dispatch — AbstractUsernameFormAuthenticator.validateUserAndPassword()
++    (services/src/main/java/org/keycloak/authentication/authenticators/browser/AbstractUsernameFormAuthenticator.java:140-144)
++    looks up the user by username; for federated users this returns a local user
++    record with a federationLink pointing to the LDAP provider. It then calls
++    user.credentialManager().isValid(UserCredentialModel.password(password))
++    (line 219) to validate the password. (3) Credential manager dispatch —
++    UserCredentialManager dispatches to the LDAP storage provider which
++    implements CredentialInputValidator. (4) LDAP storage provider credential
++    validator — LDAPStorageProvider.isValid()
++    (federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java:942-949)
++    checks the credential type and calls validPassword() for non-local password
++    credentials. (5) Load LDAP user — LDAPStorageProvider.validPassword()
++    (federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java:813-871)
++    calls loadAndValidateUser(realm, user) which uses the local user's stored
++    LDAP_ID attribute (org.keycloak.models.LDAPConstants.LDAP_ID, line 684,
++    line 641/648) to retrieve the LDAP user object. (6) LDAP bind — The LDAP
++    identity store (federation/ldap/src/main/java/org/keycloak/storage/ldap/idm/store/ldap/LDAPIdentityStore.java)
++    calls validatePassword() which performs an LDAP bind operation using the
++    submitted password and the LDAP user's distinguished name; a successful bind
++    (no AuthenticationException) indicates a valid password. (7) Return authenticated
++    user — On successful bind, the local user record is returned to the authentication
++    flow; the user's federationLink (org.keycloak.models.UserModel.setFederationLink,
++    federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java:683)
++    ties it to the LDAP storage provider for future operations, and stored
++    attributes (LDAP_ID, LDAP_ENTRY_DN) maintain the persistent mapping to the
++    LDAP directory entry.

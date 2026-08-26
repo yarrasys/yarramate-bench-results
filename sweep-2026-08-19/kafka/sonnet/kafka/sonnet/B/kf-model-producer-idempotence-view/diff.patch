@@ -1,0 +1,163 @@
+diff --git a/.yarramate/architecture/kafka.yaml b/.yarramate/architecture/kafka.yaml
+index b82db24..e2756c3 100644
+--- a/.yarramate/architecture/kafka.yaml
++++ b/.yarramate/architecture/kafka.yaml
+@@ -45,6 +45,21 @@ concepts:
+       partitions to members. The cooperative-sticky assignor is the default
+       (CooperativeStickyAssignor), with eager sticky, range, and round-robin
+       alternatives in the same package.
++  - id: producer-idempotence-manager
++    kind: applicationComponent
++    name: Producer idempotence manager
++    status: current
++    description: >-
++      TransactionManager (clients/producer/internals/TransactionManager.java),
++      the client-side component that tracks the producer's current producer id
++      and epoch (ProducerIdAndEpoch, common/utils/ProducerIdAndEpoch.java) and,
++      per partition via TxnPartitionMap/TxnPartitionEntry, the next base
++      sequence number to assign and the sequence range of in-flight batches.
++      RecordAccumulator reads this state to stamp each ProducerBatch with its
++      producer id, epoch, and base sequence (ProducerBatch.setProducerState)
++      before the batch is sent, so retried produce requests can be identified
++      and deduplicated. This concept is scoped to that client-side tracking
++      state only; the broker-side deduplication cache is not modeled here.
+ 
+   # --- Cluster nodes and control plane (observed) ---
+   - id: kafka-cluster
+@@ -271,6 +286,14 @@ relationships:
+     kind: composition
+     from: producer-application
+     to: producer-client
++  - id: producer-client-composes-idempotence-manager
++    kind: composition
++    from: producer-client
++    to: producer-idempotence-manager
++    description: >-
++      KafkaProducer constructs a single TransactionManager (when idempotence or
++      transactions are enabled) and shares it with its RecordAccumulator and
++      Sender.
+   - id: consumer-app-composes-consumer-client
+     kind: composition
+     from: consumer-application
+@@ -361,6 +384,17 @@ relationships:
+     description: The assignor reads the subscribed partitions to distribute them across group members.
+ 
+   # --- Produce path flow ---
++  - id: idempotence-manager-stamps-batch
++    kind: flow
++    from: producer-idempotence-manager
++    to: producer-client
++    content: Producer id, epoch, and next sequence number
++    description: >-
++      Before a batch is drained for sending, RecordAccumulator reads the
++      current ProducerIdAndEpoch and next per-partition sequence from
++      TransactionManager and stamps the ProducerBatch via
++      ProducerBatch.setProducerState, then TransactionManager increments the
++      sequence for that partition.
+   - id: producer-sends-records
+     kind: flow
+     from: producer-client
+diff --git a/.yarramate/evidence/repository.yaml b/.yarramate/evidence/repository.yaml
+index 244bb91..873ba9f 100644
+--- a/.yarramate/evidence/repository.yaml
++++ b/.yarramate/evidence/repository.yaml
+@@ -29,6 +29,11 @@ observations:
+     evidence:
+       uri: repo:clients/src/main/java/org/apache/kafka/clients/consumer/CooperativeStickyAssignor.java
+       message: CooperativeStickyAssignor extends AbstractStickyAssignor; COOPERATIVE_STICKY_ASSIGNOR_NAME = "cooperative-sticky".
++  - subject: kafka#producer-idempotence-manager
++    result: confirmed
++    evidence:
++      uri: repo:clients/src/main/java/org/apache/kafka/clients/producer/internals/TransactionManager.java
++      message: 'Javadoc at :92: "A class which maintains state for transactions. Also keeps the state necessary to ensure idempotent production."; producerIdAndEpoch field (:143) holds a ProducerIdAndEpoch (common/utils/ProducerIdAndEpoch.java); per-partition next sequence, in-flight sequence range, and last-acked sequence are delegated to TxnPartitionMap/TxnPartitionEntry (sequenceNumber, incrementSequenceNumber, firstInFlightSequence at :700-708, 841).'
+   - subject: kafka#kafka-cluster
+     result: confirmed
+     evidence:
+@@ -216,6 +221,11 @@ observations:
+     evidence:
+       uri: repo:clients/src/main/java/org/apache/kafka/clients/consumer/CooperativeStickyAssignor.java
+       message: The partition assignor is a client-side plug-in loaded by the consumer application.
++  - claim: kafka#producer-client-composes-idempotence-manager
++    result: confirmed
++    evidence:
++      uri: repo:clients/src/main/java/org/apache/kafka/clients/producer/KafkaProducer.java
++      message: KafkaProducer constructs one TransactionManager (configureTransactionState) and passes it into both the RecordAccumulator and the Sender it owns.
+ 
+   # --- Aggregation claims ---
+   - claim: kafka#quorum-aggregates-controller
+@@ -287,6 +297,11 @@ observations:
+       message: onLeaderElected runs assignor.assign over the subscribed partitions at :691.
+ 
+   # --- Produce path claims ---
++  - claim: kafka#idempotence-manager-stamps-batch
++    result: confirmed
++    evidence:
++      uri: repo:clients/src/main/java/org/apache/kafka/clients/producer/internals/RecordAccumulator.java
++      message: 'drainBatchesForOneNode (around :900-924) reads transactionManager.producerIdAndEpoch() and transactionManager.sequenceNumber(tp), calls batch.setProducerState(...), then transactionManager.incrementSequenceNumber(tp, batch.recordCount) before the batch is added to the drained list that Sender turns into a ProduceRequest.'
+   - claim: kafka#producer-sends-records
+     result: confirmed
+     evidence:
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index e411fc8..672c806 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -117,6 +117,9 @@ mappings:
+   - native: kafka#high-watermark
+     external: highWatermark
+     type: concept
++  - native: kafka#idempotence-manager-stamps-batch
++    external: idempotenceManagerStampsBatch
++    type: relationship
+   - native: kafka#in-sync-replica-set
+     external: inSyncReplicaSet
+     type: concept
+@@ -162,6 +165,12 @@ mappings:
+   - native: kafka#producer-client
+     external: producerClient
+     type: concept
++  - native: kafka#producer-client-composes-idempotence-manager
++    external: producerClientComposesIdempotenceManager
++    type: relationship
++  - native: kafka#producer-idempotence-manager
++    external: producerIdempotenceManager
++    type: concept
+   - native: kafka#producer-sends-records
+     external: producerSendsRecords
+     type: relationship
+diff --git a/.yarramate/likec4-project.yaml b/.yarramate/likec4-project.yaml
+index c00e600..6b596f2 100644
+--- a/.yarramate/likec4-project.yaml
++++ b/.yarramate/likec4-project.yaml
+@@ -11,6 +11,7 @@ views:
+     projection: projections/produce-path.yaml
+     dynamic:
+       steps:
++        - relationship: kafka#idempotence-manager-stamps-batch
+         - relationship: kafka#producer-sends-records
+         - relationship: kafka#broker-appends-log
+         - relationship: kafka#log-appends-segment
+diff --git a/.yarramate/projections/produce-path.yaml b/.yarramate/projections/produce-path.yaml
+index 5427edb..50b87aa 100644
+--- a/.yarramate/projections/produce-path.yaml
++++ b/.yarramate/projections/produce-path.yaml
+@@ -3,6 +3,7 @@ id: produce-path
+ version: "1.0"
+ query:
+   subjects:
++    - kafka#producer-idempotence-manager
+     - kafka#producer-client
+     - kafka#broker
+     - kafka#partition-log
+@@ -15,7 +16,8 @@ query:
+ presentation:
+   title: Produce path
+   description: >-
+-    Ordered flow: the producer sends a Produce request to the partition leader
+-    broker, which appends records to the active log segment, replicates to
+-    follower replicas within the ISR, advances the high watermark, and
+-    acknowledges the producer (acks=all).
++    Ordered flow: the producer's idempotence manager stamps each batch with its
++    producer id, epoch, and next sequence number, the producer sends a Produce
++    request to the partition leader broker, which appends records to the
++    active log segment, replicates to follower replicas within the ISR,
++    advances the high watermark, and acknowledges the producer (acks=all).

@@ -1,0 +1,187 @@
+diff --git a/.yarramate/architecture/keycloak.yaml b/.yarramate/architecture/keycloak.yaml
+index bb1f860..b7fdf2c 100644
+--- a/.yarramate/architecture/keycloak.yaml
++++ b/.yarramate/architecture/keycloak.yaml
+@@ -227,6 +227,23 @@ concepts:
+       The authorization data objects (ResourceEntity, ScopeEntity, PolicyEntity)
+       that define protected resources, their scopes, and the policies governing
+       access to them.
++  - id: credential-input-validator
++    kind: applicationComponent
++    name: Credential input validator
++    status: current
++    description: >-
++      The CredentialInputValidator SPI (credential package) that storage providers
++      implement to validate credentials such as passwords against their backend.
++      The LDAP storage provider implements this interface to perform LDAP bind
++      validation.
++  - id: ldap-identity-store
++    kind: applicationComponent
++    name: LDAP identity store
++    status: current
++    description: >-
++      The LDAP connection handler and query layer (LDAPIdentityStore,
++      LDAPIdentityStoreImpl in federation/ldap/idm) that performs LDAP operations:
++      user lookups, attribute mapping, and credential validation via LDAP bind.
+ 
+ relationships:
+   # --- Composition: the single server process contains every internal part ---
+@@ -500,6 +517,28 @@ relationships:
+     content: Imported and synced federated users
+     description: When import synchronization is enabled, federated users are written back into the local store.
+ 
++  # --- Credential validation SPI and implementations ---
++  - id: spi-serves-credential-validator
++    kind: serving
++    from: spi-provider-model
++    to: credential-input-validator
++    description: The CredentialInputValidator SPI lets storage providers plug in credential validation.
++  - id: user-federation-implements-validator
++    kind: composition
++    from: user-federation
++    to: credential-input-validator
++    description: The LDAP storage provider implements CredentialInputValidator to validate passwords against LDAP.
++  - id: user-federation-uses-ldap-store
++    kind: composition
++    from: user-federation
++    to: ldap-identity-store
++    description: The LDAP storage provider uses the LDAP identity store for connection management and LDAP operations.
++  - id: ldap-store-reaches-directory
++    kind: serving
++    from: ldap-identity-store
++    to: ldap-directory
++    description: The LDAP identity store maintains connections to and performs queries against the LDAP/Active Directory server.
++
+   # --- Authorization services and policy enforcement ---
+   - id: enforcer-protects-client
+     kind: serving
+diff --git a/.yarramate/evidence/repository.yaml b/.yarramate/evidence/repository.yaml
+index 69df036..3b26b55 100644
+--- a/.yarramate/evidence/repository.yaml
++++ b/.yarramate/evidence/repository.yaml
+@@ -263,6 +263,49 @@ observations:
+       uri: repo:services/src/main/java/org/keycloak/protocol/oidc/mappers/AbstractOIDCProtocolMapper.java
+       message: Mappers attach claims to tokens during TokenManager issuance.
+ 
++  - subject: keycloak#credential-input-validator
++    result: confirmed
++    evidence:
++      uri: repo:credential-core/src/main/java/org/keycloak/credential/CredentialInputValidator.java
++      message: The CredentialInputValidator SPI interface defines isConfiguredFor, isValid, and supportsCredentialType contract.
++  - subject: keycloak#ldap-identity-store
++    result: confirmed
++    evidence:
++      uri: repo:federation/ldap/src/main/java/org/keycloak/storage/ldap/idm/store/ldap/LDAPIdentityStore.java
++      message: >-
++        LDAPIdentityStore manages LDAP connections and operations including user
++        lookups and validatePassword (credential validation via LDAP bind).
++
++  # --- LDAP credential validation flow evidence ---
++  - claim: keycloak#spi-serves-credential-validator
++    result: confirmed
++    evidence:
++      uri: repo:server-spi/src/main/java/org/keycloak/credential/CredentialInputValidator.java
++      message: The SPI extension point for credential validation discovered via META-INF/services.
++  - claim: keycloak#user-federation-implements-validator
++    result: confirmed
++    evidence:
++      uri: repo:federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java
++      message: >-
++        LDAPStorageProvider implements CredentialInputValidator (line 116). The isValid
++        method checks if password credentials are configured locally, and if not, calls
++        validPassword() which validates against LDAP via loadAndValidateUser and
++        ldapIdentityStore.validatePassword (lines 942-949, 813-871).
++  - claim: keycloak#user-federation-uses-ldap-store
++    result: confirmed
++    evidence:
++      uri: repo:federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java
++      message: >-
++        LDAPStorageProvider holds an LDAPIdentityStore instance (line 131 ldapIdentityStore)
++        and uses it for validatePassword operations during credential validation.
++  - claim: keycloak#ldap-store-reaches-directory
++    result: confirmed
++    evidence:
++      uri: repo:federation/ldap/src/main/java/org/keycloak/storage/ldap/idm/store/ldap/LDAPIdentityStoreImpl.java
++      message: >-
++        LDAPIdentityStore manages LDAP connections via NamingEnumeration and performs
++        validatePassword by binding with the user's credentials against the directory.
++
+   # --- Interpretive / not observable from this repository ---
+   - claim: keycloak#enforcer-protects-client
+     result: unknown
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index d655efb..efce173 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -252,3 +252,21 @@ mappings:
+   - native: keycloak#user-session
+     external: userSession
+     type: concept
++  - native: keycloak#credential-input-validator
++    external: credentialInputValidator
++    type: concept
++  - native: keycloak#ldap-identity-store
++    external: ldapIdentityStore
++    type: concept
++  - native: keycloak#spi-serves-credential-validator
++    external: spiServesCredentialValidator
++    type: relationship
++  - native: keycloak#user-federation-implements-validator
++    external: userFederationImplementsValidator
++    type: relationship
++  - native: keycloak#user-federation-uses-ldap-store
++    external: userFederationUsesLdapStore
++    type: relationship
++  - native: keycloak#ldap-store-reaches-directory
++    external: ldapStoreReachesDirectory
++    type: relationship
+diff --git a/.yarramate/likec4-project.yaml b/.yarramate/likec4-project.yaml
+index bb4c2f6..43f84be 100644
+--- a/.yarramate/likec4-project.yaml
++++ b/.yarramate/likec4-project.yaml
+@@ -30,3 +30,14 @@ views:
+         - relationship: keycloak#broker-returns-to-oidc
+         - relationship: keycloak#oidc-issues-token
+         - relationship: keycloak#token-issued-to-client
++  - id: ldap-credential-validation-flow
++    projection: projections/ldap-credential-validation-flow.yaml
++    dynamic:
++      steps:
++        - relationship: keycloak#auth-engine-looks-up-user
++        - relationship: keycloak#store-manages-user
++        - relationship: keycloak#auth-engine-uses-federation
++        - relationship: keycloak#user-federation-implements-validator
++        - relationship: keycloak#user-federation-uses-ldap-store
++        - relationship: keycloak#ldap-store-reaches-directory
++        - relationship: keycloak#federation-looks-up-ldap
+diff --git a/.yarramate/projections/ldap-credential-validation-flow.yaml b/.yarramate/projections/ldap-credential-validation-flow.yaml
+new file mode 100644
+index 0000000..974b2b2
+--- /dev/null
++++ b/.yarramate/projections/ldap-credential-validation-flow.yaml
+@@ -0,0 +1,25 @@
++format: yarramate/projection/v1
++id: ldap-credential-validation-flow
++version: "1.0"
++query:
++  subjects:
++    - keycloak#authentication-flow-engine
++    - keycloak#jpa-store
++    - keycloak#user
++    - keycloak#credential
++    - keycloak#user-federation
++    - keycloak#credential-input-validator
++    - keycloak#ldap-identity-store
++    - keycloak#ldap-directory
++  relationships: between
++presentation:
++  title: LDAP credential validation flow (ordered)
++  description: >-
++    Ordered flow: the authentication flow engine receives a credential from a user.
++    It looks up the federated user in the local JPA store. The flow validates the
++    credential through the user-federation bridge (LDAP storage provider), which
++    implements CredentialInputValidator. The LDAP storage provider dispatches to
++    its configured LDAP identity store, which performs credential validation by
++    executing an LDAP bind against the federated user's DN. On successful
++    validation, the local user record is mapped and proxied, establishing the
++    link between the federated LDAP identity and the realm user.

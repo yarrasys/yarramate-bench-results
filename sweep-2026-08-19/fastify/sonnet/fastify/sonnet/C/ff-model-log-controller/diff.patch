@@ -1,0 +1,96 @@
+diff --git a/.yarramate/architecture/main.yaml b/.yarramate/architecture/main.yaml
+index 751191c..8393a0f 100644
+--- a/.yarramate/architecture/main.yaml
++++ b/.yarramate/architecture/main.yaml
+@@ -76,7 +76,15 @@ concepts:
+     description: "Observed in lib/logger-factory.js and lib/logger-pino.js: builds
+       the root pino logger (or abstract-logging no-op), request-scoped child
+       loggers via a replaceable childLoggerFactory, and per-instance log
+-      levels."
++      levels. Every internal per-request log line is mediated by a
++      LogController instance (lib/log-controller.js), built by
++      createLogController from the server options (lib/logger-factory.js) and
++      stored on the instance as kLogController (fastify.js:901,937; exported
++      as module.exports.LogController, fastify.js:1017). The controller gates
++      each line (incoming request, request completed, default error log,
++      stream/writeHead/serializer errors, route-not-found) through
++      disableRequestLogging / isLogDisabled, and labels the request id in
++      child-logger bindings via requestIdLogLabel (lib/logger-factory.js:29-31)."
+   - id: server-adapter
+     kind: applicationComponent
+     name: Server adapter
+@@ -284,6 +292,30 @@ relationships:
+     from: dep-pino
+     to: logging
+     description: Root and child structured loggers (lib/logger-pino.js:9).
++  - id: logging-serves-router
++    kind: serving
++    from: logging
++    to: router
++    description: The router calls the shared LogController for incoming-request and
++      service-unavailable log lines during dispatch (lib/route.js:496,522), and
++      fastify.js's router edge-case handlers (bad URL, max param length, async
++      constraint) do the same before invoking frameworkErrors
++      (fastify.js:653,678,706).
++  - id: logging-serves-request-reply
++    kind: serving
++    from: logging
++    to: request-reply
++    description: Reply calls the shared LogController to log request completion and
++      stream errors (lib/reply.js:745,998).
++  - id: logging-serves-error-handling
++    kind: serving
++    from: logging
++    to: error-handling
++    description: The default error handler and the 404 router both report through
++      the shared LogController — defaultErrorLog, writeHeadError and
++      serializerError from lib/error-handler.js:39,81,109, and routeNotFound
++      from basic404 in lib/four-oh-four.js:56 (with incomingRequest logged for
++      the unmatched-route fallback at lib/four-oh-four.js:184).
+   - id: ajv-serves-schema
+     kind: serving
+     from: dep-ajv
+diff --git a/.yarramate/evidence/repository-inspection.yaml b/.yarramate/evidence/repository-inspection.yaml
+index dde414f..25c5ab9 100644
+--- a/.yarramate/evidence/repository-inspection.yaml
++++ b/.yarramate/evidence/repository-inspection.yaml
+@@ -69,7 +69,9 @@ observations:
+     evidence:
+       uri: repo:lib/logger-factory.js
+       message: Root logger, abstract-logging fallback (line 88) and child logger
+-        factory; pino wrapper in lib/logger-pino.js.
++        factory; pino wrapper in lib/logger-pino.js; createLogController builds
++        the LogController from options (lib/logger-factory.js:132-143), class
++        defined in lib/log-controller.js.
+   - subject: fastify#server-adapter
+     result: confirmed
+     evidence:
+@@ -234,6 +236,28 @@ observations:
+       uri: repo:lib/logger-pino.js
+       message: pino required at line 9; only loaded when logging is enabled
+         (abstract-logging no-op otherwise, lib/logger-factory.js:88).
++  - claim: fastify#logging-serves-router
++    result: confirmed
++    evidence:
++      uri: repo:lib/route.js
++      message: context.server[kLogController].serviceUnavailable and
++        .incomingRequest called at lines 496 and 522; the router edge-case
++        handlers in fastify.js (onBadUrl, onMaxParamLength, async constraint)
++        call incomingRequest at lines 653, 678 and 706.
++  - claim: fastify#logging-serves-request-reply
++    result: confirmed
++    evidence:
++      uri: repo:lib/reply.js
++      message: reply.server[kLogController].streamError at line 745 and
++        .requestCompleted at line 998.
++  - claim: fastify#logging-serves-error-handling
++    result: confirmed
++    evidence:
++      uri: repo:lib/error-handler.js
++      message: writeHeadError, defaultErrorLog and serializerError called on
++        server[kLogController] at lines 39, 81 and 109; basic404 in
++        lib/four-oh-four.js:56 calls routeNotFound and the unmatched-route
++        fallback at lib/four-oh-four.js:184 calls incomingRequest.
+   - claim: fastify#ajv-serves-schema
+     result: contradicted
+     evidence:

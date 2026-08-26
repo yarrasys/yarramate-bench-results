@@ -1,0 +1,192 @@
+diff --git a/server/monitor-types/tcp-banner.js b/server/monitor-types/tcp-banner.js
+new file mode 100644
+index 0000000..ebdd47b
+--- /dev/null
++++ b/server/monitor-types/tcp-banner.js
+@@ -0,0 +1,79 @@
++const { MonitorType } = require("./monitor-type");
++const { UP } = require("../../src/util");
++const dayjs = require("dayjs");
++const net = require("net");
++
++class TcpBannerMonitorType extends MonitorType {
++    name = "tcp-banner";
++
++    /**
++     * @inheritdoc
++     */
++    async check(monitor, heartbeat, _server) {
++        if (!monitor.keyword) {
++            throw new Error("Keyword is required");
++        }
++
++        const startTime = dayjs().valueOf();
++        const banner = await this.readBanner(monitor.hostname, monitor.port, (monitor.timeout || 10) * 1000);
++        heartbeat.ping = dayjs().valueOf() - startTime;
++
++        if (banner.includes(monitor.keyword)) {
++            heartbeat.status = UP;
++            heartbeat.msg = `Banner matched keyword: ${banner}`;
++        } else {
++            throw new Error(`Keyword "${monitor.keyword}" not found in banner: "${banner}"`);
++        }
++    }
++
++    /**
++     * Connect to a TCP server and read the first line it sends
++     * @param {string} hostname Hostname / address to connect to
++     * @param {number} port TCP port to connect to
++     * @param {number} timeout Timeout in milliseconds
++     * @returns {Promise<string>} The first line sent by the remote end, without the trailing newline
++     */
++    readBanner(hostname, port, timeout) {
++        return new Promise((resolve, reject) => {
++            let buffer = "";
++            let settled = false;
++
++            const socket = net.connect(port, hostname);
++
++            const finish = (fn, value) => {
++                if (settled) {
++                    return;
++                }
++                settled = true;
++                clearTimeout(timeoutId);
++                socket.removeAllListeners();
++                socket.destroy();
++                fn(value);
++            };
++
++            const timeoutId = setTimeout(() => {
++                finish(reject, new Error("Timed out waiting for banner"));
++            }, timeout);
++
++            socket.on("data", (data) => {
++                buffer += data.toString();
++                const newlineIndex = buffer.indexOf("\n");
++                if (newlineIndex !== -1) {
++                    finish(resolve, buffer.substring(0, newlineIndex).replace(/\r$/, ""));
++                }
++            });
++
++            socket.on("error", (err) => {
++                finish(reject, new Error(`Connection failed: ${err.message}`));
++            });
++
++            socket.on("close", () => {
++                finish(reject, new Error("Connection closed before a banner was received"));
++            });
++        });
++    }
++}
++
++module.exports = {
++    TcpBannerMonitorType,
++};
+diff --git a/server/uptime-kuma-server.js b/server/uptime-kuma-server.js
+index 6393605..465a568 100644
+--- a/server/uptime-kuma-server.js
++++ b/server/uptime-kuma-server.js
+@@ -126,6 +126,7 @@ class UptimeKumaServer {
+         UptimeKumaServer.monitorTypeList["gamedig"] = new GameDigMonitorType();
+         UptimeKumaServer.monitorTypeList["steam"] = new SteamMonitorType();
+         UptimeKumaServer.monitorTypeList["port"] = new TCPMonitorType();
++        UptimeKumaServer.monitorTypeList["tcp-banner"] = new TcpBannerMonitorType();
+         UptimeKumaServer.monitorTypeList["manual"] = new ManualMonitorType();
+         UptimeKumaServer.monitorTypeList["globalping"] = new GlobalpingMonitorType(this.getUserAgent());
+         UptimeKumaServer.monitorTypeList["redis"] = new RedisMonitorType();
+@@ -581,6 +582,7 @@ const { SIPMonitorType } = require("./monitor-types/sip-options");
+ const { GameDigMonitorType } = require("./monitor-types/gamedig");
+ const { SteamMonitorType } = require("./monitor-types/steam");
+ const { TCPMonitorType } = require("./monitor-types/tcp.js");
++const { TcpBannerMonitorType } = require("./monitor-types/tcp-banner.js");
+ const { ManualMonitorType } = require("./monitor-types/manual");
+ const { GlobalpingMonitorType } = require("./monitor-types/globalping");
+ const { RedisMonitorType } = require("./monitor-types/redis");
+diff --git a/src/pages/EditMonitor.vue b/src/pages/EditMonitor.vue
+index 8afd09b..1528f4e 100644
+--- a/src/pages/EditMonitor.vue
++++ b/src/pages/EditMonitor.vue
+@@ -94,6 +94,7 @@
+                                         <option v-if="!$root.info.isContainer" value="tailscale-ping">
+                                             Tailscale Ping
+                                         </option>
++                                        <option value="tcp-banner">TCP - {{ $t("Keyword") }}</option>
+                                         <option value="websocket-upgrade">Websocket Upgrade</option>
+                                     </optgroup>
+ 
+@@ -271,7 +272,14 @@
+                             </div>
+ 
+                             <!-- Keyword -->
+-                            <div v-if="monitor.type === 'keyword' || monitor.type === 'grpc-keyword'" class="my-3">
++                            <div
++                                v-if="
++                                    monitor.type === 'keyword' ||
++                                    monitor.type === 'grpc-keyword' ||
++                                    monitor.type === 'tcp-banner'
++                                "
++                                class="my-3"
++                            >
+                                 <label for="keyword" class="form-label">{{ $t("Keyword") }}</label>
+                                 <input
+                                     id="keyword"
+@@ -476,7 +484,7 @@
+                             </template>
+ 
+                             <!-- Hostname -->
+-                            <!-- TCP Port / Ping / DNS / Steam / MQTT / Radius / Tailscale Ping / SNMP / SMTP / SIP Options / NTP only -->
++                            <!-- TCP Port / Ping / DNS / Steam / MQTT / Radius / Tailscale Ping / SNMP / SMTP / SIP Options / NTP / TCP Banner only -->
+                             <div
+                                 v-if="
+                                     monitor.type === 'port' ||
+@@ -490,7 +498,8 @@
+                                     monitor.type === 'smtp' ||
+                                     monitor.type === 'snmp' ||
+                                     monitor.type === 'sip-options' ||
+-                                    monitor.type === 'ntp'
++                                    monitor.type === 'ntp' ||
++                                    monitor.type === 'tcp-banner'
+                                 "
+                                 class="my-3"
+                             >
+@@ -691,7 +700,7 @@
+                             </template>
+ 
+                             <!-- Port -->
+-                            <!-- For TCP Port / Steam / MQTT / Radius Type / SNMP / SIP Options / NTP -->
++                            <!-- For TCP Port / Steam / MQTT / Radius Type / SNMP / SIP Options / NTP / TCP Banner -->
+                             <div
+                                 v-if="
+                                     monitor.type === 'port' ||
+@@ -703,6 +712,7 @@
+                                     monitor.type === 'snmp' ||
+                                     monitor.type === 'sip-options' ||
+                                     monitor.type === 'ntp' ||
++                                    monitor.type === 'tcp-banner' ||
+                                     (monitor.type === 'globalping' &&
+                                         monitor.subtype === 'ping' &&
+                                         monitor.protocol === 'TCP')
+@@ -4178,9 +4188,19 @@ message HealthCheckResponse {
+ 
+             // Validate hostname field input for various monitors
+             if (
+-                ["dns", "port", "ping", "steam", "gamedig", "radius", "tailscale-ping", "smtp", "snmp", "ntp"].includes(
+-                    this.monitor.type
+-                ) &&
++                [
++                    "dns",
++                    "port",
++                    "ping",
++                    "steam",
++                    "gamedig",
++                    "radius",
++                    "tailscale-ping",
++                    "smtp",
++                    "snmp",
++                    "ntp",
++                    "tcp-banner",
++                ].includes(this.monitor.type) &&
+                 this.monitor.hostname
+             ) {
+                 let hostname = this.monitor.hostname.trim();

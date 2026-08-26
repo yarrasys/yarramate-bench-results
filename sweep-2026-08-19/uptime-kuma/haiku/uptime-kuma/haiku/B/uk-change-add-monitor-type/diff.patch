@@ -1,0 +1,151 @@
+diff --git a/server/monitor-types/tcp-banner.js b/server/monitor-types/tcp-banner.js
+new file mode 100644
+index 0000000..0e6d093
+--- /dev/null
++++ b/server/monitor-types/tcp-banner.js
+@@ -0,0 +1,75 @@
++const { MonitorType } = require("./monitor-type");
++const { UP, log } = require("../../src/util");
++const net = require("net");
++
++class TcpBannerMonitorType extends MonitorType {
++    name = "tcp-banner";
++
++    /**
++     * @inheritdoc
++     */
++    async check(monitor, heartbeat, _server) {
++        const hostname = monitor.hostname;
++        const port = monitor.port;
++        const keyword = monitor.keyword;
++        const timeout = (monitor.timeout || 30) * 1000;
++
++        const startTime = Date.now();
++
++        return new Promise((resolve, reject) => {
++            const socket = net.createConnection({
++                host: hostname,
++                port: port,
++                timeout: timeout,
++            });
++
++            let bannerReceived = false;
++
++            const onTimeout = () => {
++                socket.destroy();
++                reject(new Error("Connection timed out"));
++            };
++
++            socket.on("connect", () => {
++                log.debug(this.name, `[${monitor.name}] Connected to ${hostname}:${port}`);
++            });
++
++            socket.on("data", (data) => {
++                if (bannerReceived) {
++                    return;
++                }
++                bannerReceived = true;
++
++                const banner = data.toString().trim();
++                const responseTime = Date.now() - startTime;
++
++                log.debug(this.name, `[${monitor.name}] Banner: ${banner}`);
++
++                if (banner.includes(keyword)) {
++                    heartbeat.status = UP;
++                    heartbeat.ping = responseTime;
++                    heartbeat.msg = `Banner contains keyword: "${keyword}"`;
++                    socket.end();
++                    resolve();
++                } else {
++                    socket.end();
++                    reject(new Error(`Banner does not contain keyword: "${keyword}". Received: "${banner}"`));
++                }
++            });
++
++            socket.on("error", (error) => {
++                reject(new Error(`Connection failed: ${error.message}`));
++            });
++
++            socket.on("timeout", () => {
++                onTimeout();
++            });
++
++            socket.setTimeout(timeout, onTimeout);
++        });
++    }
++}
++
++module.exports = {
++    TcpBannerMonitorType,
++};
+diff --git a/server/uptime-kuma-server.js b/server/uptime-kuma-server.js
+index 6393605..08db2ab 100644
+--- a/server/uptime-kuma-server.js
++++ b/server/uptime-kuma-server.js
+@@ -117,6 +117,7 @@ class UptimeKumaServer {
+         UptimeKumaServer.monitorTypeList["postgres"] = new PostgresMonitorType();
+         UptimeKumaServer.monitorTypeList["mqtt"] = new MqttMonitorType();
+         UptimeKumaServer.monitorTypeList["smtp"] = new SMTPMonitorType();
++        UptimeKumaServer.monitorTypeList["tcp-banner"] = new TcpBannerMonitorType();
+         UptimeKumaServer.monitorTypeList["group"] = new GroupMonitorType();
+         UptimeKumaServer.monitorTypeList["snmp"] = new SNMPMonitorType();
+         UptimeKumaServer.monitorTypeList["grpc-keyword"] = new GrpcKeywordMonitorType();
+@@ -572,6 +573,7 @@ const { DnsMonitorType } = require("./monitor-types/dns");
+ const { PostgresMonitorType } = require("./monitor-types/postgres");
+ const { MqttMonitorType } = require("./monitor-types/mqtt");
+ const { SMTPMonitorType } = require("./monitor-types/smtp");
++const { TcpBannerMonitorType } = require("./monitor-types/tcp-banner");
+ const { GroupMonitorType } = require("./monitor-types/group");
+ const { SNMPMonitorType } = require("./monitor-types/snmp");
+ const { GrpcKeywordMonitorType } = require("./monitor-types/grpc");
+diff --git a/src/pages/EditMonitor.vue b/src/pages/EditMonitor.vue
+index 8afd09b..8bcd846 100644
+--- a/src/pages/EditMonitor.vue
++++ b/src/pages/EditMonitor.vue
+@@ -94,6 +94,7 @@
+                                         <option v-if="!$root.info.isContainer" value="tailscale-ping">
+                                             Tailscale Ping
+                                         </option>
++                                        <option value="tcp-banner">TCP Banner</option>
+                                         <option value="websocket-upgrade">Websocket Upgrade</option>
+                                     </optgroup>
+ 
+@@ -488,6 +489,7 @@
+                                     monitor.type === 'radius' ||
+                                     monitor.type === 'tailscale-ping' ||
+                                     monitor.type === 'smtp' ||
++                                    monitor.type === 'tcp-banner' ||
+                                     monitor.type === 'snmp' ||
+                                     monitor.type === 'sip-options' ||
+                                     monitor.type === 'ntp'
+@@ -700,6 +702,7 @@
+                                     monitor.type === 'mqtt' ||
+                                     monitor.type === 'radius' ||
+                                     monitor.type === 'smtp' ||
++                                    monitor.type === 'tcp-banner' ||
+                                     monitor.type === 'snmp' ||
+                                     monitor.type === 'sip-options' ||
+                                     monitor.type === 'ntp' ||
+@@ -858,6 +861,21 @@
+                                 </div>
+                             </template>
+ 
++                            <!-- TCP Banner Configuration -->
++                            <div v-if="monitor.type === 'tcp-banner'" class="my-3">
++                                <label for="tcp_banner_keyword" class="form-label">{{ $t("Keyword") }}</label>
++                                <input
++                                    id="tcp_banner_keyword"
++                                    v-model="monitor.keyword"
++                                    type="text"
++                                    class="form-control"
++                                    required
++                                />
++                                <div class="form-text">
++                                    {{ $t("keywordDescription") }}
++                                </div>
++                            </div>
++
+                             <!-- NTP Configuration -->
+                             <template v-if="monitor.type === 'ntp'">
+                                 <h4 class="mt-4">{{ $t("ntpThresholdsTitle") }}</h4>

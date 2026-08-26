@@ -1,0 +1,54 @@
+diff --git a/fastify.js b/fastify.js
+index 5811e2e..79099f6 100644
+--- a/fastify.js
++++ b/fastify.js
+@@ -227,6 +227,7 @@ function fastify (serverOptions) {
+     withTypeProvider,
+     // hooks
+     addHook,
++    hasHook,
+     // schemas
+     addSchema,
+     getSchema: schemaController.getSchema.bind(schemaController),
+@@ -621,6 +622,10 @@ function fastify (serverOptions) {
+     }
+   }
+ 
++  function hasHook (name) {
++    return this[kHooks].has(name)
++  }
++
+   // wrapper that we expose to the user for schemas handling
+   function addSchema (schema) {
+     throwIfAlreadyStarted('Cannot call "addSchema"!')
+diff --git a/lib/hooks.js b/lib/hooks.js
+index 1393300..6b4da64 100644
+--- a/lib/hooks.js
++++ b/lib/hooks.js
+@@ -70,6 +70,14 @@ Hooks.prototype.add = function (hook, fn) {
+   this[hook].push(fn)
+ }
+ 
++Hooks.prototype.has = function (hook) {
++  if (typeof hook !== 'string') throw new FST_ERR_HOOK_INVALID_TYPE()
++  if (Array.isArray(this[hook]) === false) {
++    throw new FST_ERR_HOOK_NOT_SUPPORTED(hook)
++  }
++  return this[hook].length > 0
++}
++
+ function buildHooks (h) {
+   const hooks = new Hooks()
+   hooks.onRequest = h.onRequest.slice()
+diff --git a/types/instance.d.ts b/types/instance.d.ts
+index f126a5b..07f1a23 100644
+--- a/types/instance.d.ts
++++ b/types/instance.d.ts
+@@ -162,6 +162,7 @@ export interface FastifyInstance<
+   hasRequestDecorator(decorator: string | symbol): boolean;
+   hasReplyDecorator(decorator: string | symbol): boolean;
+   hasPlugin(name: string): boolean;
++  hasHook(hookName: string): boolean;
+ 
+   addConstraintStrategy(strategy: ConstraintStrategy<FindMyWayVersion<RawServer>, unknown>): void;
+   hasConstraintStrategy(strategyName: string): boolean;

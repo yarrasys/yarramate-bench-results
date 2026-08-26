@@ -1,0 +1,23 @@
+diff --git a/core/src/main/scala/kafka/cluster/Partition.scala b/core/src/main/scala/kafka/cluster/Partition.scala
+index e7a5b29..82e6704 100755
+--- a/core/src/main/scala/kafka/cluster/Partition.scala
++++ b/core/src/main/scala/kafka/cluster/Partition.scala
+@@ -904,10 +904,17 @@ class Partition(val topicPartition: TopicPartition,
+       isReplicaIsrEligible(followerReplicaId)
+   }
+ 
++  private def followerHighWatermarkLag(followerReplica: Replica): Long = {
++    leaderLogIfLocal.map { leaderLog =>
++      val followerEndOffset = followerReplica.stateSnapshot.logEndOffset
++      Math.max(0L, leaderLog.highWatermark - followerEndOffset)
++    }.getOrElse(0L)
++  }
++
+   private def isFollowerInSync(followerReplica: Replica): Boolean = {
+     leaderLogIfLocal.exists { leaderLog =>
+       val followerEndOffset = followerReplica.stateSnapshot.logEndOffset
+-      followerEndOffset >= leaderLog.highWatermark && leaderEpochStartOffsetOpt.exists(followerEndOffset >= _)
++      followerHighWatermarkLag(followerReplica) == 0L && leaderEpochStartOffsetOpt.exists(followerEndOffset >= _)
+     }
+   }
+ 

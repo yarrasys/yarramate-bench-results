@@ -1,0 +1,373 @@
+diff --git a/integration/admin-client/src/main/java/org/keycloak/admin/client/resource/AttackDetectionResource.java b/integration/admin-client/src/main/java/org/keycloak/admin/client/resource/AttackDetectionResource.java
+index f5ba909..89b8986 100644
+--- a/integration/admin-client/src/main/java/org/keycloak/admin/client/resource/AttackDetectionResource.java
++++ b/integration/admin-client/src/main/java/org/keycloak/admin/client/resource/AttackDetectionResource.java
+@@ -18,6 +18,7 @@
+ package org.keycloak.admin.client.resource;
+ 
+ import java.util.Map;
++import java.util.Set;
+ 
+ import jakarta.ws.rs.DELETE;
+ import jakarta.ws.rs.GET;
+@@ -36,6 +37,11 @@ public interface AttackDetectionResource {
+     @Produces(MediaType.APPLICATION_JSON)
+     Map<String, Object> bruteForceUserStatus(@PathParam("userId") String userId);
+ 
++    @GET
++    @Path("brute-force/users")
++    @Produces(MediaType.APPLICATION_JSON)
++    Set<String> bruteForceLockedOutUsers();
++
+     @Path("brute-force/users/{userId}")
+     @DELETE
+     void clearBruteForceForUser(@PathParam("userId") String userId);
+diff --git a/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/JpaUserLoginFailureProvider.java b/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/JpaUserLoginFailureProvider.java
+index c528797..c587ba5 100644
+--- a/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/JpaUserLoginFailureProvider.java
++++ b/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/JpaUserLoginFailureProvider.java
+@@ -21,6 +21,7 @@ import java.util.HashMap;
+ import java.util.HashSet;
+ import java.util.Map;
+ import java.util.Set;
++import java.util.stream.Stream;
+ 
+ import jakarta.persistence.EntityManager;
+ import jakarta.persistence.LockModeType;
+@@ -31,6 +32,8 @@ import org.keycloak.models.RealmModel;
+ import org.keycloak.models.UserLoginFailureModel;
+ import org.keycloak.models.UserLoginFailureProvider;
+ 
++import static org.keycloak.utils.StreamsUtil.closing;
++
+ public class JpaUserLoginFailureProvider implements UserLoginFailureProvider {
+ 
+     private final KeycloakSession session;
+@@ -102,6 +105,19 @@ public class JpaUserLoginFailureProvider implements UserLoginFailureProvider {
+                     .executeUpdate();
+     }
+ 
++    @Override
++    public Stream<UserLoginFailureModel> getAllUserLoginFailures(RealmModel realm) {
++        var em = getEntityManager();
++        return closing(em.createNamedQuery("findLoginFailuresByRealm", LoginFailureEntity.class)
++                .setParameter("realmId", realm.getId())
++                .getResultStream())
++                .map(entity -> {
++                    var key = new LoginFailureKey(entity.getRealmId(), entity.getUserId());
++                    notInDatabaseCache.remove(key);
++                    return entityInSession.computeIfAbsent(key, k -> new UserLoginFailureAdapter(em, entity));
++                });
++    }
++
+     @Override
+     public void close() {
+     }
+diff --git a/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/LoginFailureEntity.java b/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/LoginFailureEntity.java
+index 83c6211..d9de89b 100644
+--- a/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/LoginFailureEntity.java
++++ b/model/jpa/src/main/java/org/keycloak/loginfailures/jpa/LoginFailureEntity.java
+@@ -45,6 +45,10 @@ import org.keycloak.connections.jpa.AsynchronousCommitAllowed;
+                 name = "deleteLoginFailureByRealm",
+                 query = "delete from LoginFailureEntity e where e.realmId = :realmId"
+         ),
++        @NamedQuery(
++                name = "findLoginFailuresByRealm",
++                query = "select e from LoginFailureEntity e where e.realmId = :realmId"
++        ),
+         @NamedQuery(
+                 name = "findExpiredLoginFailureUserIdsByRealm",
+                 query = "select e.userId from LoginFailureEntity e where e.realmId = :realmId and e.lastFailure < :expire"
+diff --git a/server-spi-private/src/main/java/org/keycloak/services/managers/BruteForceProtector.java b/server-spi-private/src/main/java/org/keycloak/services/managers/BruteForceProtector.java
+index 42ae7ec..80b271a 100755
+--- a/server-spi-private/src/main/java/org/keycloak/services/managers/BruteForceProtector.java
++++ b/server-spi-private/src/main/java/org/keycloak/services/managers/BruteForceProtector.java
+@@ -42,6 +42,14 @@ public interface BruteForceProtector extends Provider {
+ 
+     boolean isPermanentlyLockedOut(KeycloakSession session, RealmModel realm, UserModel user);
+ 
++    /**
++     * Returns the ids of the users in the given realm that are presently temporarily locked out,
++     * i.e. whose stored login-failure record has a lockout window that is still active.
++     * @param session
++     * @param realm
++     */
++    Set<String> getTemporarilyLockedOutUsers(KeycloakSession session, RealmModel realm);
++
+     /**
+      * Clears any remaining traces of the permanent lockout. Does not enable the user as such!
+      * @param session
+diff --git a/server-spi/src/main/java/org/keycloak/models/UserLoginFailureModel.java b/server-spi/src/main/java/org/keycloak/models/UserLoginFailureModel.java
+index a26569c..f013fcf 100755
+--- a/server-spi/src/main/java/org/keycloak/models/UserLoginFailureModel.java
++++ b/server-spi/src/main/java/org/keycloak/models/UserLoginFailureModel.java
+@@ -17,6 +17,8 @@
+ 
+ package org.keycloak.models;
+ 
++import org.keycloak.common.util.Time;
++
+ /**
+  * @author <a href="mailto:bill@burkecentral.com">Bill Burke</a>
+  * @version $Revision: 1 $
+@@ -39,4 +41,12 @@ public interface UserLoginFailureModel {
+    int getNumSecondaryAuthFailures();
+    void incrementSecondaryAuthFailures();
+    void clearPrimaryAndSecondaryAuthFailures();
++
++   /**
++    * Returns whether this failure record is currently within its temporary lockout window,
++    * i.e. {@link #getFailedLoginNotBefore()} is still in the future.
++    */
++   default boolean isLockoutActive() {
++      return Time.currentTimeMillis() / 1000 < getFailedLoginNotBefore();
++   }
+ }
+diff --git a/server-spi/src/main/java/org/keycloak/models/UserLoginFailureProvider.java b/server-spi/src/main/java/org/keycloak/models/UserLoginFailureProvider.java
+index da05180..e3b8f36 100644
+--- a/server-spi/src/main/java/org/keycloak/models/UserLoginFailureProvider.java
++++ b/server-spi/src/main/java/org/keycloak/models/UserLoginFailureProvider.java
+@@ -16,6 +16,8 @@
+  */
+ package org.keycloak.models;
+ 
++import java.util.stream.Stream;
++
+ import org.keycloak.provider.Provider;
+ 
+ /**
+@@ -52,6 +54,15 @@ public interface UserLoginFailureProvider extends Provider {
+      */
+     void removeAllUserLoginFailures(RealmModel realm);
+ 
++    /**
++     * Streams every {@link UserLoginFailureModel} stored for the given realm.
++     * @param realm {@link RealmModel}
++     * @return Stream of all login failure records stored for the realm.
++     */
++    default Stream<UserLoginFailureModel> getAllUserLoginFailures(RealmModel realm) {
++        throw new UnsupportedOperationException();
++    }
++
+     /**
+      * This is called when the realm settings change in relation to the brute force timeouts.
+      */
+diff --git a/services/src/main/java/org/keycloak/services/managers/DefaultBruteForceProtector.java b/services/src/main/java/org/keycloak/services/managers/DefaultBruteForceProtector.java
+index 388a71b..1ab2018 100644
+--- a/services/src/main/java/org/keycloak/services/managers/DefaultBruteForceProtector.java
++++ b/services/src/main/java/org/keycloak/services/managers/DefaultBruteForceProtector.java
+@@ -24,6 +24,8 @@ import java.time.ZoneId;
+ import java.util.Collections;
+ import java.util.Set;
+ import java.util.concurrent.ExecutorService;
++import java.util.stream.Collectors;
++import java.util.stream.Stream;
+ 
+ import jakarta.ws.rs.core.HttpHeaders;
+ import jakarta.ws.rs.core.MultivaluedHashMap;
+@@ -267,17 +269,16 @@ public class DefaultBruteForceProtector implements BruteForceProtector {
+     public boolean isTemporarilyDisabled(KeycloakSession session, RealmModel realm, UserModel user) {
+         UserLoginFailureModel userLoginFailure = getUserFailureModel(session, realm, user.getId());
+ 
+-        if (userLoginFailure != null) {
+-            long currTime = Time.currentTimeMillis() / 1000;
+-            int failedLoginNotBefore = userLoginFailure.getFailedLoginNotBefore();
+-            if (currTime < failedLoginNotBefore) {
+-                logger.debugv("Current: {0} notBefore: {1}", currTime, failedLoginNotBefore);
+-                return true;
+-            }
+-        }
+-
++        return userLoginFailure != null && userLoginFailure.isLockoutActive();
++    }
+ 
+-        return false;
++    @Override
++    public Set<String> getTemporarilyLockedOutUsers(KeycloakSession session, RealmModel realm) {
++        try (Stream<UserLoginFailureModel> failures = session.loginFailures().getAllUserLoginFailures(realm)) {
++            return failures.filter(UserLoginFailureModel::isLockoutActive)
++                    .map(UserLoginFailureModel::getUserId)
++                    .collect(Collectors.toSet());
++        }
+     }
+ 
+     @Override
+diff --git a/services/src/main/java/org/keycloak/services/resources/admin/AttackDetectionResource.java b/services/src/main/java/org/keycloak/services/resources/admin/AttackDetectionResource.java
+index ce498ce..93c860c 100755
+--- a/services/src/main/java/org/keycloak/services/resources/admin/AttackDetectionResource.java
++++ b/services/src/main/java/org/keycloak/services/resources/admin/AttackDetectionResource.java
+@@ -16,8 +16,10 @@
+  */
+ package org.keycloak.services.resources.admin;
+ 
++import java.util.Collections;
+ import java.util.HashMap;
+ import java.util.Map;
++import java.util.Set;
+ 
+ import jakarta.ws.rs.DELETE;
+ import jakarta.ws.rs.GET;
+@@ -126,6 +128,27 @@ public class AttackDetectionResource {
+         return data;
+     }
+ 
++    /**
++     * Get the ids of the users that are currently temporarily locked out by brute force detection
++     *
++     * @return
++     */
++    @GET
++    @Path("brute-force/users")
++    @NoCache
++    @Produces(MediaType.APPLICATION_JSON)
++    @Tag(name = KeycloakOpenAPI.Admin.Tags.ATTACK_DETECTION)
++    @Operation(summary = "Get the ids of the users that are currently temporarily locked out by brute force detection")
++    public Set<String> bruteForceLockedOutUsers() {
++        auth.users().requireView();
++
++        if (!realm.isBruteForceProtected()) {
++            return Collections.emptySet();
++        }
++
++        return session.getProvider(BruteForceProtector.class).getTemporarilyLockedOutUsers(session, realm);
++    }
++
+     private boolean isUserDisabled(UserLoginFailureModel model, UserModel user) {
+         if(user == null) {
+             return Time.currentTime() < model.getFailedLoginNotBefore();
+diff --git a/tests/base/src/test/java/org/keycloak/tests/loginfailures/BruteForceLockedOutUsersTest.java b/tests/base/src/test/java/org/keycloak/tests/loginfailures/BruteForceLockedOutUsersTest.java
+new file mode 100644
+index 0000000..09f5b72
+--- /dev/null
++++ b/tests/base/src/test/java/org/keycloak/tests/loginfailures/BruteForceLockedOutUsersTest.java
+@@ -0,0 +1,130 @@
++/*
++ * Copyright 2026 Red Hat, Inc. and/or its affiliates
++ * and other contributors as indicated by the @author tags.
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ * http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++package org.keycloak.tests.loginfailures;
++
++import java.util.Set;
++
++import org.keycloak.admin.client.Keycloak;
++import org.keycloak.common.Profile;
++import org.keycloak.testframework.annotations.InjectAdminClient;
++import org.keycloak.testframework.annotations.InjectRealm;
++import org.keycloak.testframework.annotations.InjectUser;
++import org.keycloak.testframework.annotations.KeycloakIntegrationTest;
++import org.keycloak.testframework.realm.ManagedRealm;
++import org.keycloak.testframework.realm.ManagedUser;
++import org.keycloak.testframework.realm.RealmBuilder;
++import org.keycloak.testframework.realm.RealmConfig;
++import org.keycloak.testframework.remote.runonserver.InjectRunOnServer;
++import org.keycloak.testframework.remote.runonserver.RunOnServerClient;
++
++import org.junit.jupiter.api.AfterEach;
++import org.junit.jupiter.api.Assumptions;
++import org.junit.jupiter.api.Test;
++
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++/**
++ * Test for the admin "locked-out users" endpoint backed by
++ * {@link org.keycloak.models.UserLoginFailureProvider#getAllUserLoginFailures}.
++ * <p>
++ * This test only runs when the stateless feature is enabled, as the streaming of every login-failure
++ * record for a realm is currently only implemented by the JPA-backed provider.
++ */
++@KeycloakIntegrationTest
++public class BruteForceLockedOutUsersTest {
++
++    @InjectRealm(config = BruteForceProtectedRealmConfig.class)
++    ManagedRealm managedRealm;
++
++    @InjectAdminClient(mode = InjectAdminClient.Mode.BOOTSTRAP)
++    Keycloak adminClient;
++
++    @InjectUser(ref = "lockedOutUser")
++    ManagedUser lockedOutUser;
++
++    @InjectUser(ref = "expiredLockoutUser")
++    ManagedUser expiredLockoutUser;
++
++    @InjectUser(ref = "noFailuresUser")
++    ManagedUser noFailuresUser;
++
++    @InjectRunOnServer
++    RunOnServerClient runOnServer;
++
++    @AfterEach
++    public void reset() {
++        String realmId = managedRealm.getId();
++        String lockedOutUserId = lockedOutUser.getId();
++        String expiredLockoutUserId = expiredLockoutUser.getId();
++        String noFailuresUserId = noFailuresUser.getId();
++        runOnServer.run(session -> {
++            var realmModel = session.realms().getRealm(realmId);
++            session.loginFailures().removeUserLoginFailure(realmModel, lockedOutUserId);
++            session.loginFailures().removeUserLoginFailure(realmModel, expiredLockoutUserId);
++            session.loginFailures().removeUserLoginFailure(realmModel, noFailuresUserId);
++        });
++    }
++
++    @Test
++    public void testLockedOutUsers() {
++        Assumptions.assumeTrue(isStatelessFeatureEnabled(), "Test only runs with stateless feature enabled");
++
++        String realmId = managedRealm.getId();
++        String lockedOutUserId = lockedOutUser.getId();
++        String expiredLockoutUserId = expiredLockoutUser.getId();
++        String noFailuresUserId = noFailuresUser.getId();
++
++        runOnServer.run(session -> {
++            var realmModel = session.realms().getRealm(realmId);
++            int now = (int) (System.currentTimeMillis() / 1000);
++
++            var stillLockedOut = session.loginFailures().addUserLoginFailure(realmModel, lockedOutUserId);
++            stillLockedOut.setFailedLoginNotBefore(now + 3600);
++
++            var lockoutExpired = session.loginFailures().addUserLoginFailure(realmModel, expiredLockoutUserId);
++            lockoutExpired.setFailedLoginNotBefore(now - 3600);
++
++            // has a login-failure record, but was never actually put into a lockout window
++            session.loginFailures().addUserLoginFailure(realmModel, noFailuresUserId);
++        });
++
++        Set<String> lockedOutUsers = managedRealm.admin().attackDetection().bruteForceLockedOutUsers();
++
++        assertTrue(lockedOutUsers.contains(lockedOutUserId), "Currently locked out user should be reported");
++        assertFalse(lockedOutUsers.contains(expiredLockoutUserId), "User whose lockout window elapsed should not be reported");
++        assertFalse(lockedOutUsers.contains(noFailuresUserId), "User without an active lockout should not be reported");
++    }
++
++    private boolean isStatelessFeatureEnabled() {
++        var serverInfo = adminClient.serverInfo().getInfo();
++        var feature = serverInfo.getFeatures().stream()
++                .filter(feat -> Profile.Feature.STATELESS.name().equals(feat.getName()))
++                .findFirst()
++                .orElseThrow(() -> new RuntimeException("Stateless feature not found"));
++        return feature.isEnabled();
++    }
++
++    public static class BruteForceProtectedRealmConfig implements RealmConfig {
++
++        @Override
++        public RealmBuilder configure(RealmBuilder realm) {
++            return realm.bruteForceProtected(true);
++        }
++    }
++}

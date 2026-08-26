@@ -1,0 +1,79 @@
+diff --git a/httpie/sessions.py b/httpie/sessions.py
+index 99dcdba..d6b6d7e 100644
+--- a/httpie/sessions.py
++++ b/httpie/sessions.py
+@@ -16,7 +16,7 @@ from requests.cookies import RequestsCookieJar, remove_cookie_by_name
+ from .context import Environment, LogLevel
+ from .cookies import HTTPieCookiePolicy
+ from .cli.dicts import HTTPHeadersDict
+-from .config import BaseConfigDict, DEFAULT_CONFIG_DIR
++from .config import BaseConfigDict, ConfigFileError, DEFAULT_CONFIG_DIR
+ from .utils import url_as_host
+ from .plugins.registry import plugin_manager
+ 
+@@ -275,7 +275,15 @@ class Session(BaseConfigDict):
+         if not auth or not auth['type']:
+             return
+ 
+-        plugin = plugin_manager.get_auth_plugin(auth['type'])()
++        try:
++            plugin = plugin_manager.get_auth_plugin(auth['type'])()
++        except KeyError:
++            raise ConfigFileError(
++                f'unknown authentication type "{auth["type"]}" in session'
++                f' "{self.session_id}" ({self.path}): the corresponding'
++                f' auth plugin is not installed. Please install the plugin'
++                f' that provides this authentication type and try again.'
++            )
+ 
+         credentials = {'username': None, 'password': None}
+         try:
+diff --git a/tests/test_sessions.py b/tests/test_sessions.py
+index aa52434..a3a80ca 100644
+--- a/tests/test_sessions.py
++++ b/tests/test_sessions.py
+@@ -16,6 +16,7 @@ from httpie.plugins import AuthPlugin
+ from httpie.plugins.builtin import HTTPBasicAuth
+ from httpie.plugins.registry import plugin_manager
+ from httpie.sessions import Session
++from httpie.status import ExitStatus
+ from httpie.utils import get_expired_cookies
+ from .test_auth_plugins import basic_auth
+ from .utils import DUMMY_HOST, HTTP_OK, MockEnvironment, http, mk_config_dir
+@@ -303,6 +304,36 @@ class TestSession(SessionTestBase):
+         assert f'Authorization: {header}' in r2
+         plugin_manager.unregister(Plugin)
+ 
++    def test_auth_plugin_uninstalled_in_session(self, httpbin):
++        self.start_session(httpbin)
++        session_path = self.config_dir / 'test-session.json'
++
++        class Plugin(AuthPlugin):
++            auth_type = 'test-uninstalled'
++
++            def get_auth(self, username=None, password=None):
++                return basic_auth()
++
++        plugin_manager.register(Plugin)
++        http(
++            '--session', str(session_path),
++            httpbin + '/basic-auth/user/password',
++            '--auth-type',
++            Plugin.auth_type,
++            '--auth', 'user:password',
++        )
++        plugin_manager.unregister(Plugin)
++
++        r2 = http(
++            '--session', str(session_path),
++            httpbin + '/basic-auth/user/password',
++            tolerate_error_exit_status=True,
++        )
++        assert r2.exit_status != ExitStatus.SUCCESS
++        assert 'Traceback' not in r2.stderr
++        assert Plugin.auth_type in r2.stderr
++        assert str(session_path) in r2.stderr
++
+     def test_auth_plugin_prompt_password_in_session(self, httpbin):
+         self.start_session(httpbin)
+         session_path = self.config_dir / 'test-session.json'

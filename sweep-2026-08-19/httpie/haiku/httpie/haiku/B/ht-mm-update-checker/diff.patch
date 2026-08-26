@@ -1,0 +1,2247 @@
+diff --git a/.yarramate/architecture/main.yaml b/.yarramate/architecture/main.yaml
+index db20f70..0f1fae4 100644
+--- a/.yarramate/architecture/main.yaml
++++ b/.yarramate/architecture/main.yaml
+@@ -67,6 +67,17 @@ concepts:
+       converter), the PluginManager registry, and built-in plugins
+       registered in registry.py. Third-party plugins load via package entry
+       points.
++  - id: update-checker
++    kind: applicationComponent
++    name: Update checker
++    description: >-
++      httpie/internal/update_warnings.py - periodic background check for new
++      HTTPie releases. check_updates is invoked from raw_main after parsing;
++      spawns a daemon (via httpie/internal/daemons.py and daemon_runner.py)
++      to periodically fetch https://packages.httpie.io/latest.json and
++      persist fetch/warn state to version_info.json. Respects
++      disable_update_warnings config flag and FETCH_INTERVAL/WARN_INTERVAL
++      throttles.
+   - id: requests-lib
+     kind: applicationComponent
+     name: requests / urllib3
+@@ -108,6 +119,16 @@ concepts:
+     description: >-
+       The on-disk file produced by --download, named from
+       Content-Disposition or the URL and de-duplicated before writing.
++  - id: version-info-file
++    kind: dataObject
++    name: Version info file
++    description: >-
++      User configuration stored as version_info.json in the config directory
++      (httpie/config.py, resolved by Config.version_info_file). Persists
++      update-checker state: last_fetched_date and last_warned_date (ISO
++      format datetime strings), and last_released_versions (dict mapping
++      build channels to available release versions). Used to throttle fetch
++      and warn intervals and detect available updates.
+ relationships:
+   - id: cli-has-arg-parser
+     kind: composition
+@@ -133,6 +154,10 @@ relationships:
+     kind: composition
+     from: http-cli
+     to: plugin-manager
++  - id: cli-has-update-checker
++    kind: composition
++    from: http-cli
++    to: update-checker
+   - id: user-invokes-cli
+     kind: flow
+     from: terminal-user
+@@ -247,3 +272,47 @@ relationships:
+     description: >-
+       httpie plugins install/uninstall runs pip against the configured
+       plugins directory that the plugin manager loads at startup.
++  - id: cli-checks-updates
++    kind: flow
++    from: http-cli
++    to: update-checker
++    content: environment context
++    description: >-
++      After argument parsing succeeds, raw_main calls check_updates with the
++      environment. This triggers the update checker and may spawn a daemon
++      for background fetching.
++  - id: update-checker-accesses-version-info
++    kind: access
++    from: update-checker
++    to: version-info-file
++    mode: read-write
++    description: >-
++      The update checker reads version_info.json to check fetch/warn state
++      and persists fetch/warn dates and available release versions on each
++      cycle. Uses open_with_lockfile to prevent race conditions under
++      concurrent httpie invocations.
++  - id: update-checker-reads-config
++    kind: access
++    from: update-checker
++    to: config-file
++    mode: read
++    description: >-
++      The update checker respects the disable_update_warnings config flag
++      and reads Config.version_info_file to resolve the path to
++      version_info.json.
++  - id: update-checker-fetches-packages
++    kind: flow
++    from: update-checker
++    to: remote-server
++    content: HTTPS GET to https://packages.httpie.io/latest.json
++    description: >-
++      The update checker (via _fetch_updates) periodically fetches the
++      package index to discover available release versions per build channel.
++      May be spawned as a background daemon to avoid blocking the user.
++  - id: requests-serves-update-checker
++    kind: serving
++    from: requests-lib
++    to: update-checker
++    description: >-
++      The requests library supplies the HTTP transport for update checker's
++      fetch of the remote package index.
+diff --git a/.yarramate/evidence/repository-inspection.yaml b/.yarramate/evidence/repository-inspection.yaml
+index e19ada9..8e2756a 100644
+--- a/.yarramate/evidence/repository-inspection.yaml
++++ b/.yarramate/evidence/repository-inspection.yaml
+@@ -184,3 +184,54 @@ observations:
+       message: >-
+         Invocation by a human at a terminal is documented usage, not
+         behaviour observable from static repository inspection.
++  - subject: httpie#update-checker
++    result: confirmed
++    evidence:
++      uri: repo:httpie/internal/update_warnings.py
++      message: >-
++        check_updates, _fetch_updates, maybe_fetch_updates, and related
++        functions implement periodic background checking for new HTTPie
++        releases; spawn_daemon is used to launch background fetch tasks.
++  - subject: httpie#version-info-file
++    result: confirmed
++    evidence:
++      uri: repo:httpie/config.py
++      message: >-
++        Config.version_info_file property resolves to 'version_info.json' in
++        the config directory via _configured_path.
++  - claim: httpie#cli-checks-updates
++    result: confirmed
++    evidence:
++      uri: repo:httpie/core.py
++      message: >-
++        raw_main imports check_updates from httpie.internal.update_warnings
++        and invokes it after argument parsing succeeds (line 98).
++  - claim: httpie#update-checker-accesses-version-info
++    result: confirmed
++    evidence:
++      uri: repo:httpie/internal/update_warnings.py
++      message: >-
++        _fetch_updates and _get_update_status read/write
++        env.config.version_info_file; open_with_lockfile guards concurrent
++        access.
++  - claim: httpie#update-checker-reads-config
++    result: confirmed
++    evidence:
++      uri: repo:httpie/internal/update_warnings.py
++      message: >-
++        check_updates checks env.config.get('disable_update_warnings');
++        _fetch_updates accesses env.config.version_info_file.
++  - claim: httpie#update-checker-fetches-packages
++    result: confirmed
++    evidence:
++      uri: repo:httpie/internal/update_warnings.py
++      message: >-
++        _fetch_updates calls requests.get(PACKAGE_INDEX_LINK) where
++        PACKAGE_INDEX_LINK='https://packages.httpie.io/latest.json'.
++  - claim: httpie#requests-serves-update-checker
++    result: confirmed
++    evidence:
++      uri: repo:httpie/internal/update_warnings.py
++      message: >-
++        _fetch_updates imports and uses requests library to fetch the package
++        index.
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index 9a0cbca..6cfbafd 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -114,3 +114,27 @@ mappings:
+   - native: httpie#user-invokes-manager
+     external: userInvokesManager
+     type: relationship
++  - native: httpie#update-checker
++    external: updateChecker
++    type: concept
++  - native: httpie#version-info-file
++    external: versionInfoFile
++    type: concept
++  - native: httpie#cli-has-update-checker
++    external: cliHasUpdateChecker
++    type: relationship
++  - native: httpie#cli-checks-updates
++    external: cliChecksUpdates
++    type: relationship
++  - native: httpie#update-checker-accesses-version-info
++    external: updateCheckerAccessesVersionInfo
++    type: relationship
++  - native: httpie#update-checker-reads-config
++    external: updateCheckerReadsConfig
++    type: relationship
++  - native: httpie#update-checker-fetches-packages
++    external: updateCheckerFetchesPackages
++    type: relationship
++  - native: httpie#requests-serves-update-checker
++    external: requestsServesUpdateChecker
++    type: relationship
+diff --git a/compiled-graph.json b/compiled-graph.json
+new file mode 100644
+index 0000000..dffa09f
+--- /dev/null
++++ b/compiled-graph.json
+@@ -0,0 +1,2052 @@
++{
++  "format": "yarramate/graph/v2",
++  "profiles": [
++    "yarramate/core@0.1"
++  ],
++  "documents": [
++    {
++      "id": "httpie",
++      "source": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml"
++    }
++  ],
++  "subjects": [
++    {
++      "id": "httpie#arg-parser",
++      "type": "concept"
++    },
++    {
++      "id": "httpie#builder-feeds-downloader",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#builder-streams-messages",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#builder-uses-requests",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#cli-checks-updates",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#cli-has-arg-parser",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#cli-has-download-manager",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#cli-has-output-pipeline",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#cli-has-plugin-manager",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#cli-has-request-builder",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#cli-has-session-manager",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#cli-has-update-checker",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#cli-parses-args",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#cli-reads-config",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#config-file",
++      "type": "concept"
++    },
++    {
++      "id": "httpie#download-manager",
++      "type": "concept"
++    },
++    {
++      "id": "httpie#downloaded-file",
++      "type": "concept"
++    },
++    {
++      "id": "httpie#downloader-writes-file",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#http-cli",
++      "type": "concept"
++    },
++    {
++      "id": "httpie#manager-cli",
++      "type": "concept"
++    },
++    {
++      "id": "httpie#manager-influences-plugins",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#output-pipeline",
++      "type": "concept"
++    },
++    {
++      "id": "httpie#output-renders-to-user",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#parser-feeds-builder",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#plugin-manager",
++      "type": "concept"
++    },
++    {
++      "id": "httpie#plugins-serve-cli",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#pygments-lib",
++      "type": "concept"
++    },
++    {
++      "id": "httpie#pygments-serves-output",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#remote-server",
++      "type": "concept"
++    },
++    {
++      "id": "httpie#request-builder",
++      "type": "concept"
++    },
++    {
++      "id": "httpie#requests-exchanges-with-server",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#requests-lib",
++      "type": "concept"
++    },
++    {
++      "id": "httpie#requests-serves-update-checker",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#session-accesses-store",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#session-manager",
++      "type": "concept"
++    },
++    {
++      "id": "httpie#session-serves-builder",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#session-store",
++      "type": "concept"
++    },
++    {
++      "id": "httpie#terminal-user",
++      "type": "concept"
++    },
++    {
++      "id": "httpie#update-checker",
++      "type": "concept"
++    },
++    {
++      "id": "httpie#update-checker-accesses-version-info",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#update-checker-fetches-packages",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#update-checker-reads-config",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#user-invokes-cli",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#user-invokes-manager",
++      "type": "relationship"
++    },
++    {
++      "id": "httpie#version-info-file",
++      "type": "concept"
++    }
++  ],
++  "claims": [
++    {
++      "id": "httpie#arg-parser~description",
++      "subject": "httpie#arg-parser",
++      "predicate": "yarramate/concept/description",
++      "object": {
++        "value": "httpie/cli/ - the extended argparse definition (definition.py, argparser.py), request-item syntax (requestitems.py), and nested JSON handling. Turns argv plus stdin into a fully resolved namespace."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/3/description",
++        "line": 28,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#arg-parser~kind",
++      "subject": "httpie#arg-parser",
++      "predicate": "yarramate/concept/kind",
++      "object": {
++        "value": "yarramate/core@0.1#applicationComponent"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/3/kind",
++        "line": 26,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#arg-parser~name",
++      "subject": "httpie#arg-parser",
++      "predicate": "yarramate/concept/name",
++      "object": {
++        "value": "Argument parsing"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/3/name",
++        "line": 27,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#builder-feeds-downloader",
++      "subject": "httpie#request-builder",
++      "predicate": "yarramate/core@0.1#flow",
++      "object": {
++        "ref": "httpie#download-manager"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/14",
++        "line": 213,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#builder-feeds-downloader~content",
++      "subject": "httpie#builder-feeds-downloader",
++      "predicate": "yarramate/flow/content",
++      "object": {
++        "value": "final response body stream"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/14/content",
++        "line": 217,
++        "column": 14
++      }
++    },
++    {
++      "id": "httpie#builder-feeds-downloader~description",
++      "subject": "httpie#builder-feeds-downloader",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "With --download, core.program passes the final response to Downloader.start instead of printing the body."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/14/description",
++        "line": 218,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#builder-streams-messages",
++      "subject": "httpie#request-builder",
++      "predicate": "yarramate/core@0.1#flow",
++      "object": {
++        "ref": "httpie#output-pipeline"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/12",
++        "line": 197,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#builder-streams-messages~content",
++      "subject": "httpie#builder-streams-messages",
++      "predicate": "yarramate/flow/content",
++      "object": {
++        "value": "ordered request/response messages"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/12/content",
++        "line": 201,
++        "column": 14
++      }
++    },
++    {
++      "id": "httpie#builder-streams-messages~description",
++      "subject": "httpie#builder-streams-messages",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "core.program iterates the collected messages and writes each through the output pipeline honouring --print/--verbose selections."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/12/description",
++        "line": 202,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#builder-uses-requests",
++      "subject": "httpie#request-builder",
++      "predicate": "yarramate/core@0.1#flow",
++      "object": {
++        "ref": "httpie#requests-lib"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/10",
++        "line": 181,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#builder-uses-requests~content",
++      "subject": "httpie#builder-uses-requests",
++      "predicate": "yarramate/flow/content",
++      "object": {
++        "value": "prepared HTTP request"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/10/content",
++        "line": 185,
++        "column": 14
++      }
++    },
++    {
++      "id": "httpie#builder-uses-requests~description",
++      "subject": "httpie#builder-uses-requests",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "collect_messages builds a requests.Session, prepares the request, and dispatches it through HTTPie's HTTP/HTTPS adapters."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/10/description",
++        "line": 186,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#cli-checks-updates",
++      "subject": "httpie#http-cli",
++      "predicate": "yarramate/core@0.1#flow",
++      "object": {
++        "ref": "httpie#update-checker"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/23",
++        "line": 275,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#cli-checks-updates~content",
++      "subject": "httpie#cli-checks-updates",
++      "predicate": "yarramate/flow/content",
++      "object": {
++        "value": "environment context"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/23/content",
++        "line": 279,
++        "column": 14
++      }
++    },
++    {
++      "id": "httpie#cli-checks-updates~description",
++      "subject": "httpie#cli-checks-updates",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "After argument parsing succeeds, raw_main calls check_updates with the environment. This triggers the update checker and may spawn a daemon for background fetching."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/23/description",
++        "line": 280,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#cli-has-arg-parser",
++      "subject": "httpie#http-cli",
++      "predicate": "yarramate/core@0.1#composition",
++      "object": {
++        "ref": "httpie#arg-parser"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/0",
++        "line": 133,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#cli-has-download-manager",
++      "subject": "httpie#http-cli",
++      "predicate": "yarramate/core@0.1#composition",
++      "object": {
++        "ref": "httpie#download-manager"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/4",
++        "line": 149,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#cli-has-output-pipeline",
++      "subject": "httpie#http-cli",
++      "predicate": "yarramate/core@0.1#composition",
++      "object": {
++        "ref": "httpie#output-pipeline"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/3",
++        "line": 145,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#cli-has-plugin-manager",
++      "subject": "httpie#http-cli",
++      "predicate": "yarramate/core@0.1#composition",
++      "object": {
++        "ref": "httpie#plugin-manager"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/5",
++        "line": 153,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#cli-has-request-builder",
++      "subject": "httpie#http-cli",
++      "predicate": "yarramate/core@0.1#composition",
++      "object": {
++        "ref": "httpie#request-builder"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/1",
++        "line": 137,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#cli-has-session-manager",
++      "subject": "httpie#http-cli",
++      "predicate": "yarramate/core@0.1#composition",
++      "object": {
++        "ref": "httpie#session-manager"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/2",
++        "line": 141,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#cli-has-update-checker",
++      "subject": "httpie#http-cli",
++      "predicate": "yarramate/core@0.1#composition",
++      "object": {
++        "ref": "httpie#update-checker"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/6",
++        "line": 157,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#cli-parses-args",
++      "subject": "httpie#http-cli",
++      "predicate": "yarramate/core@0.1#flow",
++      "object": {
++        "ref": "httpie#arg-parser"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/8",
++        "line": 167,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#cli-parses-args~content",
++      "subject": "httpie#cli-parses-args",
++      "predicate": "yarramate/flow/content",
++      "object": {
++        "value": "argv and environment"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/8/content",
++        "line": 171,
++        "column": 14
++      }
++    },
++    {
++      "id": "httpie#cli-parses-args~description",
++      "subject": "httpie#cli-parses-args",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "core.main hands argv and the environment to the CLI parser."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/8/description",
++        "line": 172,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#cli-reads-config",
++      "subject": "httpie#http-cli",
++      "predicate": "yarramate/core@0.1#access",
++      "object": {
++        "ref": "httpie#config-file"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/18",
++        "line": 240,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#cli-reads-config~description",
++      "subject": "httpie#cli-reads-config",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "Environment lazily loads Config from the config directory; parsing applies default_options before argv."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/18/description",
++        "line": 245,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#cli-reads-config~mode",
++      "subject": "httpie#cli-reads-config",
++      "predicate": "yarramate/access/mode",
++      "object": {
++        "value": "read"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/18/mode",
++        "line": 244,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#config-file~description",
++      "subject": "httpie#config-file",
++      "predicate": "yarramate/concept/description",
++      "object": {
++        "value": "User configuration stored in the platform config directory (httpie/config.py, DEFAULT_CONFIG_DIR); supplies default_options and the plugins/sessions directory locations."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/13/description",
++        "line": 105,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#config-file~kind",
++      "subject": "httpie#config-file",
++      "predicate": "yarramate/concept/kind",
++      "object": {
++        "value": "yarramate/core@0.1#dataObject"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/13/kind",
++        "line": 103,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#config-file~name",
++      "subject": "httpie#config-file",
++      "predicate": "yarramate/concept/name",
++      "object": {
++        "value": "HTTPie config.json"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/13/name",
++        "line": 104,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#download-manager~description",
++      "subject": "httpie#download-manager",
++      "predicate": "yarramate/concept/description",
++      "object": {
++        "value": "httpie/downloads.py. wget-like mode activated by --download; resolves target filenames, supports resume via Content-Range, and tracks progress. The body still flows through the stream machinery — core.py calls write_stream with the downloader's stream — so what --download bypasses is formatting and printing, not the output pipeline itself."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/7/description",
++        "line": 56,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#download-manager~kind",
++      "subject": "httpie#download-manager",
++      "predicate": "yarramate/concept/kind",
++      "object": {
++        "value": "yarramate/core@0.1#applicationComponent"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/7/kind",
++        "line": 54,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#download-manager~name",
++      "subject": "httpie#download-manager",
++      "predicate": "yarramate/concept/name",
++      "object": {
++        "value": "Download mode"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/7/name",
++        "line": 55,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#downloaded-file~description",
++      "subject": "httpie#downloaded-file",
++      "predicate": "yarramate/concept/description",
++      "object": {
++        "value": "The on-disk file produced by --download, named from Content-Disposition or the URL and de-duplicated before writing."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/15/description",
++        "line": 119,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#downloaded-file~kind",
++      "subject": "httpie#downloaded-file",
++      "predicate": "yarramate/concept/kind",
++      "object": {
++        "value": "yarramate/core@0.1#dataObject"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/15/kind",
++        "line": 117,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#downloaded-file~name",
++      "subject": "httpie#downloaded-file",
++      "predicate": "yarramate/concept/name",
++      "object": {
++        "value": "Downloaded file"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/15/name",
++        "line": 118,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#downloader-writes-file",
++      "subject": "httpie#download-manager",
++      "predicate": "yarramate/core@0.1#access",
++      "object": {
++        "ref": "httpie#downloaded-file"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/15",
++        "line": 221,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#downloader-writes-file~description",
++      "subject": "httpie#downloader-writes-file",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "The downloader streams the body to the resolved target file."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/15/description",
++        "line": 226,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#downloader-writes-file~mode",
++      "subject": "httpie#downloader-writes-file",
++      "predicate": "yarramate/access/mode",
++      "object": {
++        "value": "write"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/15/mode",
++        "line": 225,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#http-cli~description",
++      "subject": "httpie#http-cli",
++      "predicate": "yarramate/concept/description",
++      "object": {
++        "value": "The main HTTPie executable (console scripts `http` and `https`, both mapped to httpie.__main__:main). Orchestrates parsing, request execution, and output through httpie/core.py."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/1/description",
++        "line": 14,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#http-cli~kind",
++      "subject": "httpie#http-cli",
++      "predicate": "yarramate/concept/kind",
++      "object": {
++        "value": "yarramate/core@0.1#applicationComponent"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/1/kind",
++        "line": 12,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#http-cli~name",
++      "subject": "httpie#http-cli",
++      "predicate": "yarramate/concept/name",
++      "object": {
++        "value": "http/https command"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/1/name",
++        "line": 13,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#manager-cli~description",
++      "subject": "httpie#manager-cli",
++      "predicate": "yarramate/concept/description",
++      "object": {
++        "value": "The secondary `httpie` console script (httpie.manager.__main__:main). Provides maintenance tasks such as plugin install/uninstall/list and session upgrades, separate from request execution."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/2/description",
++        "line": 21,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#manager-cli~kind",
++      "subject": "httpie#manager-cli",
++      "predicate": "yarramate/concept/kind",
++      "object": {
++        "value": "yarramate/core@0.1#applicationComponent"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/2/kind",
++        "line": 19,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#manager-cli~name",
++      "subject": "httpie#manager-cli",
++      "predicate": "yarramate/concept/name",
++      "object": {
++        "value": "httpie manager command"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/2/name",
++        "line": 20,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#manager-influences-plugins",
++      "subject": "httpie#manager-cli",
++      "predicate": "yarramate/core@0.1#association",
++      "object": {
++        "ref": "httpie#plugin-manager"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/22",
++        "line": 268,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#manager-influences-plugins~description",
++      "subject": "httpie#manager-influences-plugins",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "httpie plugins install/uninstall runs pip against the configured plugins directory that the plugin manager loads at startup."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/22/description",
++        "line": 272,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#output-pipeline~description",
++      "subject": "httpie#output-pipeline",
++      "predicate": "yarramate/concept/description",
++      "object": {
++        "value": "httpie/output/ - stream selection (streams.py), processing chain (processing.py), formatter plugins (formatters/), Pygments lexers, and writer.py which writes messages to the terminal or a file."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/6/description",
++        "line": 49,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#output-pipeline~kind",
++      "subject": "httpie#output-pipeline",
++      "predicate": "yarramate/concept/kind",
++      "object": {
++        "value": "yarramate/core@0.1#applicationComponent"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/6/kind",
++        "line": 47,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#output-pipeline~name",
++      "subject": "httpie#output-pipeline",
++      "predicate": "yarramate/concept/name",
++      "object": {
++        "value": "Output formatting and printing"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/6/name",
++        "line": 48,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#output-renders-to-user",
++      "subject": "httpie#output-pipeline",
++      "predicate": "yarramate/core@0.1#flow",
++      "object": {
++        "ref": "httpie#terminal-user"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/13",
++        "line": 205,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#output-renders-to-user~content",
++      "subject": "httpie#output-renders-to-user",
++      "predicate": "yarramate/flow/content",
++      "object": {
++        "value": "formatted output"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/13/content",
++        "line": 209,
++        "column": 14
++      }
++    },
++    {
++      "id": "httpie#output-renders-to-user~description",
++      "subject": "httpie#output-renders-to-user",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "Headers and bodies are formatted, optionally colourised, and written to stdout or the requested output file."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/13/description",
++        "line": 210,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#parser-feeds-builder",
++      "subject": "httpie#arg-parser",
++      "predicate": "yarramate/core@0.1#flow",
++      "object": {
++        "ref": "httpie#request-builder"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/9",
++        "line": 173,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#parser-feeds-builder~content",
++      "subject": "httpie#parser-feeds-builder",
++      "predicate": "yarramate/flow/content",
++      "object": {
++        "value": "parsed argument namespace"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/9/content",
++        "line": 177,
++        "column": 14
++      }
++    },
++    {
++      "id": "httpie#parser-feeds-builder~description",
++      "subject": "httpie#parser-feeds-builder",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "The resolved namespace (method, URL, headers, data, auth, session flags) drives client.collect_messages."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/9/description",
++        "line": 178,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#plugin-manager~description",
++      "subject": "httpie#plugin-manager",
++      "predicate": "yarramate/concept/description",
++      "object": {
++        "value": "httpie/plugins/ - plugin base interfaces (auth, formatter, transport, converter), the PluginManager registry, and built-in plugins registered in registry.py. Third-party plugins load via package entry points."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/8/description",
++        "line": 65,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#plugin-manager~kind",
++      "subject": "httpie#plugin-manager",
++      "predicate": "yarramate/concept/kind",
++      "object": {
++        "value": "yarramate/core@0.1#applicationComponent"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/8/kind",
++        "line": 63,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#plugin-manager~name",
++      "subject": "httpie#plugin-manager",
++      "predicate": "yarramate/concept/name",
++      "object": {
++        "value": "Plugin manager"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/8/name",
++        "line": 64,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#plugins-serve-cli",
++      "subject": "httpie#plugin-manager",
++      "predicate": "yarramate/core@0.1#serving",
++      "object": {
++        "ref": "httpie#http-cli"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/20",
++        "line": 255,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#plugins-serve-cli~description",
++      "subject": "httpie#plugins-serve-cli",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "The registry supplies auth types, formatters, converters, and transport plugins resolved during parsing and request execution."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/20/description",
++        "line": 259,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#pygments-lib~description",
++      "subject": "httpie#pygments-lib",
++      "predicate": "yarramate/concept/description",
++      "object": {
++        "value": "External dependency (install_requires Pygments>=2.5.2). Supplies lexers, styles, and terminal formatters used by the colour formatter in the output pipeline."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/11/description",
++        "line": 91,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#pygments-lib~kind",
++      "subject": "httpie#pygments-lib",
++      "predicate": "yarramate/concept/kind",
++      "object": {
++        "value": "yarramate/core@0.1#applicationComponent"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/11/kind",
++        "line": 89,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#pygments-lib~name",
++      "subject": "httpie#pygments-lib",
++      "predicate": "yarramate/concept/name",
++      "object": {
++        "value": "Pygments"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/11/name",
++        "line": 90,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#pygments-serves-output",
++      "subject": "httpie#pygments-lib",
++      "predicate": "yarramate/core@0.1#serving",
++      "object": {
++        "ref": "httpie#output-pipeline"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/19",
++        "line": 248,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#pygments-serves-output~description",
++      "subject": "httpie#pygments-serves-output",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "The colour formatter builds Pygments lexers and terminal formatters to highlight headers and bodies."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/19/description",
++        "line": 252,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#remote-server~description",
++      "subject": "httpie#remote-server",
++      "predicate": "yarramate/concept/description",
++      "object": {
++        "value": "Interpretation - any HTTP endpoint named by the user-supplied URL. Not part of this repository; it is the destination of every prepared request and the source of every response."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/12/description",
++        "line": 98,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#remote-server~kind",
++      "subject": "httpie#remote-server",
++      "predicate": "yarramate/concept/kind",
++      "object": {
++        "value": "yarramate/core@0.1#applicationComponent"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/12/kind",
++        "line": 96,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#remote-server~name",
++      "subject": "httpie#remote-server",
++      "predicate": "yarramate/concept/name",
++      "object": {
++        "value": "Remote HTTP server"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/12/name",
++        "line": 97,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#request-builder~description",
++      "subject": "httpie#request-builder",
++      "predicate": "yarramate/concept/description",
++      "object": {
++        "value": "httpie/client.py with adapters.py, ssl_.py, and uploads.py. Builds a requests.Session and PreparedRequest from parsed arguments, applies session state, and yields the request/response message sequence."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/4/description",
++        "line": 35,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#request-builder~kind",
++      "subject": "httpie#request-builder",
++      "predicate": "yarramate/concept/kind",
++      "object": {
++        "value": "yarramate/core@0.1#applicationComponent"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/4/kind",
++        "line": 33,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#request-builder~name",
++      "subject": "httpie#request-builder",
++      "predicate": "yarramate/concept/name",
++      "object": {
++        "value": "Request building and sending"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/4/name",
++        "line": 34,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#requests-exchanges-with-server",
++      "subject": "httpie#requests-lib",
++      "predicate": "yarramate/core@0.1#flow",
++      "object": {
++        "ref": "httpie#remote-server"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/11",
++        "line": 189,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#requests-exchanges-with-server~content",
++      "subject": "httpie#requests-exchanges-with-server",
++      "predicate": "yarramate/flow/content",
++      "object": {
++        "value": "HTTP request/response exchange"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/11/content",
++        "line": 193,
++        "column": 14
++      }
++    },
++    {
++      "id": "httpie#requests-exchanges-with-server~description",
++      "subject": "httpie#requests-exchanges-with-server",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "requests/urllib3 performs the network exchange, including redirects when --follow is set."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/11/description",
++        "line": 194,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#requests-lib~description",
++      "subject": "httpie#requests-lib",
++      "predicate": "yarramate/concept/description",
++      "object": {
++        "value": "External dependency (install_requires requests[socks]). Provides the HTTP transport - Session, PreparedRequest, connection pooling via urllib3 - beneath HTTPie's custom adapters."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/10/description",
++        "line": 84,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#requests-lib~kind",
++      "subject": "httpie#requests-lib",
++      "predicate": "yarramate/concept/kind",
++      "object": {
++        "value": "yarramate/core@0.1#applicationComponent"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/10/kind",
++        "line": 82,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#requests-lib~name",
++      "subject": "httpie#requests-lib",
++      "predicate": "yarramate/concept/name",
++      "object": {
++        "value": "requests / urllib3"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/10/name",
++        "line": 83,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#requests-serves-update-checker",
++      "subject": "httpie#requests-lib",
++      "predicate": "yarramate/core@0.1#serving",
++      "object": {
++        "ref": "httpie#update-checker"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/27",
++        "line": 312,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#requests-serves-update-checker~description",
++      "subject": "httpie#requests-serves-update-checker",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "The requests library supplies the HTTP transport for update checker's fetch of the remote package index."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/27/description",
++        "line": 316,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#session-accesses-store",
++      "subject": "httpie#session-manager",
++      "predicate": "yarramate/core@0.1#access",
++      "object": {
++        "ref": "httpie#session-store"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/17",
++        "line": 234,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#session-accesses-store~description",
++      "subject": "httpie#session-accesses-store",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "Sessions are read on load and persisted back unless read-only."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/17/description",
++        "line": 239,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#session-accesses-store~mode",
++      "subject": "httpie#session-accesses-store",
++      "predicate": "yarramate/access/mode",
++      "object": {
++        "value": "read-write"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/17/mode",
++        "line": 238,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#session-manager~description",
++      "subject": "httpie#session-manager",
++      "predicate": "yarramate/concept/description",
++      "object": {
++        "value": "httpie/sessions.py. Loads and persists named or anonymous host-scoped sessions (headers, cookies, auth) built on the shared config dictionary machinery in httpie/config.py."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/5/description",
++        "line": 42,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#session-manager~kind",
++      "subject": "httpie#session-manager",
++      "predicate": "yarramate/concept/kind",
++      "object": {
++        "value": "yarramate/core@0.1#applicationComponent"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/5/kind",
++        "line": 40,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#session-manager~name",
++      "subject": "httpie#session-manager",
++      "predicate": "yarramate/concept/name",
++      "object": {
++        "value": "Session management"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/5/name",
++        "line": 41,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#session-serves-builder",
++      "subject": "httpie#session-manager",
++      "predicate": "yarramate/core@0.1#serving",
++      "object": {
++        "ref": "httpie#request-builder"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/16",
++        "line": 227,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#session-serves-builder~description",
++      "subject": "httpie#session-serves-builder",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "When --session/--session-read-only is set, collect_messages loads the session and applies its headers, cookies, and auth to the request."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/16/description",
++        "line": 231,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#session-store~description",
++      "subject": "httpie#session-store",
++      "predicate": "yarramate/concept/description",
++      "object": {
++        "value": "Per-host JSON session files (headers, cookies, auth) under the sessions/ subdirectory of the config directory, or at an explicit path (httpie/sessions.py, DEFAULT_SESSIONS_DIR)."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/14/description",
++        "line": 112,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#session-store~kind",
++      "subject": "httpie#session-store",
++      "predicate": "yarramate/concept/kind",
++      "object": {
++        "value": "yarramate/core@0.1#dataObject"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/14/kind",
++        "line": 110,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#session-store~name",
++      "subject": "httpie#session-store",
++      "predicate": "yarramate/concept/name",
++      "object": {
++        "value": "Session files"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/14/name",
++        "line": 111,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#terminal-user~description",
++      "subject": "httpie#terminal-user",
++      "predicate": "yarramate/concept/description",
++      "object": {
++        "value": "A developer or operator invoking HTTPie from a shell. The console entrypoints and manual pages are the only interfaces the project ships."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/0/description",
++        "line": 8,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#terminal-user~kind",
++      "subject": "httpie#terminal-user",
++      "predicate": "yarramate/concept/kind",
++      "object": {
++        "value": "yarramate/core@0.1#businessActor"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/0/kind",
++        "line": 6,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#terminal-user~name",
++      "subject": "httpie#terminal-user",
++      "predicate": "yarramate/concept/name",
++      "object": {
++        "value": "Terminal user"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/0/name",
++        "line": 7,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#update-checker-accesses-version-info",
++      "subject": "httpie#update-checker",
++      "predicate": "yarramate/core@0.1#access",
++      "object": {
++        "ref": "httpie#version-info-file"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/24",
++        "line": 284,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#update-checker-accesses-version-info~description",
++      "subject": "httpie#update-checker-accesses-version-info",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "The update checker reads version_info.json to check fetch/warn state and persists fetch/warn dates and available release versions on each cycle. Uses open_with_lockfile to prevent race conditions under concurrent httpie invocations."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/24/description",
++        "line": 289,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#update-checker-accesses-version-info~mode",
++      "subject": "httpie#update-checker-accesses-version-info",
++      "predicate": "yarramate/access/mode",
++      "object": {
++        "value": "read-write"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/24/mode",
++        "line": 288,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#update-checker-fetches-packages",
++      "subject": "httpie#update-checker",
++      "predicate": "yarramate/core@0.1#flow",
++      "object": {
++        "ref": "httpie#remote-server"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/26",
++        "line": 303,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#update-checker-fetches-packages~content",
++      "subject": "httpie#update-checker-fetches-packages",
++      "predicate": "yarramate/flow/content",
++      "object": {
++        "value": "HTTPS GET to https://packages.httpie.io/latest.json"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/26/content",
++        "line": 307,
++        "column": 14
++      }
++    },
++    {
++      "id": "httpie#update-checker-fetches-packages~description",
++      "subject": "httpie#update-checker-fetches-packages",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "The update checker (via _fetch_updates) periodically fetches the package index to discover available release versions per build channel. May be spawned as a background daemon to avoid blocking the user."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/26/description",
++        "line": 308,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#update-checker-reads-config",
++      "subject": "httpie#update-checker",
++      "predicate": "yarramate/core@0.1#access",
++      "object": {
++        "ref": "httpie#config-file"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/25",
++        "line": 294,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#update-checker-reads-config~description",
++      "subject": "httpie#update-checker-reads-config",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "The update checker respects the disable_update_warnings config flag and reads Config.version_info_file to resolve the path to version_info.json."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/25/description",
++        "line": 299,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#update-checker-reads-config~mode",
++      "subject": "httpie#update-checker-reads-config",
++      "predicate": "yarramate/access/mode",
++      "object": {
++        "value": "read"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/25/mode",
++        "line": 298,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#update-checker~description",
++      "subject": "httpie#update-checker",
++      "predicate": "yarramate/concept/description",
++      "object": {
++        "value": "httpie/internal/update_warnings.py - periodic background check for new HTTPie releases. check_updates is invoked from raw_main after parsing; spawns a daemon (via httpie/internal/daemons.py and daemon_runner.py) to periodically fetch https://packages.httpie.io/latest.json and persist fetch/warn state to version_info.json. Respects disable_update_warnings config flag and FETCH_INTERVAL/WARN_INTERVAL throttles."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/9/description",
++        "line": 73,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#update-checker~kind",
++      "subject": "httpie#update-checker",
++      "predicate": "yarramate/concept/kind",
++      "object": {
++        "value": "yarramate/core@0.1#applicationComponent"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/9/kind",
++        "line": 71,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#update-checker~name",
++      "subject": "httpie#update-checker",
++      "predicate": "yarramate/concept/name",
++      "object": {
++        "value": "Update checker"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/9/name",
++        "line": 72,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#user-invokes-cli",
++      "subject": "httpie#terminal-user",
++      "predicate": "yarramate/core@0.1#flow",
++      "object": {
++        "ref": "httpie#http-cli"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/7",
++        "line": 161,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#user-invokes-cli~content",
++      "subject": "httpie#user-invokes-cli",
++      "predicate": "yarramate/flow/content",
++      "object": {
++        "value": "command line and stdin"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/7/content",
++        "line": 165,
++        "column": 14
++      }
++    },
++    {
++      "id": "httpie#user-invokes-cli~description",
++      "subject": "httpie#user-invokes-cli",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "The user runs http or https with a URL and request items."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/7/description",
++        "line": 166,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#user-invokes-manager",
++      "subject": "httpie#terminal-user",
++      "predicate": "yarramate/core@0.1#flow",
++      "object": {
++        "ref": "httpie#manager-cli"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/21",
++        "line": 262,
++        "column": 5
++      }
++    },
++    {
++      "id": "httpie#user-invokes-manager~content",
++      "subject": "httpie#user-invokes-manager",
++      "predicate": "yarramate/flow/content",
++      "object": {
++        "value": "maintenance command"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/21/content",
++        "line": 266,
++        "column": 14
++      }
++    },
++    {
++      "id": "httpie#user-invokes-manager~description",
++      "subject": "httpie#user-invokes-manager",
++      "predicate": "yarramate/relationship/description",
++      "object": {
++        "value": "The user runs httpie for maintenance tasks such as plugins."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/relationships/21/description",
++        "line": 267,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#version-info-file~description",
++      "subject": "httpie#version-info-file",
++      "predicate": "yarramate/concept/description",
++      "object": {
++        "value": "User configuration stored as version_info.json in the config directory (httpie/config.py, resolved by Config.version_info_file). Persists update-checker state: last_fetched_date and last_warned_date (ISO format datetime strings), and last_released_versions (dict mapping build channels to available release versions). Used to throttle fetch and warn intervals and detect available updates."
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/16/description",
++        "line": 125,
++        "column": 18
++      }
++    },
++    {
++      "id": "httpie#version-info-file~kind",
++      "subject": "httpie#version-info-file",
++      "predicate": "yarramate/concept/kind",
++      "object": {
++        "value": "yarramate/core@0.1#dataObject"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/16/kind",
++        "line": 123,
++        "column": 11
++      }
++    },
++    {
++      "id": "httpie#version-info-file~name",
++      "subject": "httpie#version-info-file",
++      "predicate": "yarramate/concept/name",
++      "object": {
++        "value": "Version info file"
++      },
++      "origin": "declared",
++      "source": {
++        "document": "httpie",
++        "path": "../../../../../../../../../private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out-httpie/httpie/haiku/B/ht-mm-update-checker/repo/.yarramate/architecture/main.yaml",
++        "pointer": "/concepts/16/name",
++        "line": 124,
++        "column": 11
++      }
++    }
++  ]
++}

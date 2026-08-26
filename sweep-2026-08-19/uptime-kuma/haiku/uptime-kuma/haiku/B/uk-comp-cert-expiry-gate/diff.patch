@@ -1,0 +1,369 @@
+diff --git a/CERT_EXPIRY_TRACE.md b/CERT_EXPIRY_TRACE.md
+new file mode 100644
+index 0000000..8f772ef
+--- /dev/null
++++ b/CERT_EXPIRY_TRACE.md
+@@ -0,0 +1,363 @@
++# Certificate Expiry Warning Path — Complete Trace
++
++## Overview
++
++The certificate expiry warning system is deliberately narrow with several independent conditions spread across different layers. This document traces the complete path from certificate collection through notification dispatch, with all gates and thresholds documented.
++
++---
++
++## (a) Check Paths That Produce Certificate Information
++
++### Path 1: HTTP/HTTPS Monitor (Inline Legacy Check)
++**File:** `server/model/monitor.js` (lines 620–674)
++
++#### Requirements Before Certificate Check:
++1. Monitor type is `"http"` or `"keyword"` (line 681–683)
++2. URL protocol is HTTPS (`this.getUrl()?.protocol === "https:"`)
++3. An HTTPS request is successfully made (lines 649–657)
++4. TLS connection is established (either via keylog event or fallback)
++
++#### Certificate Collection Points:
++- **Primary:** Line 634 via keylog event listener → secureConnect callback
++  ```javascript
++  options.httpsAgent.once("keylog", async (line, tlsSocket) => {
++      tlsSocket.once("secureConnect", async () => {
++          tlsInfo = checkCertificate(tlsSocket);  // ← Certificate extracted here
++          tlsInfo.valid = tlsSocket.authorized || false;
++          tlsInfo.hostnameMatchMonitorUrl = checkCertificateHostname(...);
++          await this.handleTlsInfo(tlsInfo);
++      });
++  });
++  ```
++  
++- **Fallback:** Line 665 if keylog event was not emitted (e.g., proxy connections)
++  ```javascript
++  if (this.getUrl()?.protocol === "https:" && tlsInfo.valid === undefined) {
++      const tlsSocket = res.request.res.socket;
++      if (tlsSocket) {
++          tlsInfo = checkCertificate(tlsSocket);  // ← Certificate extracted here
++          await this.handleTlsInfo(tlsInfo);
++      }
++  }
++  ```
++
++---
++
++### Path 2: TCP Monitor Type — TLS Connect Phase
++**File:** `server/monitor-types/tcp.js` (lines 215–279)
++
++#### Requirements Before Certificate Check:
++1. Monitor type is `"tcp"`
++2. Port 443 (or configured TLS port) connection is attempted
++3. TLS handshake succeeds (secureConnect event fires, line 249)
++
++#### Certificate Collection:
++- **Line 251:** Certificate extracted in secureConnect callback
++  ```javascript
++  socket.on("secureConnect", () => {
++      try {
++          const info = checkCertificate(socket);  // ← Certificate extracted here
++          resolve(info);
++      } catch (error) {
++          reject(error);
++      }
++  });
++  ```
++  
++- **Gate before call:** No gate; certificate is always checked for TCP TLS connections
++
++#### Additional Path Requirement:
++- **Line 268:** Check succeeds only if certificate is valid: `if (!tlsInfoObject.valid) { throw ... }`
++
++---
++
++### Path 3: TCP Monitor Type — TLS Alert Check (mTLS Verification)
++**File:** `server/monitor-types/tcp.js` (lines 288–376)
++
++#### Requirements Before Certificate Check:
++1. Monitor type is `"tcp"`
++2. The check is part of `checkTlsAlert()` method (mTLS specific use case)
++3. TLS connection via `attemptTlsConnection()` is attempted
++
++#### Certificate Collection:
++- **Line 363 (inside attemptTlsConnection):** Certificate extracted on successful connection
++  ```javascript
++  if (monitor.isEnabledExpiryNotification()) {  // ← GATE before checkCertificate
++      try {
++          tlsInfo = checkCertificate(socket);   // ← Certificate extracted here
++      } catch (e) {
++          log.debug(...);
++      }
++  }
++  ```
++  
++  **Gate requirement:** `monitor.isEnabledExpiryNotification()` must be true
++  - Only extracts certificate if expiry notification is enabled
++  - If gate fails, `tlsInfo` stays `null` (line 360, 395)
++
++- **Line 315:** Calls handleTlsInfo only if expiry notification enabled
++  ```javascript
++  if (result.tlsInfo && monitor.isEnabledExpiryNotification()) {
++      await monitor.handleTlsInfo(result.tlsInfo);
++  }
++  ```
++
++---
++
++## (b) The Shared Gate in handleTlsInfo
++
++**File:** `server/model/monitor.js` (lines 2072–2080)
++
++```javascript
++async handleTlsInfo(tlsInfo) {
++    await this.updateTlsInfo(tlsInfo);
++    this.prometheus?.update(null, tlsInfo, null);
++
++    if (!this.getIgnoreTls() && this.isEnabledExpiryNotification()) {
++        log.debug("monitor", `[${this.name}] call checkCertExpiryNotifications`);
++        await checkCertExpiryNotifications(this, tlsInfo);
++    }
++}
++```
++
++### Gate Conditions:
++1. **`!this.getIgnoreTls()`** (line 2076)
++   - Must NOT have "ignore TLS errors" enabled
++   - Defined at: `server/model/monitor.js:317–319`
++   - Returns: `Boolean(this.ignoreTls)` from monitor config
++
++2. **`this.isEnabledExpiryNotification()`** (line 2076)
++   - Must have "enable certificate expiry notification" enabled
++   - Defined at: `server/model/monitor.js:301–303`
++   - Returns: `Boolean(this.expiryNotification)` from monitor config
++
++**If both gates pass:** `checkCertExpiryNotifications(this, tlsInfo)` is called (line 2078)
++
++---
++
++## (c) Inside checkCertExpiryNotifications — Reasons for Early Return
++
++**File:** `server/util-server.js` (lines 924–978)
++
++### Reason 1: Missing or Invalid Certificate (lines 925–927)
++```javascript
++if (!tlsInfoObject || !tlsInfoObject.certInfo || !tlsInfoObject.certInfo.daysRemaining) {
++    return;  // ← Exit without warning
++}
++```
++
++### Reason 2: No Notifications Configured (lines 929–938)
++```javascript
++let notificationList = await R.getAll(
++    "SELECT notification.* FROM notification, monitor_notification WHERE monitor_id = ? AND monitor_notification.notification_id = notification.id",
++    [monitor.id]
++);
++
++if (!notificationList.length > 0) {
++    log.debug("monitor", "No notification, no need to send cert notification");
++    return;  // ← Exit without warning
++}
++```
++
++### Threshold Days — Default and Configuration (lines 940–945)
++```javascript
++let notifyDays = await Settings.get("tlsExpiryNotifyDays");
++if (notifyDays == null || !Array.isArray(notifyDays)) {
++    // Reset Default
++    await Settings.set("tlsExpiryNotifyDays", [7, 14, 21], "general");
++    notifyDays = [7, 14, 21];  // ← DEFAULT: 7, 14, 21 days
++}
++```
++
++**Where it comes from:**
++- Setting stored as: `tlsExpiryNotifyDays` (Settings table, "general" profile)
++- Defaults if missing or invalid: `[7, 14, 21]`
++- This is a global setting, not per-monitor
++
++### Reason 3: Certificate Chain Walking
++
++**Algorithm (lines 947–976):**
++
++```javascript
++for (const targetDays of notifyDays) {
++    let certInfo = tlsInfoObject.certInfo;
++    while (certInfo) {
++        let subjectCN = certInfo.subject["CN"];
++        
++        // Check 1: Skip root certificates (line 951–956)
++        if (monitor.rootCertificates.has(certInfo.fingerprint256)) {
++            log.debug("monitor", `Known root cert: ... (${certInfo.daysRemaining} days valid) on ${targetDays} deadline.`);
++            break;  // ← SKIP root certs, stop chain walk
++        }
++        // Check 2: Certificate not expiring soon (line 957–961)
++        else if (certInfo.daysRemaining > targetDays) {
++            log.debug("monitor", `No need to send cert notification ... (${certInfo.daysRemaining} days valid) on ${targetDays} deadline.`);
++            // ← No action, move to next cert in chain
++        }
++        // Check 3: Expiring soon — send notification (line 962–974)
++        else {
++            log.debug("monitor", `call sendCertNotificationByTargetDays for ${targetDays} deadline on certificate ${subjectCN}.`);
++            await monitor.sendCertNotificationByTargetDays(
++                subjectCN,
++                certInfo.certType,
++                certInfo.daysRemaining,
++                targetDays,
++                notificationList
++            );
++        }
++        
++        // Walk to issuer certificate (line 975)
++        certInfo = certInfo.issuerCertificate;
++    }
++}
++```
++
++#### Certificate Chain Details (from parseCertificateInfo, lines 457–498):
++
++**Chain Walking:**
++1. Start with peer certificate (index 0)
++2. Walk issuer chain via `certInfo.issuerCertificate`
++3. Stops when:
++   - `issuerCertificate == null` (no parent)
++   - Self-signed or root (fingerprint in existing list)
++   - Maximum 500 iterations (line 491–492)
++
++**Certificates Classified & Walked:**
++- **Index 0:** `certType = "server"` (the monitored server's cert)
++- **Index 1+:** `certType = "intermediate CA"` (intermediate authorities)
++- **Final:** `certType = "root CA"` or `"self-signed"`
++
++**Root Certificates Skipped:**
++- Checked via: `monitor.rootCertificates.has(certInfo.fingerprint256)` (line 951)
++- `rootCertificates` is a `Set<string>` built from known root CA fingerprints
++- These are baked in at startup via `rootCertificatesFingerprints()` from util-server.js
++- Built-in root CAs are NOT warned about (prevents noise)
++
++**Days Remaining Calculation** (from parseCertificateInfo, line 471):
++```javascript
++link.daysRemaining = dayjs.utc(link.validTo).diff(dayjs.utc(), "day");
++```
++- Uses UTC time for consistency
++- `dayjs().diff(..., "day")` rounds down (e.g., 7.9 days = 7)
++
++---
++
++## (d) Repeated Warning Suppression & Re-arming
++
++**File:** `server/model/monitor.js` (lines 1544–1580)
++
++### Suppression Mechanism:
++
++```javascript
++async sendCertNotificationByTargetDays(certCN, certType, daysRemaining, targetDays, notificationList) {
++    // Check if already sent (line 1545–1548)
++    let row = await R.getRow(
++        "SELECT * FROM notification_sent_history WHERE type = ? AND monitor_id = ? AND days <= ?",
++        ["certificate", this.id, targetDays]
++    );
++
++    // Sent already, no need to send again (line 1551–1554)
++    if (row) {
++        log.debug("monitor", "Sent already, no need to send again");
++        return;  // ← SUPPRESSED: notification already sent for this threshold
++    }
++    
++    // ... send notification ...
++    
++    // Record in history (line 1574–1578)
++    if (sent) {
++        await R.exec(
++            "INSERT INTO notification_sent_history (type, monitor_id, days) VALUES(?, ?, ?)",
++            ["certificate", this.id, targetDays]
++        );
++    }
++}
++```
++
++### Table Structure:
++- **Table:** `notification_sent_history`
++- **Columns:** `type` (string), `monitor_id` (number), `days` (number), `time` (timestamp)
++- **Query:** Checks if row exists with `type = "certificate"`, `monitor_id = this.id`, `days <= targetDays`
++
++### Suppression Behavior:
++- Once a notification is sent for a certificate at threshold `targetDays`, a record is inserted
++- Future checks at the same threshold or lower thresholds (within same `targetDays`) are suppressed
++- Example: If notified at 7 days and certificate hasn't improved, checking again at 7 days is suppressed
++
++### Re-arming Event:
++- Suppression is **re-armed** (reset) only when:
++  1. **Certificate is renewed/replaced:** Fingerprint changes (new cert deployed)
++  2. **Manual deletion:** `notification_sent_history` record is manually deleted
++  
++- The system does **NOT** re-arm based on:
++  - Monitor status change (UP/DOWN)
++  - Time passing without certificate change
++  - Re-running the monitor check
++
++**Note:** There is no automatic expiration of suppression records. Once suppressed, it stays suppressed unless the certificate fingerprint changes or the record is deleted.
++
++---
++
++## (e) Dispatch Independence: Certificate Expiry vs. UP/DOWN Alerts
++
++**Certificate Expiry Dispatch:**
++- **Called from:** `server/model/monitor.js:1562` in `sendCertNotificationByTargetDays()`
++- **Dispatch:** `await Notification.send(...)`
++- **Message format:** `[${monitor.name}][${url}] ${certType} certificate ${certCN} will expire in ${daysRemaining} days`
++
++**UP/DOWN Alerts Dispatch:**
++- **Called from:** `server/model/monitor.js:1507` in `Monitor.sendNotification()`
++- **Dispatch:** `await Notification.send(...)`
++- **Message format:** `[${monitor.name}] [✅ Up / 🔴 Down] ${bean.msg}`
++
++### Key Independence Points:
++
++1. **Same notification dispatch:** Both use `Notification.send()`, so same provider integrations (Slack, email, etc.)
++
++2. **Decoupled triggering:**
++   - UP/DOWN alerts: Triggered by status change (`isImportantForNotification`, line 968)
++   - Certificate expiry: Triggered by certificate check + threshold met (lines 2076–2078)
++
++3. **No state dependency:**
++   - Certificate expiry check does NOT depend on monitor's current UP/DOWN state
++   - A DOWN monitor won't check certificates (can't establish connection)
++   - An UP monitor will check certificates and potentially warn about expiry regardless
++
++4. **Suppression independent:**
++   - Certificate notifications suppressed via `notification_sent_history` table
++   - UP/DOWN notifications NOT suppressed the same way (only on important status transitions)
++   - DOWN monitors with resend interval can re-send DOWN alerts (line 989–1002)
++
++5. **Maintenance interruption:**
++   - UP/DOWN alerts: Skipped during maintenance (line 974)
++   - Certificate warnings: Not explicitly gated by maintenance state in the call path
++   - However, certificate checks won't happen if the monitor doesn't run during maintenance
++
++### Implication:
++
++If a monitor is MAINTENANCE → UP (after expiry check), a certificate expiry warning could fire independently of the recovery UP alert. Similarly, a certificate expiry warning could occur while the monitor is in DOWN state if a previous UP check had the certificate info.
++
++---
++
++## Summary Table
++
++| Component | Gate Conditions | Threshold | Skips | Re-armed By |
++|-----------|-----------------|-----------|-------|------------|
++| **HTTP/HTTPS check** | URL protocol is HTTPS | N/A | Non-HTTPS, failed request | N/A |
++| **TCP check** | Port 443 or TLS port, expiry enabled | N/A | Connection fail, invalid cert | Certificate change |
++| **handleTlsInfo** | `!ignoreTls && expiryNotification` | N/A | — | — |
++| **Notification query** | Notifications exist for monitor | N/A | No notifications | Monitor config change |
++| **Certificate chain walk** | Root cert fingerprint not in set | [7, 14, 21] days (default) | Known roots | None (skipped entirely) |
++| **Expiration threshold** | `daysRemaining <= targetDays` | Per-setting days | Far future | Settings change |
++| **Suppression gate** | Not in `notification_sent_history` | Per-monitor per-threshold | Already sent | Certificate fingerprint change |
++
++---
++
++## Files Involved
++
++- `server/model/monitor.js` — Main monitor loop, handleTlsInfo gate, sendCertNotificationByTargetDays
++- `server/monitor-types/tcp.js` — TCP TLS certificate checks, attemptTlsConnection gate
++- `server/util-server.js` — checkCertificate, parseCertificateInfo, checkCertExpiryNotifications
++- `server/model/domain_expiry.js` — Domain WHOIS expiry (separate system)
++- Database: `notification_sent_history` table for suppression tracking
++- Settings: `tlsExpiryNotifyDays` for threshold configuration

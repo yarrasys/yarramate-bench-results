@@ -1,0 +1,192 @@
+diff --git a/.yarramate/architecture/miniflux.yaml b/.yarramate/architecture/miniflux.yaml
+index e2f3c0b..a617bc1 100644
+--- a/.yarramate/architecture/miniflux.yaml
++++ b/.yarramate/architecture/miniflux.yaml
+@@ -118,6 +118,16 @@ concepts:
+     description: >-
+       Data-access layer (internal/storage) that owns every SQL query and is
+       shared by all HTTP surfaces and background components.
++  - id: metrics-collector
++    kind: applicationComponent
++    name: Metrics collector
++    status: current
++    description: >-
++      Prometheus collectors and the /metrics endpoint (internal/metric,
++      internal/http/server/metrics.go) exposed when METRICS_COLLECTOR is
++      enabled; a background goroutine started in internal/cli/daemon.go polls
++      the storage layer for gauges, and the worker pool records feed refresh
++      duration observations into it.
+ 
+   # --- Technology dependency ---
+   - id: postgresql
+@@ -193,6 +203,10 @@ relationships:
+     kind: composition
+     from: miniflux-server
+     to: storage
++  - id: server-composes-metrics-collector
++    kind: composition
++    from: miniflux-server
++    to: metrics-collector
+ 
+   # --- Serving: who consumes which surface ---
+   - id: webui-serves-reader
+@@ -269,6 +283,25 @@ relationships:
+     to: user-account
+     mode: read-write
+ 
++  # --- Metrics collection ---
++  - id: storage-serves-metrics-collector
++    kind: serving
++    from: storage
++    to: metrics-collector
++    description: >-
++      A background goroutine started in internal/cli/daemon.go polls user,
++      feed, entry, and database-connection counts from the storage layer on
++      METRICS_REFRESH_INTERVAL.
++  - id: pool-reports-refresh-duration
++    kind: flow
++    from: worker-pool
++    to: metrics-collector
++    content: Feed refresh duration observations
++    description: >-
++      Each worker observes background_feed_refresh_duration with a
++      success/error status label after running RefreshFeed
++      (internal/worker/worker.go).
++
+   # --- Background feed refresh flow ---
+   - id: scheduler-selects-due-feeds
+     kind: access
+diff --git a/.yarramate/evidence/repository.yaml b/.yarramate/evidence/repository.yaml
+index 0b0bc69..84ced21 100644
+--- a/.yarramate/evidence/repository.yaml
++++ b/.yarramate/evidence/repository.yaml
+@@ -56,6 +56,15 @@ observations:
+     result: confirmed
+     evidence:
+       uri: repo:internal/storage/storage.go
++  - subject: miniflux#metrics-collector
++    result: confirmed
++    evidence:
++      uri: repo:internal/metric/metric.go
++      message: >-
++        Prometheus collectors registered by metric.NewCollector; exposed at
++        GET /metrics (internal/http/server/routes.go,
++        internal/http/server/metrics.go) behind
++        config.Opts.HasMetricsCollector().
+   - subject: miniflux#postgresql
+     result: confirmed
+     evidence:
+@@ -179,6 +188,22 @@ observations:
+     result: confirmed
+     evidence:
+       uri: repo:internal/mediaproxy/rewriter.go
++  - claim: miniflux#storage-serves-metrics-collector
++    result: confirmed
++    evidence:
++      uri: repo:internal/cli/daemon.go
++      message: >-
++        collector.GatherStorageMetrics(metricsCtx) started as a goroutine
++        when METRICS_COLLECTOR is enabled; it calls store.CountUsers,
++        store.CountAllFeedsWithErrors, store.CountAllFeeds,
++        store.CountAllEntries, and store.DBStats on each tick.
++  - claim: miniflux#pool-reports-refresh-duration
++    result: confirmed
++    evidence:
++      uri: repo:internal/worker/worker.go
++      message: >-
++        metric.BackgroundFeedRefreshDuration.WithLabelValues(status).Observe(...)
++        after each RefreshFeed call, when METRICS_COLLECTOR is enabled.
+   - claim: miniflux#reader-uses-clients
+     result: unknown
+     evidence:
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index e293368..90efa0b 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -48,6 +48,9 @@ mappings:
+   - native: miniflux#mediaproxy-serves-reader
+     external: mediaproxyServesReader
+     type: relationship
++  - native: miniflux#metrics-collector
++    external: metricsCollector
++    type: concept
+   - native: miniflux#miniflux-server
+     external: minifluxServer
+     type: concept
+@@ -66,6 +69,9 @@ mappings:
+   - native: miniflux#pipeline-stores-entries
+     external: pipelineStoresEntries
+     type: relationship
++  - native: miniflux#pool-reports-refresh-duration
++    external: poolReportsRefreshDuration
++    type: relationship
+   - native: miniflux#pool-runs-refresh
+     external: poolRunsRefresh
+     type: relationship
+@@ -114,6 +120,9 @@ mappings:
+   - native: miniflux#server-composes-media-proxy
+     external: serverComposesMediaProxy
+     type: relationship
++  - native: miniflux#server-composes-metrics-collector
++    external: serverComposesMetricsCollector
++    type: relationship
+   - native: miniflux#server-composes-rest-api
+     external: serverComposesRestApi
+     type: relationship
+@@ -147,6 +156,9 @@ mappings:
+   - native: miniflux#storage-serves-greader
+     external: storageServesGreader
+     type: relationship
++  - native: miniflux#storage-serves-metrics-collector
++    external: storageServesMetricsCollector
++    type: relationship
+   - native: miniflux#storage-serves-restapi
+     external: storageServesRestapi
+     type: relationship
+diff --git a/.yarramate/likec4-project.yaml b/.yarramate/likec4-project.yaml
+index 7140220..f80e83f 100644
+--- a/.yarramate/likec4-project.yaml
++++ b/.yarramate/likec4-project.yaml
+@@ -7,6 +7,7 @@ views:
+   - projection: projections/system-overview.yaml
+   - projection: projections/http-surfaces.yaml
+   - projection: projections/persistence.yaml
++  - projection: projections/observability.yaml
+   - id: feed-refresh-flow
+     projection: projections/feed-refresh-flow.yaml
+     dynamic:
+diff --git a/.yarramate/projections/observability.yaml b/.yarramate/projections/observability.yaml
+new file mode 100644
+index 0000000..bdfeae0
+--- /dev/null
++++ b/.yarramate/projections/observability.yaml
+@@ -0,0 +1,17 @@
++format: yarramate/projection/v1
++id: observability
++version: "1.0"
++query:
++  subjects:
++    - miniflux#miniflux-server
++    - miniflux#worker-pool
++    - miniflux#storage
++    - miniflux#metrics-collector
++  relationships: between
++presentation:
++  title: Metrics collection
++  description: >-
++    Prometheus metrics exposed by the Miniflux server: the worker pool
++    reports feed refresh duration observations, and a background goroutine
++    polls the storage layer for user, feed, entry, and database-connection
++    gauges.
+diff --git a/.yarramate/projections/system-overview.yaml b/.yarramate/projections/system-overview.yaml
+index 804d709..3cb86d8 100644
+--- a/.yarramate/projections/system-overview.yaml
++++ b/.yarramate/projections/system-overview.yaml
+@@ -19,6 +19,7 @@ query:
+     - miniflux#feed-pipeline
+     - miniflux#integration-hub
+     - miniflux#storage
++    - miniflux#metrics-collector
+     - miniflux#postgresql
+     - miniflux#feed
+     - miniflux#entry

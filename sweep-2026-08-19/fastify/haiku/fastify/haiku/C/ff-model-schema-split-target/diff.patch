@@ -1,0 +1,121 @@
+diff --git a/.yarramate/architecture/main.yaml b/.yarramate/architecture/main.yaml
+index 751191c..58fc4b8 100644
+--- a/.yarramate/architecture/main.yaml
++++ b/.yarramate/architecture/main.yaml
+@@ -60,9 +60,20 @@ concepts:
+     kind: applicationComponent
+     name: Schema engine
+     description: "Observed in lib/schema-controller.js, lib/schemas.js and
+-      lib/validation.js: stores shared JSON schemas, builds validator and
+-      serializer compilers (Ajv and fast-json-stringify by default, replaceable
+-      via compilersFactory), and validates params/body/querystring/headers."
++      lib/validation.js: currently (as-is) stores shared JSON schemas and builds
++      both validator compilers (Ajv for request-side validation) and serializer
++      compilers (fast-json-stringify for response-side serialization), both
++      replaceable via compilersFactory. Target state: will be split to own only
++      request-side validation; response serialization will move to a dedicated
++      serialization controller."
++  - id: serialization-engine
++    kind: applicationComponent
++    name: Serialization controller (planned)
++    description: "Target state: planned dedicated response serialization controller
++      that will own serializer compilation (fast-json-stringify by default) and
++      serializer resolution for reply responses. Currently this responsibility
++      is owned by the schema-engine; this concept represents the target
++      architecture after the schema subsystem split."
+   - id: request-reply
+     kind: applicationComponent
+     name: Request/Reply layer
+@@ -235,6 +246,12 @@ relationships:
+     kind: composition
+     from: framework
+     to: schema-engine
++  - id: framework-has-serialization-engine
++    kind: composition
++    from: framework
++    to: serialization-engine
++    description: "Target state: in the planned schema subsystem split, the framework
++      will have a dedicated serialization controller separate from the schema engine."
+   - id: framework-has-request-reply
+     kind: composition
+     from: framework
+@@ -293,7 +310,16 @@ relationships:
+     kind: serving
+     from: dep-fjs
+     to: schema-engine
+-    description: Default serializer compiler, lazily loaded (lib/schema-controller.js:26).
++    description: "Observed (as-is): default serializer compiler lazily loaded from
++      schema-engine (lib/schema-controller.js:26). In target state, this serving
++      relationship will move to serialization-engine."
++  - id: fjs-serves-serialization
++    kind: serving
++    from: dep-fjs
++    to: serialization-engine
++    description: "Target state: in the planned schema subsystem split, dep-fjs will
++      serve the dedicated serialization controller, providing the default
++      serializer compiler factory (fast-json-stringify)."
+   - id: lmr-serves-factory
+     kind: serving
+     from: dep-light-my-request
+@@ -308,8 +334,16 @@ relationships:
+     kind: serving
+     from: schema-engine
+     to: request-reply
+-    description: Provides compiled response serializers resolved through the route
+-      context (lib/reply.js:372-378).
++    description: "Observed (as-is): schema-engine provides compiled response
++      serializers resolved through the route context (lib/reply.js:372-378). In
++      target state, this serving relationship will move to serialization-engine."
++  - id: serialization-serves-reply
++    kind: serving
++    from: serialization-engine
++    to: request-reply
++    description: "Target state: in the planned schema subsystem split, the
++      serialization controller will provide compiled response serializers resolved
++      through the route context for the reply layer."
+   - id: errors-serve-reply
+     kind: serving
+     from: error-handling
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index 48f1e9c..2bcc5b2 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -66,6 +66,9 @@ mappings:
+   - native: fastify#fjs-serves-schema
+     external: fjsServesSchema
+     type: relationship
++  - native: fastify#fjs-serves-serialization
++    external: fjsServesSerialization
++    type: relationship
+   - native: fastify#fmw-serves-router
+     external: fmwServesRouter
+     type: relationship
+@@ -129,6 +132,9 @@ mappings:
+   - native: fastify#framework-has-schema-engine
+     external: frameworkHasSchemaEngine
+     type: relationship
++  - native: fastify#framework-has-serialization-engine
++    external: frameworkHasSerializationEngine
++    type: relationship
+   - native: fastify#framework-has-server-adapter
+     external: frameworkHasServerAdapter
+     type: relationship
+@@ -222,12 +228,18 @@ mappings:
+   - native: fastify#schema-engine
+     external: schemaEngine
+     type: concept
++  - native: fastify#serialization-engine
++    external: serializationEngine
++    type: concept
+   - native: fastify#schema-performs-validation
+     external: schemaPerformsValidation
+     type: relationship
+   - native: fastify#schema-serves-reply
+     external: schemaServesReply
+     type: relationship
++  - native: fastify#serialization-serves-reply
++    external: serializationServesReply
++    type: relationship
+   - native: fastify#schema-stores-schemas
+     external: schemaStoresSchemas
+     type: relationship

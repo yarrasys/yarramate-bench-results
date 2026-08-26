@@ -1,0 +1,110 @@
+diff --git a/db/knex_migrations/2026-08-19-0000-add-skip-recovery-notifications.js b/db/knex_migrations/2026-08-19-0000-add-skip-recovery-notifications.js
+new file mode 100644
+index 0000000..f555907
+--- /dev/null
++++ b/db/knex_migrations/2026-08-19-0000-add-skip-recovery-notifications.js
+@@ -0,0 +1,11 @@
++exports.up = function (knex) {
++    return knex.schema.alterTable("monitor", function (table) {
++        table.boolean("skip_recovery_notifications").notNullable().defaultTo(false);
++    });
++};
++
++exports.down = function (knex) {
++    return knex.schema.alterTable("monitor", function (table) {
++        table.dropColumn("skip_recovery_notifications");
++    });
++};
+diff --git a/server/model/monitor.js b/server/model/monitor.js
+index e603d8a..039d497 100644
+--- a/server/model/monitor.js
++++ b/server/model/monitor.js
+@@ -150,6 +150,7 @@ class Monitor extends BeanModel {
+             retryInterval: this.retryInterval,
+             retryOnlyOnStatusCodeFailure: Boolean(this.retry_only_on_status_code_failure),
+             resendInterval: this.resendInterval,
++            skipRecoveryNotifications: Boolean(this.skip_recovery_notifications),
+             keyword: this.keyword,
+             invertKeyword: this.isInvertKeyword(),
+             expiryNotification: this.isEnabledExpiryNotification(),
+@@ -1450,6 +1451,11 @@ class Monitor extends BeanModel {
+      * @returns {Promise<void>}
+      */
+     static async sendNotification(isFirstBeat, monitor, bean) {
++        if (!isFirstBeat && bean.status === UP && monitor.skip_recovery_notifications) {
++            log.debug("monitor", `[${monitor.name}] skipNotification: recovery notifications disabled`);
++            return;
++        }
++
+         if (!isFirstBeat || bean.status === DOWN) {
+             const notificationList = await Monitor.getNotificationList(monitor);
+ 
+diff --git a/server/server.js b/server/server.js
+index 288d722..cde94b9 100644
+--- a/server/server.js
++++ b/server/server.js
+@@ -782,6 +782,9 @@ let needSetup = false;
+                 if (monitor.retryOnlyOnStatusCodeFailure !== undefined) {
+                     bean.retry_only_on_status_code_failure = monitor.retryOnlyOnStatusCodeFailure;
+                 }
++                if (monitor.skipRecoveryNotifications !== undefined) {
++                    bean.skip_recovery_notifications = monitor.skipRecoveryNotifications;
++                }
+                 bean.user_id = socket.userID;
+ 
+                 bean.validate();
+@@ -944,6 +947,7 @@ let needSetup = false;
+                 bean.snmpOid = monitor.snmpOid;
+                 bean.jsonPathOperator = monitor.jsonPathOperator;
+                 bean.retry_only_on_status_code_failure = Boolean(monitor.retryOnlyOnStatusCodeFailure);
++                bean.skip_recovery_notifications = Boolean(monitor.skipRecoveryNotifications);
+                 bean.timeout = monitor.timeout;
+                 bean.rabbitmqNodes = JSON.stringify(monitor.rabbitmqNodes);
+                 bean.rabbitmqUsername = monitor.rabbitmqUsername;
+diff --git a/src/lang/en.json b/src/lang/en.json
+index 722a536..a2925c7 100644
+--- a/src/lang/en.json
++++ b/src/lang/en.json
+@@ -100,6 +100,8 @@
+     "retriesDescription": "Maximum retries before the service is marked as down and a notification is sent",
+     "Only retry if status code check fails": "Only retry if status code check fails",
+     "retryOnlyOnStatusCodeFailureDescription": "If enabled, retries will only occur when the HTTP status code check fails (e.g., server is down). If the status code check passes but the JSON query fails, the monitor will be marked as down immediately without retries.",
++    "skipRecoveryNotifications": "Skip recovery notifications",
++    "skipRecoveryNotificationsDescription": "If enabled, notifications will not be sent when this monitor recovers from DOWN to UP. Down notifications are still sent as usual.",
+     "ignoredTLSError": "TLS/SSL errors have been ignored",
+     "ignoreTLSError": "Ignore TLS/SSL errors for HTTPS websites",
+     "ignoreTLSErrorGeneral": "Ignore TLS/SSL error for connection",
+diff --git a/src/pages/EditMonitor.vue b/src/pages/EditMonitor.vue
+index 8afd09b..dbaa128 100644
+--- a/src/pages/EditMonitor.vue
++++ b/src/pages/EditMonitor.vue
+@@ -1679,6 +1679,21 @@
+                                 />
+                             </div>
+ 
++                            <div class="my-3 form-check">
++                                <input
++                                    id="skip-recovery-notifications"
++                                    v-model="monitor.skipRecoveryNotifications"
++                                    class="form-check-input"
++                                    type="checkbox"
++                                />
++                                <label class="form-check-label" for="skip-recovery-notifications">
++                                    {{ $t("skipRecoveryNotifications") }}
++                                </label>
++                                <div class="form-text">
++                                    {{ $t("skipRecoveryNotificationsDescription") }}
++                                </div>
++                            </div>
++
+                             <h2 v-if="monitor.type !== 'push'" class="mt-5 mb-2">{{ $t("Advanced") }}</h2>
+ 
+                             <div
+@@ -3276,6 +3291,7 @@ const monitorDefaults = {
+     resendInterval: 0,
+     maxretries: 0,
+     retryOnlyOnStatusCodeFailure: false,
++    skipRecoveryNotifications: false,
+     notificationIDList: {},
+     ignoreTls: false,
+     upsideDown: false,

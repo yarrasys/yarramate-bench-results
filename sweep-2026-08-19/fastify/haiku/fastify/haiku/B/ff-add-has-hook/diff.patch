@@ -1,0 +1,237 @@
+diff --git a/fastify.js b/fastify.js
+index 5811e2e..4083384 100644
+--- a/fastify.js
++++ b/fastify.js
+@@ -227,6 +227,7 @@ function fastify (serverOptions) {
+     withTypeProvider,
+     // hooks
+     addHook,
++    hasHook,
+     // schemas
+     addSchema,
+     getSchema: schemaController.getSchema.bind(schemaController),
+@@ -621,6 +622,14 @@ function fastify (serverOptions) {
+     }
+   }
+ 
++  function hasHook (name) {
++    if (typeof name !== 'string') throw new errorCodes.FST_ERR_HOOK_INVALID_TYPE()
++    if (Array.isArray(this[kHooks][name]) === false) {
++      throw new errorCodes.FST_ERR_HOOK_NOT_SUPPORTED(name)
++    }
++    return this[kHooks][name].length > 0
++  }
++
+   // wrapper that we expose to the user for schemas handling
+   function addSchema (schema) {
+     throwIfAlreadyStarted('Cannot call "addSchema"!')
+diff --git a/test/has-hook.test.js b/test/has-hook.test.js
+new file mode 100644
+index 0000000..bf041af
+--- /dev/null
++++ b/test/has-hook.test.js
+@@ -0,0 +1,188 @@
++'use strict'
++
++const { test } = require('node:test')
++const assert = require('node:assert')
++const Fastify = require('..')
++
++test('hasHook', async t => {
++  const fastify = Fastify()
++
++  // Test that hasHook returns false when no hooks are registered
++  assert.strictEqual(fastify.hasHook('onRequest'), false)
++  assert.strictEqual(fastify.hasHook('preHandler'), false)
++  assert.strictEqual(fastify.hasHook('onRoute'), false)
++  assert.strictEqual(fastify.hasHook('onReady'), false)
++
++  // Test that hasHook returns true for immediate hooks (onRoute, onReady, onListen)
++  fastify.addHook('onRoute', (options) => {})
++  assert.strictEqual(fastify.hasHook('onRoute'), true)
++
++  // Test that hasHook returns false for different immediate hooks
++  assert.strictEqual(fastify.hasHook('onReady'), false)
++
++  // Add an onReady hook (also immediate)
++  fastify.addHook('onReady', () => {})
++  assert.strictEqual(fastify.hasHook('onReady'), true)
++
++  // Test that hasHook throws for unsupported hooks
++  assert.throws(() => fastify.hasHook('onFoo'), {
++    code: 'FST_ERR_HOOK_NOT_SUPPORTED'
++  })
++
++  // Test that hasHook throws for onClose (managed by boot orchestrator)
++  assert.throws(() => fastify.hasHook('onClose'), {
++    code: 'FST_ERR_HOOK_NOT_SUPPORTED'
++  })
++
++  // Test that hasHook throws for invalid hook type
++  assert.throws(() => fastify.hasHook(123), {
++    code: 'FST_ERR_HOOK_INVALID_TYPE'
++  })
++
++  // Test deferred hooks - they will be added after ready() or after first request
++  fastify.addHook('onRequest', (request, reply, done) => {
++    done()
++  })
++  fastify.addHook('preHandler', (request, reply, done) => {
++    done()
++  })
++  fastify.addHook('onRegister', (fastifyInstance, options, done) => {
++    done()
++  })
++
++  // Before ready(), deferred hooks should not be in the store yet
++  assert.strictEqual(fastify.hasHook('onRequest'), false)
++  assert.strictEqual(fastify.hasHook('preHandler'), false)
++  assert.strictEqual(fastify.hasHook('onRegister'), false)
++
++  // After ready, deferred hooks should be in the store
++  await fastify.ready()
++  assert.strictEqual(fastify.hasHook('onRequest'), true)
++  assert.strictEqual(fastify.hasHook('preHandler'), true)
++  assert.strictEqual(fastify.hasHook('onRegister'), true)
++
++  await fastify.close()
++})
++
++test('hasHook with multiple hooks', async t => {
++  const fastify = Fastify()
++
++  // Add multiple hooks
++  fastify.addHook('onRoute', () => {})
++  fastify.addHook('onRoute', () => {})
++  fastify.addHook('onRoute', () => {})
++
++  // hasHook should return true if at least one handler is registered
++  assert.strictEqual(fastify.hasHook('onRoute'), true)
++
++  await fastify.close()
++})
++
++test('hasHook with encapsulation - parent hooks visible in child', async t => {
++  const fastify = Fastify()
++
++  fastify.addHook('onRoute', () => {})
++
++  let childInstance
++  fastify.register(function (instance, options, done) {
++    childInstance = instance
++    // Parent has onRoute hook, and child should inherit it
++    assert.strictEqual(instance.hasHook('onRoute'), true)
++
++    // Child doesn't have onRequest hook yet
++    assert.strictEqual(instance.hasHook('onRequest'), false)
++
++    done()
++  })
++
++  await fastify.ready()
++
++  // Child should have the parent's hooks
++  assert.strictEqual(childInstance.hasHook('onRoute'), true)
++
++  await fastify.close()
++})
++
++test('hasHook with lifecycle hooks', async t => {
++  const fastify = Fastify()
++
++  // Test all lifecycle hooks
++  const lifecycleHooks = [
++    'onRequest',
++    'preParsing',
++    'preValidation',
++    'preSerialization',
++    'preHandler',
++    'onSend',
++    'onResponse',
++    'onError',
++    'onTimeout',
++    'onRequestAbort'
++  ]
++
++  for (const hook of lifecycleHooks) {
++    assert.strictEqual(fastify.hasHook(hook), false, `${hook} should not have handlers initially`)
++  }
++
++  // Add hooks
++  fastify.addHook('onRequest', (request, reply, done) => { done() })
++  fastify.addHook('preHandler', (request, reply, done) => { done() })
++  fastify.addHook('onSend', (request, reply, payload, done) => { done() })
++
++  // Before ready, lifecycle hooks are deferred
++  assert.strictEqual(fastify.hasHook('onRequest'), false)
++  assert.strictEqual(fastify.hasHook('preHandler'), false)
++  assert.strictEqual(fastify.hasHook('onSend'), false)
++
++  // After ready, all added hooks should be in the store
++  await fastify.ready()
++  assert.strictEqual(fastify.hasHook('onRequest'), true)
++  assert.strictEqual(fastify.hasHook('preHandler'), true)
++  assert.strictEqual(fastify.hasHook('onSend'), true)
++
++  // Hooks that weren't added should still return false
++  assert.strictEqual(fastify.hasHook('preParsing'), false)
++  assert.strictEqual(fastify.hasHook('preValidation'), false)
++
++  await fastify.close()
++})
++
++test('hasHook with application hooks', async t => {
++  const fastify = Fastify()
++
++  // Test all application hooks
++  const applicationHooks = [
++    'onRoute',
++    'onRegister',
++    'onReady',
++    'onListen',
++    'preClose'
++  ]
++
++  for (const hook of applicationHooks) {
++    assert.strictEqual(fastify.hasHook(hook), false, `${hook} should not have handlers initially`)
++  }
++
++  // Add immediate hooks
++  fastify.addHook('onRoute', () => {})
++  fastify.addHook('onReady', () => {})
++
++  // Immediate hooks should be in store
++  assert.strictEqual(fastify.hasHook('onRoute'), true)
++  assert.strictEqual(fastify.hasHook('onReady'), true)
++
++  // Deferred hooks should not be in store yet
++  assert.strictEqual(fastify.hasHook('onRegister'), false)
++  fastify.addHook('onRegister', (fastifyInstance, options, done) => { done() })
++  assert.strictEqual(fastify.hasHook('onRegister'), false) // Still deferred
++
++  // After ready, deferred hooks should be in store
++  await fastify.ready()
++  assert.strictEqual(fastify.hasHook('onRegister'), true)
++
++  // Hooks that weren't added should still return false
++  assert.strictEqual(fastify.hasHook('onListen'), false)
++  assert.strictEqual(fastify.hasHook('preClose'), false)
++
++  await fastify.close()
++})
+diff --git a/types/instance.d.ts b/types/instance.d.ts
+index f126a5b..f241c80 100644
+--- a/types/instance.d.ts
++++ b/types/instance.d.ts
+@@ -510,6 +510,11 @@ export interface FastifyInstance<
+     hook: Fn extends unknown ? Fn extends AsyncFunction ? HookAsyncLookup<K> : HookLookup<K> : Fn
+   ): FastifyInstance<RawServer, RawRequest, RawReply, Logger, TypeProvider>;
+ 
++  /**
++   * Check if at least one handler is registered for a given hook name.
++   */
++  hasHook(name: ApplicationHook | LifecycleHook): boolean;
++
+   /**
+      * Set the 404 handler
+      */

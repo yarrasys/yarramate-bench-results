@@ -1,0 +1,120 @@
+# driver-haiku.log
+[1/28] miniflux A mf-comp-integration-dispatch
+[2/28] miniflux A mf-comp-worker-pool-retirement
+[3/28] miniflux A mf-comp-sql-ownership
+[4/28] miniflux A mf-comp-entry-tombstone-lifecycle — already recorded, skipped
+[5/28] miniflux A mf-comp-web-session-rotation
+[6/28] miniflux A mf-comp-search-ranking-divergence
+[7/28] miniflux A mf-change-async-single-feed-refresh
+[8/28] miniflux A mf-change-per-feed-integration-optout
+[9/28] miniflux B mf-comp-integration-dispatch
+[10/28] miniflux B mf-comp-worker-pool-retirement
+[11/28] miniflux B mf-comp-sql-ownership
+[12/28] miniflux B mf-comp-entry-tombstone-lifecycle — already recorded, skipped
+[13/28] miniflux B mf-comp-web-session-rotation
+[14/28] miniflux B mf-comp-search-ranking-divergence
+[15/28] miniflux B mf-change-async-single-feed-refresh
+[16/28] miniflux B mf-change-per-feed-integration-optout
+[17/28] miniflux B mf-mm-add-metrics-component
+[18/28] miniflux B mf-mm-remove-media-proxy
+[19/28] miniflux C mf-comp-integration-dispatch
+[20/28] miniflux C mf-comp-worker-pool-retirement
+[21/28] miniflux C mf-comp-sql-ownership
+[22/28] miniflux C mf-comp-entry-tombstone-lifecycle
+[23/28] miniflux C mf-comp-web-session-rotation
+[24/28] miniflux C mf-comp-search-ranking-divergence
+[25/28] miniflux C mf-change-async-single-feed-refresh
+[26/28] miniflux C mf-change-per-feed-integration-optout
+[27/28] miniflux C mf-mm-add-metrics-component
+[28/28] miniflux C mf-mm-remove-media-proxy
+done: 28 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/runs.jsonl
+[1/28] miniflux A mf-comp-integration-dispatch — already recorded, skipped
+[2/28] miniflux A mf-comp-worker-pool-retirement — already recorded, skipped
+[3/28] miniflux A mf-comp-sql-ownership — already recorded, skipped
+[4/28] miniflux A mf-comp-entry-tombstone-lifecycle — already recorded, skipped
+[5/28] miniflux A mf-comp-web-session-rotation — already recorded, skipped
+[6/28] miniflux A mf-comp-search-ranking-divergence — already recorded, skipped
+[7/28] miniflux A mf-change-async-single-feed-refresh — already recorded, skipped
+[8/28] miniflux A mf-change-per-feed-integration-optout — already recorded, skipped
+[9/28] miniflux B mf-comp-integration-dispatch — already recorded, skipped
+[10/28] miniflux B mf-comp-worker-pool-retirement — already recorded, skipped
+[11/28] miniflux B mf-comp-sql-ownership — already recorded, skipped
+[12/28] miniflux B mf-comp-entry-tombstone-lifecycle — already recorded, skipped
+[13/28] miniflux B mf-comp-web-session-rotation — already recorded, skipped
+[14/28] miniflux B mf-comp-search-ranking-divergence — already recorded, skipped
+[15/28] miniflux B mf-change-async-single-feed-refresh — already recorded, skipped
+[16/28] miniflux B mf-change-per-feed-integration-optout — already recorded, skipped
+[17/28] miniflux B mf-mm-add-metrics-component — already recorded, skipped
+[18/28] miniflux B mf-mm-remove-media-proxy — already recorded, skipped
+[19/28] miniflux C mf-comp-integration-dispatch — already recorded, skipped
+[20/28] miniflux C mf-comp-worker-pool-retirement — already recorded, skipped
+[21/28] miniflux C mf-comp-sql-ownership — already recorded, skipped
+[22/28] miniflux C mf-comp-entry-tombstone-lifecycle — already recorded, skipped
+[23/28] miniflux C mf-comp-web-session-rotation — already recorded, skipped
+[24/28] miniflux C mf-comp-search-ranking-divergence — already recorded, skipped
+[25/28] miniflux C mf-change-async-single-feed-refresh — already recorded, skipped
+[26/28] miniflux C mf-change-per-feed-integration-optout — already recorded, skipped
+[27/28] miniflux C mf-mm-add-metrics-component — already recorded, skipped
+[28/28] miniflux C mf-mm-remove-media-proxy — already recorded, skipped
+done: 28 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/runs.jsonl
+
+
+# driver-sonnet.log
+[1/28] miniflux A mf-comp-integration-dispatch
+[2/28] miniflux A mf-comp-worker-pool-retirement
+[3/28] miniflux A mf-comp-sql-ownership
+[4/28] miniflux A mf-comp-entry-tombstone-lifecycle
+[5/28] miniflux A mf-comp-web-session-rotation
+[6/28] miniflux A mf-comp-search-ranking-divergence
+[7/28] miniflux A mf-change-async-single-feed-refresh
+[8/28] miniflux A mf-change-per-feed-integration-optout
+[9/28] miniflux B mf-comp-integration-dispatch
+[10/28] miniflux B mf-comp-worker-pool-retirement
+[11/28] miniflux B mf-comp-sql-ownership
+[12/28] miniflux B mf-comp-entry-tombstone-lifecycle
+[13/28] miniflux B mf-comp-web-session-rotation — already recorded, skipped
+[14/28] miniflux B mf-comp-search-ranking-divergence
+[15/28] miniflux B mf-change-async-single-feed-refresh
+[16/28] miniflux B mf-change-per-feed-integration-optout
+[17/28] miniflux B mf-mm-add-metrics-component
+[18/28] miniflux B mf-mm-remove-media-proxy
+[19/28] miniflux C mf-comp-integration-dispatch
+[20/28] miniflux C mf-comp-worker-pool-retirement
+[21/28] miniflux C mf-comp-sql-ownership
+[22/28] miniflux C mf-comp-entry-tombstone-lifecycle
+[23/28] miniflux C mf-comp-web-session-rotation
+[24/28] miniflux C mf-comp-search-ranking-divergence
+[25/28] miniflux C mf-change-async-single-feed-refresh
+[26/28] miniflux C mf-change-per-feed-integration-optout
+[27/28] miniflux C mf-mm-add-metrics-component
+[28/28] miniflux C mf-mm-remove-media-proxy
+done: 28 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/runs.jsonl
+[1/28] miniflux A mf-comp-integration-dispatch — already recorded, skipped
+[2/28] miniflux A mf-comp-worker-pool-retirement — already recorded, skipped
+[3/28] miniflux A mf-comp-sql-ownership — already recorded, skipped
+[4/28] miniflux A mf-comp-entry-tombstone-lifecycle — already recorded, skipped
+[5/28] miniflux A mf-comp-web-session-rotation — already recorded, skipped
+[6/28] miniflux A mf-comp-search-ranking-divergence — already recorded, skipped
+[7/28] miniflux A mf-change-async-single-feed-refresh — already recorded, skipped
+[8/28] miniflux A mf-change-per-feed-integration-optout — already recorded, skipped
+[9/28] miniflux B mf-comp-integration-dispatch — already recorded, skipped
+[10/28] miniflux B mf-comp-worker-pool-retirement — already recorded, skipped
+[11/28] miniflux B mf-comp-sql-ownership — already recorded, skipped
+[12/28] miniflux B mf-comp-entry-tombstone-lifecycle — already recorded, skipped
+[13/28] miniflux B mf-comp-web-session-rotation — already recorded, skipped
+[14/28] miniflux B mf-comp-search-ranking-divergence — already recorded, skipped
+[15/28] miniflux B mf-change-async-single-feed-refresh — already recorded, skipped
+[16/28] miniflux B mf-change-per-feed-integration-optout — already recorded, skipped
+[17/28] miniflux B mf-mm-add-metrics-component — already recorded, skipped
+[18/28] miniflux B mf-mm-remove-media-proxy — already recorded, skipped
+[19/28] miniflux C mf-comp-integration-dispatch — already recorded, skipped
+[20/28] miniflux C mf-comp-worker-pool-retirement — already recorded, skipped
+[21/28] miniflux C mf-comp-sql-ownership — already recorded, skipped
+[22/28] miniflux C mf-comp-entry-tombstone-lifecycle — already recorded, skipped
+[23/28] miniflux C mf-comp-web-session-rotation — already recorded, skipped
+[24/28] miniflux C mf-comp-search-ranking-divergence — already recorded, skipped
+[25/28] miniflux C mf-change-async-single-feed-refresh — already recorded, skipped
+[26/28] miniflux C mf-change-per-feed-integration-optout — already recorded, skipped
+[27/28] miniflux C mf-mm-add-metrics-component — already recorded, skipped
+[28/28] miniflux C mf-mm-remove-media-proxy — already recorded, skipped
+done: 28 runs appended to /private/tmp/claude-501/-Users-nabsha-work-yarrasys-projects-yarramate/9ce36e6c-28e2-4186-8f65-1ffee74458c5/scratchpad/round-2026-08-19/sweep/out/runs.jsonl

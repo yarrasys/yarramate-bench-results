@@ -1,0 +1,105 @@
+diff --git a/.yarramate/architecture/main.yaml b/.yarramate/architecture/main.yaml
+index 20ad2f2..a1b827a 100644
+--- a/.yarramate/architecture/main.yaml
++++ b/.yarramate/architecture/main.yaml
+@@ -39,8 +39,7 @@ concepts:
+     description: >-
+       UptimeKumaServer singleton (server/uptime-kuma-server.js) wiring Express
+       and Socket.IO; owns authentication, socket handlers, HTTP routers
+-      (status pages, badges, push endpoint, /metrics), and serves the built
+-      SPA.
++      (status pages, badges, push endpoint), and serves the built SPA.
+   - id: monitor-engine
+     kind: applicationComponent
+     name: Monitor engine
+@@ -76,12 +75,6 @@ concepts:
+     description: >-
+       External system that reports its own liveness by calling the passive
+       push endpoint /api/push/:pushToken. Outside the repository boundary.
+-  - id: metrics-scraper
+-    kind: applicationComponent
+-    name: Metrics scraper
+-    description: >-
+-      External Prometheus-compatible collector scraping the /metrics endpoint.
+-      Assumed consumer; only the endpoint is present in the repository.
+   - id: monitor-config
+     kind: dataObject
+     name: Monitor configuration
+@@ -220,13 +213,6 @@ relationships:
+     description: >-
+       Push monitors are satisfied by inbound calls instead of active probing
+       (server/routers/api-router.js).
+-  - id: core-serves-scraper
+-    kind: serving
+-    from: server-core
+-    to: metrics-scraper
+-    description: >-
+-      Exposes Prometheus metrics at /metrics behind API-key/basic
+-      authentication (server/server.js).
+   - id: db-persists-config
+     kind: realization
+     from: app-database
+diff --git a/.yarramate/evidence/repository.yaml b/.yarramate/evidence/repository.yaml
+index 16a8b49..098e0d9 100644
+--- a/.yarramate/evidence/repository.yaml
++++ b/.yarramate/evidence/repository.yaml
+@@ -14,7 +14,7 @@ observations:
+       uri: repo:server/uptime-kuma-server.js
+       message: >-
+         UptimeKumaServer singleton; server/server.js wires Express, Socket.IO
+-        handlers, routers, auth, and /metrics.
++        handlers, routers, and auth.
+   - subject: uptime-kuma#monitor-engine
+     result: confirmed
+     evidence:
+@@ -79,14 +79,6 @@ observations:
+     evidence:
+       uri: repo:server/routers/api-router.js
+       message: /api/push/:pushToken endpoint for passive heartbeat reporting.
+-  - subject: uptime-kuma#metrics-scraper
+-    result: unknown
+-    evidence:
+-      uri: repo:server/server.js
+-      message: >-
+-        The /metrics endpoint exists (app.get("/metrics", apiAuth, ...)), but
+-        no scraper is part of the repository; an actual Prometheus consumer is
+-        assumed, not observed.
+   - claim: uptime-kuma#core-starts-monitors
+     result: confirmed
+     evidence:
+@@ -139,11 +131,6 @@ observations:
+     evidence:
+       uri: repo:server/routers/api-router.js
+       message: router.all("/api/push/:pushToken") records a heartbeat per call.
+-  - claim: uptime-kuma#core-serves-scraper
+-    result: confirmed
+-    evidence:
+-      uri: repo:server/server.js
+-      message: app.get("/metrics", apiAuth, prometheusAPIMetrics()) at line 355.
+   - claim: uptime-kuma#core-realizes-status-publication
+     result: confirmed
+     evidence:
+diff --git a/.yarramate/integrations/likec4/subject-mapping.yaml b/.yarramate/integrations/likec4/subject-mapping.yaml
+index b33d9e4..46f9bc7 100644
+--- a/.yarramate/integrations/likec4/subject-mapping.yaml
++++ b/.yarramate/integrations/likec4/subject-mapping.yaml
+@@ -18,9 +18,6 @@ mappings:
+   - native: uptime-kuma#core-realizes-status-publication
+     external: coreRealizesStatusPublication
+     type: relationship
+-  - native: uptime-kuma#core-serves-scraper
+-    external: coreServesScraper
+-    type: relationship
+   - native: uptime-kuma#core-serves-webapp
+     external: coreServesWebapp
+     type: relationship
+@@ -60,9 +57,6 @@ mappings:
+   - native: uptime-kuma#hub-delivers-alerts
+     external: hubDeliversAlerts
+     type: relationship
+-  - native: uptime-kuma#metrics-scraper
+-    external: metricsScraper
+-    type: concept
+   - native: uptime-kuma#monitor-config
+     external: monitorConfig
+     type: concept

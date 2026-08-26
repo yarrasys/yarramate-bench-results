@@ -1,0 +1,39 @@
+diff --git a/fastify.js b/fastify.js
+index 5811e2e..770163d 100644
+--- a/fastify.js
++++ b/fastify.js
+@@ -227,6 +227,7 @@ function fastify (serverOptions) {
+     withTypeProvider,
+     // hooks
+     addHook,
++    hasHook,
+     // schemas
+     addSchema,
+     getSchema: schemaController.getSchema.bind(schemaController),
+@@ -621,6 +622,13 @@ function fastify (serverOptions) {
+     }
+   }
+ 
++  function hasHook (name) {
++    if (Array.isArray(this[kHooks][name]) === false) {
++      throw new errorCodes.FST_ERR_HOOK_NOT_SUPPORTED(name)
++    }
++    return this[kHooks][name].length > 0
++  }
++
+   // wrapper that we expose to the user for schemas handling
+   function addSchema (schema) {
+     throwIfAlreadyStarted('Cannot call "addSchema"!')
+diff --git a/types/instance.d.ts b/types/instance.d.ts
+index f126a5b..effc1b6 100644
+--- a/types/instance.d.ts
++++ b/types/instance.d.ts
+@@ -223,6 +223,8 @@ export interface FastifyInstance<
+     SchemaCompiler extends FastifySchema = FastifySchema
+   >(opts: Pick<RouteOptions<RawServer, RawRequest, RawReply, RouteGeneric, ContextConfig, SchemaCompiler, TypeProvider>, 'method' | 'url' | 'constraints'>): Omit<FindMyWayFindResult<RawServer>, 'store'>;
+ 
++  hasHook(name: ApplicationHook | LifecycleHook | string): boolean;
++
+   // addHook: overloads
+ 
+   // Lifecycle addHooks
